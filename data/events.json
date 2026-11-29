@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -230,7 +230,7 @@
       "ips": [],
       "date": "2026-11-26",
       "endDate": "2026-11-26",
-      "timeNote": "2026-11-26（四）港澳上映進行中；wmoov 今日仍多院有場（約 16 院／36 場，一般約 $50–$120）；場次頁列至 12/2。11/24 德福 MCL 會員優先場已過。「青春終章場」今日德福 15:10、K11 17:15，11/29 AIRSIDE 13:00（HK$160，wmoov 仍列高價場；據 ANIHK 11/23 已滿座）。「青春感謝場」12/5 德福 15:10、12/6 K11 15:10（HK$160；特典官方幕後感謝紀念冊＋角色紀念套卡 4 款；11/30 起陸續開售，以院線為準）",
+      "timeNote": "2026-11-26（四）港澳上映進行中；KinoHK 今日仍多院有場（14 院／28 場，一般約 $60 起）。「青春終章場」今日 MCL AIRSIDE 13:00（HK$160）。「青春感謝場」12/5 德福 15:10、12/6 K11 15:10（HK$160；特典官方幕後感謝紀念冊＋角色紀念套卡 4 款；11/30 起陸續開售，以院線為準）。KinoHK 即將上映另列 12/2「麻衣生日場」（1 場已公布，戲院待核實）。",
       "place": "港澳各大院線（場次已出）　發行：木棉花香港",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E6%BE%B3%E5%90%84%E5%A4%A7%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E5%B7%B2%E5%87%BA%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "一般場見院線（約 $50–$120）；「青春終章場」HK$160（據報 11/23 已滿座）；「青春感謝場」約 HK$160，11/30 起陸續開售",
@@ -239,7 +239,7 @@
       "source": "https://wmoov.com/movie/details/73598",
       "notes": "系列大學篇完結篇；日語原聲、中英文字幕；CloverWorks。2026-11-12 核實：wmoov showtimes/73598 仍無場次；片長／級別仍待定。 2026-11-17 核實：wmoov showtimes/73598…",
       "featured": false,
-      "verifiedAt": "2026-11-28",
+      "verifiedAt": "2026-11-29",
       "sample": false
     },
     {
@@ -287,91 +287,26 @@
       "sample": false
     },
     {
-      "id": "7d7c60c54af165d6",
-      "title": "ゆかな香港見面會",
+      "id": "5578972918e4261a",
+      "title": "Dreamer Fiesta 凝夢祭 SP 02 動漫遊戲嘉年華 @ The ANGLE",
       "status": "進行中",
       "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [],
-      "date": "2026-11-28",
-      "endDate": "2026-11-28",
-      "timeNote": "見面會 12:30 入場／13:00 開演；簽名會 14:30 開始",
-      "place": "牛頭角 茶豆 CHAMAME LIVEHOUSE",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E9%A0%AD%E8%A7%92%20%E8%8C%B6%E8%B1%86%20CHAMAME%20LIVEHOUSE",
-      "price": "HK$680（現場親筆簽名板 To 簽）",
-      "ticketUrl": "https://www.art-mate.net/doc/101407",
-      "ticketNote": "11/9 10:00 起 art-mate 發售；每次限2位、每電郵限購一次",
-      "source": "https://acgevent.com/archives/40345",
-      "notes": "2026-11-08 新建。原定隨已取消的 Sub-Cult Xpo 04 出席，現獨立移師至茶豆（不重建 Sub-Cult Xpo）。票價由 HK$580 改為 HK$680。2026-11-09：art-mate 活動頁已改列 CHA…",
-      "featured": false,
-      "verifiedAt": "2026-11-28",
-      "sample": false
-    },
-    {
-      "id": "16ccab17251a193e",
-      "title": "反田葉月 香港粉絲見面會 2026",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [],
-      "date": "2026-11-28",
-      "endDate": "2026-11-28",
-      "timeNote": "第1部 12:00入場／12:30開演；第2部 18:00入場／18:30開演",
-      "place": "荃灣帝盛酒店 荃福樓宴會廳",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8D%83%E7%81%A3%E5%B8%9D%E7%9B%9B%E9%85%92%E5%BA%97%20%E8%8D%83%E7%A6%8F%E6%A8%93%E5%AE%B4%E6%9C%83%E5%BB%B3",
-      "price": "VIP HK$1,128／普通 HK$670",
-      "ticketUrl": "",
-      "ticketNote": "uutix／bilibili 會員購（07-13 起發售）",
-      "source": "https://ugo-hk.com/concert/17729/",
-      "notes": "2026-11-04 新建；聲優反田葉月第二次香港見面會；VIP 已售罄、普通票餘少量（據報道）。 2026-11-28：今日舉行→即將開始改進行中。主辦 IDO次元 11/27 仍預告如期；VIP 已售罄，普通票（HK$670）據報仍有…",
-      "featured": false,
-      "verifiedAt": "2026-11-28",
-      "sample": false
-    },
-    {
-      "id": "7d128e84b3e97766",
-      "title": "犬飼貴丈香港見面會2026（Japanese Artist Series 17）",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [],
-      "date": "2026-11-28",
-      "endDate": "2026-11-28",
-      "timeNote": "第一場 11:15入場／12:00開演；第二場 16:45入場／17:30開演",
-      "place": "悅來酒店 宴會廳",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%82%85%E4%BE%86%E9%85%92%E5%BA%97%20%E5%AE%B4%E6%9C%83%E5%BB%B3",
-      "price": "VIP HK$1,180／A席 HK$880",
-      "ticketUrl": "https://monsterkingent.com/p/jpas17",
-      "ticketNote": "怪獸王娛樂官網、UUTIX（10-23 起發售）",
-      "source": "https://monsterkingent.com/p/jpas17",
-      "notes": "2026-11-04 新建；特攝演員（假面騎士Build 桐生戰兔）；主辦怪獸王娛樂。註：EventCollection 標麗豪航天城酒店，以主辦官網「悅來酒店」為準。 2026-11-28：今日舉行→即將開始改進行中。主辦官網仍列今日悅…",
-      "featured": false,
-      "verifiedAt": "2026-11-28",
-      "sample": false
-    },
-    {
-      "id": "29f430f052d227a9",
-      "title": "紡木吏佐2026香港粉絲見面會",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "見面會",
+      "category": "展會",
       "ips": [
-        "紡木吏佐",
-        "BanG Dream!",
-        "D4DJ"
+        "多 IP"
       ],
       "date": "2026-11-28",
-      "endDate": "2026-11-28",
-      "timeNote": "2026-11-28　日場 13:00（12:30 入場）／夜場 17:30（17:00 入場）",
-      "place": "香港逸東酒店 2樓 MAGGIE［玉］宴會廳",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%E9%80%B8%E6%9D%B1%E9%85%92%E5%BA%97%202%E6%A8%93%20MAGGIE%EF%BC%BB%E7%8E%89%EF%BC%BD%E5%AE%B4%E6%9C%83%E5%BB%B3",
-      "price": "VIP $880／普通 $480",
-      "ticketUrl": "https://www.uutix.com/detail?pId=3948",
-      "ticketNote": "",
-      "source": "https://www.eventernote.com/events/493581",
-      "notes": "2026-11-28：今日舉行→即將開始改進行中。未見取消／改期。",
+      "endDate": "2026-11-29",
+      "timeNote": "2026-11-28～11-29　12:00–20:00。設舞台表演、本地 VTuber 見面會（金魚ひり-HiRi-、皇咲REINA、723）、Cosplay 巡遊、同人市集。Cosplayer 變身召集賞 11/27–11/29：於場內「即賺分」商戶電子貨幣消費滿 HK$200 可獲電子現金券（以現場及主辦公布為準）。",
+      "place": "觀塘 The ANGLE（巧明街 98 號）L1 中庭、L8 活動空間及 L9 Sky ANGLE",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%A7%80%E5%A1%98%20The%20ANGLE%EF%BC%88%E5%B7%A7%E6%98%8E%E8%A1%97%2098%20%E8%99%9F%EF%BC%89L1%20%E4%B8%AD%E5%BA%AD%E3%80%81L8%20%E6%B4%BB%E5%8B%95%E7%A9%BA%E9%96%93%E5%8F%8A%20L9%20Sky%20ANGLE",
+      "price": "免費入場",
+      "ticketUrl": "",
+      "ticketNote": "免費入場",
+      "source": "https://www.jetsotoday.com/dreamer-fiesta-20261129/",
+      "notes": "2026-11-29 新建（補報漏報；今日最後一日）。主辦 AGI Culture／Dreamer Fiesta。來源：https://www.jetsotoday.com/dreamer-fiesta-20261129/ ；另見 htt…",
       "featured": false,
-      "verifiedAt": "2026-11-28",
+      "verifiedAt": "2026-11-29",
       "sample": false
     },
     {
@@ -419,8 +354,8 @@
     {
       "id": "bb04b626e197c7e4",
       "title": "fhána 15th Anniversary Tour 2026 “Worldlines” in HongKong",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "演唱會",
       "ips": [
         "anisong"
@@ -436,7 +371,7 @@
       "source": "https://www.tickets.neon-lit.com/zh-hant/fhana-worldlines2026",
       "notes": "《小林家的龍女僕》《有頂天家族》主題曲樂隊 2026-11-28 核實：11/29 場如期（20:00 開演，茶豆 CHAMAME，暖場 meheme）。此前完售 VIP 於 11/26 18:00 加開；已買 GA 者可現場補差價升級（…",
       "featured": false,
-      "verifiedAt": "2026-11-28",
+      "verifiedAt": "2026-11-29",
       "sample": false
     },
     {
@@ -729,6 +664,29 @@
       "notes": "2026-11-04 新建；i☆Ris 成員；主辦黑眼圈文化（@PandaE_C）／NonStop Hong Kong；票務詳情官方稱11月上旬公布。 2026-11-18 核實：主辦 @PandaE_C 11/17 公布票務，uutix…",
       "featured": false,
       "verifiedAt": "2026-11-18",
+      "sample": false
+    },
+    {
+      "id": "a210162d74b173f6",
+      "title": "Rainbow Gala 34（同人誌即賣會）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "展會",
+      "ips": [
+        "多 IP"
+      ],
+      "date": "2026-12-25",
+      "endDate": "2026-12-26",
+      "timeNote": "2026-12-25～12-26　12:00–19:00（最後入場 18:30）。超過 1,100 個參展單位、20 條同人主題街。VIP／握手券 11/21 起發售，標準門票 11/28 起預售。",
+      "place": "亞洲國際博覽館 Hall 3–8（同人主會場 Hall 6&8；排隊區 Hall 3）；Cosplay 攝影區 Hall 2",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%9E%E6%B4%B2%E5%9C%8B%E9%9A%9B%E5%8D%9A%E8%A6%BD%E9%A4%A8%20Hall%203%E2%80%938%EF%BC%88%E5%90%8C%E4%BA%BA%E4%B8%BB%E6%9C%83%E5%A0%B4%20Hall%206%268%EF%BC%9B%E6%8E%92%E9%9A%8A%E5%8D%80%20Hall%203%EF%BC%89%EF%BC%9BCosplay%20%E6%94%9D%E5%BD%B1%E5%8D%80%20Hall%202",
+      "price": "標準門票 HK$85（預售）／HK$90（現場）；VIP 優先入場 HK$170；全日舞台優先觀賞區＋嘉賓握手券 HK$250（須另購入場門票）",
+      "ticketUrl": "https://www.art-mate.net/",
+      "ticketNote": "獨家售票平台 art-mate；11/21 起 VIP／握手券，11/28 起標準門票預售",
+      "source": "https://www.rainbow-gala.com/34/main.html",
+      "notes": "2026-11-29 補建。此屆原曾入表，其後於 11/26 因「封存日 10/29 滿 28 日」被刪，屬提前封存後誤刪，現按官方頁面重建。官方：https://www.rainbow-gala.com/34/main.html ；亞博…",
+      "featured": false,
+      "verifiedAt": "2026-11-29",
       "sample": false
     },
     {
