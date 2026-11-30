@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -22,50 +22,6 @@
       "ticketNote": "",
       "source": "https://www.mplus.org.hk/tc/exhibitions/myths-and-monsters-the-art-of-fantasy-in-asia/",
       "notes": "2026-10-28 新建。M+ 特別展覽，第三章「從《哥斯拉》到《攻殼機動隊》」聚焦戰後日本漫畫／動畫（小飛俠阿童木、哥斯拉、百變小櫻、攻殼機動隊背景畫等）；第四章講動漫美學對藝術／遊戲／數碼文化影響。M+ 戲院另有《攻殼機動隊》《攻殼…",
-      "featured": false,
-      "verifiedAt": "2026-11-09",
-      "sample": false
-    },
-    {
-      "id": "de97172e4fea2fa7",
-      "title": "高田明美世界名作展香港站 @ 海港城",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "展覽",
-      "ips": [
-        "我係小忌廉"
-      ],
-      "date": "2026-10-28",
-      "endDate": "2026-11-29",
-      "timeNote": "11:00–21:00（11/4 至16:00；11/5 全日不對外開放）",
-      "place": "尖沙咀海港城美術館（海洋中心二階207號舖）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B0%96%E6%B2%99%E5%92%80%E6%B5%B7%E6%B8%AF%E5%9F%8E%E7%BE%8E%E8%A1%93%E9%A4%A8%EF%BC%88%E6%B5%B7%E6%B4%8B%E4%B8%AD%E5%BF%83%E4%BA%8C%E9%9A%8E207%E8%99%9F%E8%88%96%EF%BC%89",
-      "price": "免費入場",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://www.harbourcity.com.hk/tc/article/takada-akemi-world-masterpiece-exhibition-2026/",
-      "notes": "2026-11-08 補建漏報。海港城官網：展期 10/28–11/29；逾60幅原畫／版畫輪換展出（《我係小忌廉》、《機動警察》、《世界樹》等）；全球首發紀念商品；藝術家或出席簽名會與創作講座（確實時間以官方公布為準）。",
-      "featured": false,
-      "verifiedAt": "2026-11-09",
-      "sample": false
-    },
-    {
-      "id": "12ba0b1ef3ee4411",
-      "title": "意志薄弱狗 Ishiyowa-chan 期間限定店 @ C.T.A by GOK SIK",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "快閃店",
-      "ips": [],
-      "date": "2026-11-02",
-      "endDate": "2026-11-29",
-      "timeNote": "2026-11-02～11-29　每日 11:00–21:00；見面會 11/7、8、14、21 15:30–18:40",
-      "place": "中環威靈頓街30號 C.T.A by GOK SIK 4樓全層",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E7%92%B0%E5%A8%81%E9%9D%88%E9%A0%93%E8%A1%9730%E8%99%9F%20C.T.A%20by%20GOK%20SIK%204%E6%A8%93%E5%85%A8%E5%B1%A4",
-      "price": "",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://www.weekendhk.com/lifestyle/%e6%96%b0%e5%81%87%e6%9c%9f%e5%90%83%e5%96%9d%e7%8e%a9%e6%a8%82-%e7%8e%a9%e6%a8%82%e9%80%9f%e5%a0%b1-ishiyowachan-ig%e7%b2%be%e9%81%b8-ww01-3536805/",
-      "notes": "2026-11-06 補建漏報；2026-11-08 核實：新假期／報導仍標 11/2–29 中環 CTA（11/8、14、21 仍有合照場次）。日本 IG 角色意志薄弱狗香港限定店；藍蝴蝶結造型周邊＋打卡。IP 欄無對應選項，未加新選項。",
       "featured": false,
       "verifiedAt": "2026-11-09",
       "sample": false
@@ -188,7 +144,7 @@
       "ips": [],
       "date": "2026-11-23",
       "endDate": "2026-11-30",
-      "timeNote": "2026-11-23～11-30；周一至四 11:00–20:00，周五至日 11:00–21:00（首日及最後一日均為周一）",
+      "timeNote": "2026-11-23～11-30；周一至四 11:00–20:00，周五至日 11:00–21:00（首日及最後一日均為周一）。今日為最後一日。",
       "place": "旺角朗豪坊 L12 Live Stage（亞皆老街 8 號）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%E6%9C%97%E8%B1%AA%E5%9D%8A%20L12%20Live%20Stage%EF%BC%88%E4%BA%9E%E7%9A%86%E8%80%81%E8%A1%97%208%20%E8%99%9F%EF%BC%89",
       "price": "免費入場；指定商品單一發票每滿 HK$150 送隨機特典插畫卡 1 張（全 9 款，送完即止）",
@@ -197,7 +153,7 @@
       "source": "https://konggokhk.com/digimon_langham_place_popup_wave_2_2026/",
       "notes": "2026-11-22 新建。朗豪坊數碼暴龍快閃店第二彈，紀念《馴獸師之王》25 周年及《拯救隊》20 周年；設「英倫下午茶會」打卡區及主題盲抽相卡機。第一彈（9/26–10/11，朗豪坊 12 樓 13 號舖，和風摩登）已完結並刪除，本期…",
       "featured": false,
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-30",
       "sample": false
     },
     {
@@ -230,7 +186,7 @@
       "ips": [],
       "date": "2026-11-26",
       "endDate": "2026-11-26",
-      "timeNote": "2026-11-26（四）港澳上映進行中；KinoHK 今日仍多院有場（14 院／28 場，一般約 $60 起）。「青春終章場」今日 MCL AIRSIDE 13:00（HK$160）。「青春感謝場」12/5 德福 15:10、12/6 K11 15:10（HK$160；特典官方幕後感謝紀念冊＋角色紀念套卡 4 款；11/30 起陸續開售，以院線為準）。KinoHK 即將上映另列 12/2「麻衣生日場」（1 場已公布，戲院待核實）。",
+      "timeNote": "2026-11-26（四）港澳上映進行中；wmoov／KinoHK 今日仍多院有場（約 14 院／37 場，一般約 $40 起，片長 118 分鐘）。「青春終章場」已過。「青春感謝場」12/5 德福 15:10、12/6 K11 15:10（HK$160；特典官方幕後感謝紀念冊＋角色紀念套卡 4 款；11/30 起陸續開售，以院線為準）。wmoov 12/5 一般場次頁暫未列場。",
       "place": "港澳各大院線（場次已出）　發行：木棉花香港",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E6%BE%B3%E5%90%84%E5%A4%A7%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E5%B7%B2%E5%87%BA%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "一般場見院線（約 $50–$120）；「青春終章場」HK$160（據報 11/23 已滿座）；「青春感謝場」約 HK$160，11/30 起陸續開售",
@@ -239,7 +195,7 @@
       "source": "https://wmoov.com/movie/details/73598",
       "notes": "系列大學篇完結篇；日語原聲、中英文字幕；CloverWorks。2026-11-12 核實：wmoov showtimes/73598 仍無場次；片長／級別仍待定。 2026-11-17 核實：wmoov showtimes/73598…",
       "featured": false,
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "sample": false
     },
     {
@@ -287,29 +243,6 @@
       "sample": false
     },
     {
-      "id": "5578972918e4261a",
-      "title": "Dreamer Fiesta 凝夢祭 SP 02 動漫遊戲嘉年華 @ The ANGLE",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "展會",
-      "ips": [
-        "多 IP"
-      ],
-      "date": "2026-11-28",
-      "endDate": "2026-11-29",
-      "timeNote": "2026-11-28～11-29　12:00–20:00。設舞台表演、本地 VTuber 見面會（金魚ひり-HiRi-、皇咲REINA、723）、Cosplay 巡遊、同人市集。Cosplayer 變身召集賞 11/27–11/29：於場內「即賺分」商戶電子貨幣消費滿 HK$200 可獲電子現金券（以現場及主辦公布為準）。",
-      "place": "觀塘 The ANGLE（巧明街 98 號）L1 中庭、L8 活動空間及 L9 Sky ANGLE",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%A7%80%E5%A1%98%20The%20ANGLE%EF%BC%88%E5%B7%A7%E6%98%8E%E8%A1%97%2098%20%E8%99%9F%EF%BC%89L1%20%E4%B8%AD%E5%BA%AD%E3%80%81L8%20%E6%B4%BB%E5%8B%95%E7%A9%BA%E9%96%93%E5%8F%8A%20L9%20Sky%20ANGLE",
-      "price": "免費入場",
-      "ticketUrl": "",
-      "ticketNote": "免費入場",
-      "source": "https://www.jetsotoday.com/dreamer-fiesta-20261129/",
-      "notes": "2026-11-29 新建（補報漏報；今日最後一日）。主辦 AGI Culture／Dreamer Fiesta。來源：https://www.jetsotoday.com/dreamer-fiesta-20261129/ ；另見 htt…",
-      "featured": false,
-      "verifiedAt": "2026-11-29",
-      "sample": false
-    },
-    {
       "id": "f2d87f75cf9b748b",
       "title": "《家庭教師 HITMAN REBORN!》damask code style fair 紀念 Gratte @ animate 香港",
       "status": "進行中",
@@ -352,29 +285,6 @@
       "sample": false
     },
     {
-      "id": "bb04b626e197c7e4",
-      "title": "fhána 15th Anniversary Tour 2026 “Worldlines” in HongKong",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "演唱會",
-      "ips": [
-        "anisong"
-      ],
-      "date": "2026-11-29",
-      "endDate": "2026-11-29",
-      "timeNote": "19:00 入場／20:00 開演（HKT）；暖場：meheme めへめ",
-      "place": "觀塘 茶豆 CHAMAME LIVEHOUSE",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%A7%80%E5%A1%98%20%E8%8C%B6%E8%B1%86%20CHAMAME%20LIVEHOUSE",
-      "price": "VIP HK$880（優先入場＋簽名海報＋演後攝影）／GA HK$580（附海報）；另加 HK$20 Drink Ticket",
-      "ticketUrl": "https://www.tickets.neon-lit.com/zh-hant/fhana-worldlines2026",
-      "ticketNote": "09-23 13:00 起公開發售：tickets.neon-lit.com（主辦 NEON LIT）。此前完售 VIP 於 11/26 18:00 加開；已買 GA 者可現場補差價升級（有限、售完即止）",
-      "source": "https://www.tickets.neon-lit.com/zh-hant/fhana-worldlines2026",
-      "notes": "《小林家的龍女僕》《有頂天家族》主題曲樂隊 2026-11-28 核實：11/29 場如期（20:00 開演，茶豆 CHAMAME，暖場 meheme）。此前完售 VIP 於 11/26 18:00 加開；已買 GA 者可現場補差價升級（…",
-      "featured": false,
-      "verifiedAt": "2026-11-29",
-      "sample": false
-    },
-    {
       "id": "57b3856797bc8dc2",
       "title": "劇場版 來自深淵：覺醒的神秘",
       "status": "即將開始",
@@ -385,16 +295,16 @@
       ],
       "date": "2026-12-03",
       "endDate": "2026-12-03",
-      "timeNote": "2026-12-03（四）公映；12/1（二）優先場。wmoov 仍見 12/1 英皇圍方 20:15 $65 優先場；12/3 公映場次仍未公布。片長 1 小時 11 分，級別待定。特典場 A 將於 11/30 約 12:00 預售：12/5 英皇荃新天地 20:10、12/6 英皇圍方 20:10／屯門新都 20:40；特典為港製角色小卡一套（5 款）＋港製明信片一套（2 款）",
+      "timeNote": "2026-12-03（四）港澳上映；12/1 英皇圍方 20:15 $65 優先場仍在（餘位極少）。12/3 公映場次仍未公布。特典場 A：英皇場 11/30 約 12:00 預售（12/5 荃新天地 20:10、12/6 圍方 20:10／屯門 20:40）；MCL 場 11/30 15:00 預售、劃一 $115（12/5 K11 15:50、12/6 德福 17:40；特典港製角色小卡 5 款＋A6 明信片 2 款）。",
       "place": "全港院線（場次陸續出）　發行：木棉花香港；12/1 優先場見英皇圍方",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%A8%E6%B8%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E9%99%B8%E7%BA%8C%E5%87%BA%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF%EF%BC%9B12%2F1%20%E5%84%AA%E5%85%88%E5%A0%B4%E8%A6%8B%E8%8B%B1%E7%9A%87%E5%9C%8D%E6%96%B9",
       "price": "木棉花前賣券套票組 HK$110（換票證＋主視覺 PVC 小卡；不適用特典場）；戲院票價未公布",
       "ticketUrl": "https://m.wmoov.com/movie/showtimes/74350",
-      "ticketNote": "Muse HK shop 前賣券；12/1 圍方優先場預售中；特典場 A 11/30 約 12:00 預售（英皇戲院）；12/3 公映場次仍未公布",
+      "ticketNote": "院線／wmoov；特典場 A 今日開售：英皇約 12:00、MCL 15:00（以院線為準）",
       "source": "https://acgevent.com/archives/40059",
       "notes": "2026-11-12 核實：Muse HK shop 已開售前賣券套票組 HK$110（換票證 1 張＋特製主視覺 PVC 小卡；每人限 4 套；11 月中下旬起配送；不適用特典場）。wmoov 現時未見專頁／場次。特典場資訊仍待公布。…",
       "featured": false,
-      "verifiedAt": "2026-11-28",
+      "verifiedAt": "2026-11-30",
       "sample": false
     },
     {
@@ -406,7 +316,7 @@
       "ips": [],
       "date": "2026-12-03",
       "endDate": "2026-12-03",
-      "timeNote": "2026-12-03（四）香港公映；2D／MX4D／4DX；wmoov 片長 55 分，級別待定；入場特典已公布；場次／前售仍未開",
+      "timeNote": "2026-12-03（四）香港公映；2D／MX4D／4DX；wmoov 片長 55 分，級別 I 級；入場特典已公布；場次／前售仍未開",
       "place": "香港：MCL（K11 Art House、德福、AIRSIDE、Movie Town）；Cinema City（愉景新城 Candy Park）；CGV D2 Place；百老匯（B+ apm、GALA、B+ MOKO、MOViE MOViE Cityplaza、YOHO、Premiere Elements、葵芳、嘉湖銀座）；影藝（青衣城、MegaBox）。場次仍未公布",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%EF%BC%9AMCL%EF%BC%88K11%20Art%20House%E3%80%81%E5%BE%B7%E7%A6%8F%E3%80%81AIRSIDE%E3%80%81Movie%20Town%EF%BC%89%EF%BC%9BCinema%20City%EF%BC%88%E6%84%89%E6%99%AF%E6%96%B0%E5%9F%8E%20Candy%20Park%EF%BC%89%EF%BC%9BCGV%20D2%20Place%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%EF%BC%88B%2B%20apm%E3%80%81GALA%E3%80%81B%2B%20MOKO%E3%80%81MOViE%20MOViE%20Cityplaza%E3%80%81YOHO%E3%80%81Premiere%20Elements%E3%80%81%E8%91%B5%E8%8A%B3%E3%80%81%E5%98%89%E6%B9%96%E9%8A%80%E5%BA%A7%EF%BC%89%EF%BC%9B%E5%BD%B1%E8%97%9D%EF%BC%88%E9%9D%92%E8%A1%A3%E5%9F%8E%E3%80%81MegaBox%EF%BC%89%E3%80%82%E5%A0%B4%E6%AC%A1%E4%BB%8D%E6%9C%AA%E5%85%AC%E5%B8%83",
       "price": "票價未公布。入場特典：2D「決戰開始」／MX4D「跨越雙壁」／4DX「關鍵一勝」香港版 A3 海報（限量、先到先得；只限正場，不適用優惠／換票證）",
@@ -415,7 +325,7 @@
       "source": "https://wmoov.com/movie/details/74196",
       "notes": "2026-11-04 新建；發行新映影片；日語；約55分鐘；2D／4DX／MX4D。日本 2026-10-09 上映。2026-11-12 核實：wmoov showtimes/74196 仍無場次；片長／級別仍待定。 2026-11-1…",
       "featured": false,
-      "verifiedAt": "2026-11-28",
+      "verifiedAt": "2026-11-30",
       "sample": false
     },
     {
@@ -510,6 +420,29 @@
       "sample": false
     },
     {
+      "id": "3d12b9dc700b6b8d",
+      "title": "Uki-Uki 同人盛會 @ 啟德雙子匯",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "展會",
+      "ips": [
+        "多 IP"
+      ],
+      "date": "2026-12-05",
+      "endDate": "2026-12-06",
+      "timeNote": "2026-12-05～12-06　12:00–20:00（Eventbrite）",
+      "place": "啟德雙子匯一期 The Twins 10/F TT hall（協調道 12 號）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%95%9F%E5%BE%B7%E9%9B%99%E5%AD%90%E5%8C%AF%E4%B8%80%E6%9C%9F%20The%20Twins%2010%2FF%20TT%20hall%EF%BC%88%E5%8D%94%E8%AA%BF%E9%81%93%2012%20%E8%99%9F%EF%BC%89",
+      "price": "未完全公布（Eventbrite「1000」票已顯示售罄）",
+      "ticketUrl": "https://www.eventbrite.hk/e/1000-tickets-2005166054647",
+      "ticketNote": "Eventbrite「1000」票已顯示售罄；是否另有入場票／票價待主辦公布",
+      "source": "https://anihk.com/events/uki-uki-2026",
+      "notes": "2026-11-30 補建（先前封存滿 28 日刪除項可能包含此 12 月檔期，情況類似誤刪後補建嘅 Rainbow Gala 34）。主辦 Uki-Uki 同人盛會。Eventbrite 列 12/5–6 12:00–20:00，場地啟…",
+      "featured": false,
+      "verifiedAt": "2026-11-30",
+      "sample": false
+    },
+    {
       "id": "085a4a9936a46c7e",
       "title": "劇場版 百變小櫻之再見MAGIC咭（首次香港戲院上映）",
       "status": "即將開始",
@@ -527,7 +460,7 @@
       "source": "https://m.wmoov.com/movie/details/73499",
       "notes": "2000 年第二部劇場版；香港以前只曾喺翡翠台播放，從未上映戲院；10-06 WMOOV 標暫定 12-10 上映，戲院未公布；木棉花預告見 https://acgevent.com/archives/40040。2026-11-12 核…",
       "featured": false,
-      "verifiedAt": "2026-11-28",
+      "verifiedAt": "2026-11-30",
       "sample": false
     },
     {
