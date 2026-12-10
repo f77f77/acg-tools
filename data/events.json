@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -373,8 +373,8 @@
     {
       "id": "085a4a9936a46c7e",
       "title": "劇場版 百變小櫻之再見MAGIC咭（首次香港戲院上映）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
       "date": "2026-12-10",
@@ -388,14 +388,35 @@
       "source": "https://m.wmoov.com/movie/details/73499",
       "notes": "2000 年第二部劇場版；香港以前只曾喺翡翠台播放，從未上映戲院；10-06 WMOOV 標暫定 12-10 上映，戲院未公布；木棉花預告見 https://acgevent.com/archives/40040。2026-11-12 核…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-10",
+      "sample": false
+    },
+    {
+      "id": "62e2eecb04f7415b",
+      "title": "特典場｜《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場",
+      "status": "進行中",
+      "notionStatus": "進行中",
+      "category": "電影",
+      "ips": [],
+      "date": "2026-12-10",
+      "endDate": "2026-12-11",
+      "timeNote": "2026-12-10 核實（amccinemas 獨立片名「完美解決特典場」）：12/10（四）太古城 14:20 $100、元朗 YOHO 18:45 $100、apm 4DX 14:40 $170；12/11（五）太古城 14:25 $100、元朗 YOHO 18:50 $100、apm 4DX 14:40 $170。共 6 場、3 間戲院。",
+      "place": "MOViE MOViE Cityplaza 太古城、MY CINEMA YOHO MALL 元朗、B+ cinema apm 觀塘 4DX。發行：新映影片",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81MY%20CINEMA%20YOHO%20MALL%20%E5%85%83%E6%9C%97%E3%80%81B%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%204DX%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
+      "price": "HK$100（太古城、YOHO）；apm 4DX HK$170",
+      "ticketUrl": "",
+      "ticketNote": "",
+      "source": "https://amccinemas.com.hk/zh/電影/電影-名偵探光之美少女-不可思議庭園與2人的秘密-完美解決特典場/",
+      "notes": "2026-12-10 新建（特典場另開獨立列）。amccinemas 有獨立片名《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場，列出 12/10–12/11 共 6 場。ACGEvent 2026-11-12（更新 1…",
+      "featured": false,
+      "verifiedAt": "2026-12-10",
       "sample": false
     },
     {
       "id": "0c159db5fa092a1e",
       "title": "特典場｜《哥斯拉-0.0》IMAX最後決戰特典場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [
         "哥斯拉",
@@ -412,14 +433,14 @@
       "source": "",
       "notes": "2026-12-08 新建（特典場另開獨立列）。MCL 即日上映列表有獨立片名「《哥斯拉-0.0》IMAX最後決戰特典場」，全部在 K11 Art House IMAX。特典內容未能在官方頁直接核實。正片見原列：哥斯拉-0.0。 2026…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-10",
       "sample": false
     },
     {
       "id": "3d88992b2b319baf",
       "title": "MegaHouse X'mas Festival @ 東港城",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "快閃店",
       "ips": [],
       "date": "2026-12-10",
@@ -433,7 +454,7 @@
       "source": "https://konggokhk.com/eastpoint_city_winter_rally_2026/",
       "notes": "2026-11-23 新建。東港城「超次元冬幻祭」第三階段；以《新世紀 GPX 高智能方程式》35 週年及 MegaHobby EXPO 2026 香港站為主題，香港首次展出 1:1.6「Zenith Asurada AKF-0/G」，並…",
       "featured": false,
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-12-10",
       "sample": false
     },
     {
@@ -532,27 +553,6 @@
       "sample": false
     },
     {
-      "id": "04441644502f385f",
-      "title": "特典場｜《樂園追放》4K修復版 優先特典場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
-      "category": "電影",
-      "ips": [],
-      "date": "2026-12-12",
-      "endDate": "2026-12-12",
-      "timeNote": "優先特典場 12/12（六）。2026-12-07 核實（KinoHK）：MCL 德福 13:00 $120 已滿座（昨日座位未知）；百老匯 GALA 19:35 $120 現仍列出、未標滿座（昨日 wmoov 曾標滿座後一度唔見，以院線為準）；英皇圍方 19:30 $130 現仍列出（昨日 wmoov 已標滿座，以院線為準）。星達 the sky 14:20 本輪 KinoHK 未列出（昨日 wmoov 已標滿座）。官方確認德福場送「蒼穹繁星」A3 海報；其他院線特典領取以院線為準。\n2026-12-08 核實：百老匯官頁（movie/1674）GALA 19:35 $120，餘 71/191。KinoHK：英皇圍方 19:30 $130 仍列出、未標少量／滿座；GALA 19:35 $120 仍列出。MCL 德福 13:00、星達 the sky 14:20 本輪 KinoHK 未列出（MCL 即日上映列表亦無優先特典場獨立項；昨日德福已滿座、the sky 昨日 wmoov 滿座），未能確認是否仍有票。",
-      "place": "12/12 MCL 德福、星達 the sky、英皇圍方、百老匯 GALA。發行：新映影片",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F12%20MCL%20%E5%BE%B7%E7%A6%8F%E3%80%81%E6%98%9F%E9%81%94%20the%20sky%E3%80%81%E8%8B%B1%E7%9A%87%E5%9C%8D%E6%96%B9%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
-      "price": "多數場次劃一 $120（特典：「蒼穹繁星」A3 海報 1 張，MCL 德福已公布）。wmoov 現列 the sky $90；KinoHK 列圍方 $130（wmoov $120），以院線為準。",
-      "ticketUrl": "https://wmoov.com/movie/showtimes/74417?date=2026-12-12",
-      "ticketNote": "12/4（五）12:00 開售。MCL 網站／App／德福票房。網上開售或稍有延遲。入場憑實體戲票派發海報，每票一張，數量有限。",
-      "source": "https://anihk.com/news/expelled-from-paradise-hong-kong-4k-telford-sneak-screening",
-      "notes": "2026-12-02 新建（特典場另開獨立列）。MCL 於 12/1 公布，放映 2014 年《樂園追放》4K 修復版（水島精二執導、虛淵玄編劇；MCL 列片長 104 分鐘，日語中英文字幕），並非續篇《心之共鳴》。香港限定公映仍為 20…",
-      "featured": false,
-      "verifiedAt": "2026-12-08",
-      "sample": false
-    },
-    {
       "id": "64943c09e790ed9b",
       "title": "特典場｜《來自深淵：覺醒的神秘》特典場 B",
       "status": "即將開始",
@@ -573,6 +573,27 @@
       "notes": "2026-12-02 新建（特典場另開獨立列）。ANIHK（12/1）據 MCL 公布特典場 B：12/12 德福 17:40、12/13 K11 13:45，劃一 $125，特典為香港場「複製原畫明信片」一套 5 款。英皇戲院（@emp…",
       "featured": false,
       "verifiedAt": "2026-12-08",
+      "sample": false
+    },
+    {
+      "id": "04441644502f385f",
+      "title": "特典場｜《樂園追放》4K修復版 優先特典場",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2026-12-12",
+      "endDate": "2026-12-13",
+      "timeNote": "優先特典場 12/12（六）及 12/13（日）。2026-12-07 核實（KinoHK）：MCL 德福 13:00 $120 已滿座（昨日座位未知）；百老匯 GALA 19:35 $120 現仍列出、未標滿座（昨日 wmoov 曾標滿座後一度唔見，以院線為準）；英皇圍方 19:30 $130 現仍列出（昨日 wmoov 已標滿座，以院線為準）。星達 the sky 14:20 本輪 KinoHK 未列出（昨日 wmoov 已標滿座）。官方確認德福場送「蒼穹繁星」A3 海報；其他院線特典領取以院線為準。\n2026-12-08 核實：百老匯官頁（movie/1674）GALA 19:35 $120，餘 71/191。KinoHK：英皇圍方 19:30 $130 仍列出、未標少量／滿座；GALA 19:35 $120 仍列出。MCL 德福 13:00、星達 the sky 14:20 本輪 KinoHK 未列出（MCL 即日上映列表亦無優先特典場獨立項；昨日德福已滿座、the sky 昨日 wmoov 滿座），未能確認是否仍有票。\n2026-12-10 核實（amccinemas）：12/12 GALA 朗豪坊 19:35 $120（頁面標 63%）；12/12 英皇大圍圍方 19:30 $130（頁面標 100%）。12/13（日）加場：百老匯 GALA 朗豪坊 19:35 $120（62%）；英皇荃灣荃新天地 19:35 $130（96%）。頁面百分比未註明係剩餘定已售，不作滿座判定。",
+      "place": "12/12 MCL 德福、星達 the sky、英皇圍方、百老匯 GALA。12/13 百老匯 GALA 朗豪坊、英皇荃灣荃新天地。發行：新映影片",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F12%20MCL%20%E5%BE%B7%E7%A6%8F%E3%80%81%E6%98%9F%E9%81%94%20the%20sky%E3%80%81%E8%8B%B1%E7%9A%87%E5%9C%8D%E6%96%B9%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%E3%80%8212%2F13%20%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81%E8%8B%B1%E7%9A%87%E8%8D%83%E7%81%A3%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
+      "price": "多數場次劃一 $120（特典：「蒼穹繁星」A3 海報 1 張，MCL 德福已公布）。wmoov 現列 the sky $90；KinoHK 列圍方 $130（wmoov $120），以院線為準。",
+      "ticketUrl": "https://wmoov.com/movie/showtimes/74417?date=2026-12-12",
+      "ticketNote": "12/4（五）12:00 開售。MCL 網站／App／德福票房。網上開售或稍有延遲。入場憑實體戲票派發海報，每票一張，數量有限。",
+      "source": "https://anihk.com/news/expelled-from-paradise-hong-kong-4k-telford-sneak-screening",
+      "notes": "2026-12-02 新建（特典場另開獨立列）。MCL 於 12/1 公布，放映 2014 年《樂園追放》4K 修復版（水島精二執導、虛淵玄編劇；MCL 列片長 104 分鐘，日語中英文字幕），並非續篇《心之共鳴》。香港限定公映仍為 20…",
+      "featured": false,
+      "verifiedAt": "2026-12-10",
       "sample": false
     },
     {
@@ -664,6 +685,27 @@
       "sample": false
     },
     {
+      "id": "62d49e731c2c5155",
+      "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》聖誕特典場",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2026-12-18",
+      "endDate": "2026-12-20",
+      "timeNote": "聖誕特典場 12/18–12/20。木棉花香港／英皇公布場次（X 轉載 2026-12-08 場次表）：12/18（五）英皇戲院Plus+ 大圍圍方 15:30、英皇戲院康城 15:40；12/19（六）英皇戲院 屯門新都商場 11:15、Festival Grand Cinema 14:00（另有澳門 Galaxy 12:30，不入表）；12/20（日）MCL 德福戲院 13:10。戲票 12/14（一）中午 12:00 起陸續開賣。入場送限量聖誕特典套裝（角色聖誕卡＋小櫻明信片一套 2 款）。MCL Instagram 只寫 12/19 及 12/20；HKMovie6 獨立片名頁標上映日期 2026-12-18，與場次表 12/18 起一致。",
+      "place": "12/18 英皇戲院Plus+ 大圍圍方、英皇戲院康城；12/19 英皇屯門新都商場、Festival Grand Cinema；12/20 MCL 德福戲院。正片發行：木棉花香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F18%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E5%BA%B7%E5%9F%8E%EF%BC%9B12%2F19%20%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%E3%80%81Festival%20Grand%20Cinema%EF%BC%9B12%2F20%20MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
+      "price": "票價未公布。特典：限量聖誕特典套裝（角色聖誕卡＋小櫻明信片）",
+      "ticketUrl": "",
+      "ticketNote": "預售 12/14 12:00 起，MCL",
+      "source": "https://www.instagram.com/mcl_cinemas/p/DgrNJHkJcYz/",
+      "notes": "2026-12-09 新建（特典場另開獨立列）。MCL Cinemas Instagram（約今日稍早）公布《劇場版 百變小櫻之再見MAGIC咭》限定「聖誕特典場」，12/19 及 12/20 舉行；入場即送限量聖誕特典套裝，一次過收藏角…",
+      "featured": false,
+      "verifiedAt": "2026-12-10",
+      "sample": false
+    },
+    {
       "id": "152945d3d87c85a0",
       "title": "久保田未夢 香港 Fan Meeting 2026",
       "status": "即將開始",
@@ -682,27 +724,6 @@
       "notes": "2026-11-04 新建；i☆Ris 成員；主辦黑眼圈文化（@PandaE_C）／NonStop Hong Kong；票務詳情官方稱11月上旬公布。 2026-11-18 核實：主辦 @PandaE_C 11/17 公布票務，uutix…",
       "featured": false,
       "verifiedAt": "2026-11-18",
-      "sample": false
-    },
-    {
-      "id": "62d49e731c2c5155",
-      "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》聖誕特典場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
-      "category": "電影",
-      "ips": [],
-      "date": "2026-12-19",
-      "endDate": "2026-12-20",
-      "timeNote": "聖誕特典場 12/19–12/20。MCL 公布戲票 12/14（一）中午 12:00 開賣。入場送限量聖誕特典套裝（角色聖誕卡＋小櫻明信片）。HKMovie6 該獨立片名頁標上映日期 2026-12-18，與 MCL 公告 12/19–20 有出入，暫以 MCL 為準；戲院／時間／票價未公布。",
-      "place": "MCL 院線（場次戲院未公布）。正片發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E6%88%B2%E9%99%A2%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
-      "price": "票價未公布。特典：限量聖誕特典套裝（角色聖誕卡＋小櫻明信片）",
-      "ticketUrl": "",
-      "ticketNote": "預售 12/14 12:00 起，MCL",
-      "source": "https://www.instagram.com/mcl_cinemas/p/DgrNJHkJcYz/",
-      "notes": "2026-12-09 新建（特典場另開獨立列）。MCL Cinemas Instagram（約今日稍早）公布《劇場版 百變小櫻之再見MAGIC咭》限定「聖誕特典場」，12/19 及 12/20 舉行；入場即送限量聖誕特典套裝，一次過收藏角…",
-      "featured": false,
-      "verifiedAt": "2026-12-09",
       "sample": false
     },
     {
@@ -881,6 +902,29 @@
       "notes": "2026-11-19 補建漏報。索尼音樂藝人（SMA）2026-10-29 官方宣布 2027/1/9 香港見面會。日本演員／模特，實寫作品包括《我的幸福婚約》、《青春之旅》（アオハライド）、《彌留之國的愛麗絲》第三季等。主辦 wakuw…",
       "featured": false,
       "verifiedAt": "2026-11-19",
+      "sample": false
+    },
+    {
+      "id": "cf8a2310ea08e650",
+      "title": "9090 × 吉伊卡哇 POP UP TOUR（旺角 MOKO）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "快閃店",
+      "ips": [
+        "CHIIKAWA"
+      ],
+      "date": "2027-01-09",
+      "endDate": "2027-01-31",
+      "timeNote": "2027-01-09～2027-01-31。香港會場入場方式、商品供應及購買限制未公布，以當地官方公告為準。",
+      "place": "旺角 MOKO 新世紀廣場 1 樓",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20MOKO%20%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4%201%20%E6%A8%93",
+      "price": "入場方式未公布",
+      "ticketUrl": "",
+      "ticketNote": "",
+      "source": "https://collabo-cafe.com/zh-hant/events/collabo/chiikawa-9090-gal-2nd-popup-tour-2027/",
+      "notes": "2026-12-10 新建。日本街頭服飾品牌 9090 × Chiikawa 吉伊卡哇第二彈聯乘，POP UP TOUR 海外站包括香港。collabo-cafe 列香港會場 MOKO 新世紀廣場 1F，期間 2027-01-09～01-…",
+      "featured": false,
+      "verifiedAt": "2026-12-10",
       "sample": false
     },
     {
