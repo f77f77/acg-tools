@@ -53,7 +53,7 @@ TARGET_ASPECT = 16 / 9
 
 CONFIDENCE_THRESHOLD = 0.54
 MIN_MARGIN = 0.08  # fallback / floor for required_margin()
-AHASH_TOP_K = 40  # fixture-tuned; prefer null over wrong on full 262 atlas
+AHASH_TOP_K = 40  # Fixture-tuned to avoid wrong species on the full atlas.
 AHASH_MAX_HAM = 18
 HUE_BINS = 8
 HUE_DIST_THR = 0.75
@@ -479,7 +479,7 @@ def load_templates(tmpl_dir: Path, type_map: dict[str, set[str]]) -> list[dict]:
         for entry in atlas.get("entries") or []:
             sid = entry.get("speciesId")
             dex_key = entry.get("dexKey")
-            if not sid or not dex_key or dex_key in seen:
+            if not sid or not dex_key or dex_key in seen or entry.get("sameSpriteAs"):
                 continue
             seen.add(dex_key)
             im = crop_template(sheet, entry)
@@ -894,6 +894,8 @@ def main() -> int:
     null_n = 0
     total = 0
     n_ids = len({t["speciesId"] for t in templates})
+    atlas_path = SPRITES_DIR / "atlas.json"
+    atlas_count = len(load_atlas(atlas_path)["entries"]) if atlas_path.exists() else 0
     allow_n = 0
     allow_path = ROOT / "data/allowlist.json"
     if allow_path.exists():
@@ -909,7 +911,7 @@ def main() -> int:
         else f"{tmpl_dir.relative_to(ROOT)} (deprecated name-keyed PNGs)"
     )
     print(f"Templates: {len(templates)} crops / {n_ids} speciesIds from {src_label}")
-    print(f"Legal roster: atlas={n_ids} allowlist={allow_n} pokemon.json={poke_n}")
+    print(f"Legal roster: atlas={atlas_count} allowlist={allow_n} pokemon.json={poke_n}")
     print(
         f"ROI locked: panel={ENEMY_PANEL} thumb={THUMB_CROP} "
         f"CARD_GAP_FRAC={CARD_GAP_FRAC} PANEL_OUTER_MARGIN_FRAC={PANEL_OUTER_MARGIN_FRAC}"
@@ -1059,9 +1061,9 @@ def main() -> int:
         "Golisopod. test-2: Chesnaught, Mimikyu, Alolan Ninetales, Swampert, "
         "Hisuian Typhlosion, Greninja. test-4: Salamence, Rillaboom, Kingambit, "
         "Sylveon, Rotom-Wash, Sneasler.",
-        f"- Legal roster counts: atlas cells={n_ids}, allowlist={allow_n}, pokemon.json={poke_n}.",
+        f"- Legal roster counts: atlas cells={atlas_count}, allowlist={allow_n}, pokemon.json={poke_n}.",
         "- Enemy/ally form selector uses sibling legal forms grouped by nationalDex "
-        "(regional / gender / Rotom; Mega when present in the 262).",
+        "(regional / gender / Rotom, plus available Mega forms).",
         "",
     ]
     out_md.write_text("\n".join(lines), encoding="utf-8")
@@ -1126,7 +1128,10 @@ def main() -> int:
         out_dbg_md.write_text("\n".join(md), encoding="utf-8")
         print(f"Wrote {out_dbg_md.relative_to(ROOT)}")
 
-    return 0 if wrong == 0 else 2
+    if wrong or total != 30 or correct < 29:
+        print("Recognition regression: expected at least 29/30 correct and zero wrong species")
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

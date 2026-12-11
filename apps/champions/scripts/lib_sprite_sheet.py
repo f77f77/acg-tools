@@ -221,6 +221,8 @@ def templates_from_sheet(
     type_map = type_map or {}
     templates: list[dict[str, Any]] = []
     for entry in atlas.get("entries") or []:
+        if entry.get("sameSpriteAs"):
+            continue
         rect = {
             "x": int(entry["x"]),
             "y": int(entry["y"]),

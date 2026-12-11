@@ -31,14 +31,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { dataOutputsMatch, withDataUpdate, writeDataOutputs } from './data-output.mjs';
+import { checkDataRelease } from './check-data-release.mjs';
+import { latestUsageDay, normalizeUsageDay, recordsWithUsage } from './usage-snapshot.mjs';
+import { openUsageSpeciesCache } from './usage-species-cache.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const LEGAL_ALLOWLIST = path.join(ROOT, 'data/allowlist.json');
+const USAGE_ALLOWLIST = path.join(ROOT, 'data/usage-allowlist.json');
 const SCHEMA_VERSION = 2;
 const POKEAPI = 'https://pokeapi.co/api/v2';
 const CBD_ORIGIN = 'https://championsbattledata.com';
 const RATE_LIMIT_MS = 350;
 const UA = 'pokemon-champions-assistant-data-build/0.1 (+https://github.com/f77f77/pokemon-champions-assistant)';
+const SOURCES_NOTE =
+  'Classic PokéAPI base stats + nationalDex + forms[] including Mega. Move/item names from PokéAPI; VGC Doubles usage from the latest numbered CBD season folder. Rank-1 gaps use the latest complete daily snapshot from the same season. Legal Champions forms via map-legal-allowlist.mjs. See assets/CREDITS.md.';
 
 /** Explicit showdownId → PokéAPI species + default form pokemon endpoint. */
 const SHOWDOWN_OVERRIDES = {
@@ -176,9 +185,8 @@ function formatUsageDate(d = new Date()) {
 }
 
 /**
- * CBD folder codes → Champions regulation names (site copy).
- * M4 = Regulation M-A, M5 = M-B, M6 = M-C, M7 = M-D, …
- * Never hardcode M5; resolve the latest folder from /api/index.
+ * CBD folders track Ranked Battle seasons. Each regulation spans several seasons.
+ * Unknown seasons keep their folder code until the official regulation is known.
  */
 function cbdFolderToRegulation(seasonCode) {
   const raw = String(seasonCode || '').trim();
@@ -186,7 +194,10 @@ function cbdFolderToRegulation(seasonCode) {
   const m = raw.match(/^M(\d+)$/i);
   if (!m) return raw;
   const n = Number(m[1]);
-  if (n >= 4 && n <= 26) return `Regulation M-${String.fromCharCode(64 + n - 3)}`;
+  if (n >= 1 && n <= 2) return 'Regulation M-A';
+  if (n >= 3 && n <= 5) return 'Regulation M-B';
+  if (n >= 6 && n <= 8) return 'Regulation M-C';
+  if (n === 9) return 'Regulation M-D';
   return `M${n}`;
 }
 
@@ -194,7 +205,7 @@ function isNumberedCbdSeason(s) {
   return /^M\d+$/i.test(String(s || '').trim());
 }
 
-/** Newest regulation folder from /api/index — dailyDataFolders[0] or battleDataFolders[0] (M6 today). */
+/** Newest season folder from the CBD index. */
 function pickLatestCbdSeason(index) {
   const daily = Array.isArray(index?.dailyDataFolders) ? index.dailyDataFolders : [];
   const folders = Array.isArray(index?.battleDataFolders) ? index.battleDataFolders : [];
@@ -228,15 +239,15 @@ async function ensureCbdSeason() {
   );
   if (/^current$/i.test(cbdSeason.defaultSeason) && isNumberedCbdSeason(season)) {
     console.log(
-      '  note: defaultSeason Current currently matches the latest numbered folder row-for-row; we still pass ?season= so M-B/M5 is never implied.',
+      '  Using an explicit season folder instead of the Current alias.',
     );
   }
   return cbdSeason;
 }
 
-function formatUsageSourceLabel(d = new Date()) {
+function formatUsageSourceLabel(day) {
   const reg = cbdSeason.regulation ? ` · ${cbdSeason.regulation}` : '';
-  return `VGC Doubles (2v2 / 6-pick-4)${reg} · championsbattledata.com · 更新 ${formatUsageDate(d)}`;
+  return `VGC Doubles (2v2 / 6-pick-4)${reg} · championsbattledata.com · 更新 ${day}`;
 }
 
 function doublesBattleUrl(showdownId, { days } = {}) {
@@ -263,7 +274,7 @@ function sleep(ms) {
 }
 
 function parseArgs(argv) {
-  let allowlistPath = path.join(ROOT, 'data/allowlist.json');
+  let allowlistPath;
   let dryRun = false;
   let updateAllowlist = false;
   let usageOnly = false;
@@ -283,7 +294,8 @@ function parseArgs(argv) {
       allowlistPath = path.resolve(ROOT, raw);
     } else if (a === '--help' || a === '-h') {
       console.log(
-        `Usage: node scripts/build-pokemon-data.mjs [--allowlist=data/allowlist.json] [--update-allowlist] [--top=50] [--usage-only] [--flavor-only] [--dry-run]`,
+        'Usage: node scripts/build-pokemon-data.mjs [--allowlist=data/allowlist.json] [--usage-only | --flavor-only] [--dry-run]\n' +
+        '       node scripts/build-pokemon-data.mjs --update-allowlist [--allowlist=data/usage-allowlist.json] [--top=50] [--dry-run]',
       );
       process.exit(0);
     } else {
@@ -291,6 +303,7 @@ function parseArgs(argv) {
       process.exit(1);
     }
   }
+  allowlistPath ??= updateAllowlist ? USAGE_ALLOWLIST : LEGAL_ALLOWLIST;
   return { allowlistPath, dryRun, updateAllowlist, usageOnly, flavorOnly, topN };
 }
 
@@ -323,33 +336,37 @@ function readAllowlist(filePath) {
 }
 
 async function fetchJson(url) {
-  let lastErr = null;
   for (let attempt = 0; attempt < 5; attempt++) {
+    let response;
     try {
-      const res = await fetch(url, {
+      response = await fetch(url, {
         headers: { Accept: 'application/json', 'User-Agent': UA },
+        signal: AbortSignal.timeout(15000),
       });
-      if (res.status === 429 || res.status >= 500) {
-        lastErr = new Error(`HTTP ${res.status} for ${url}`);
-        await sleep(RATE_LIMIT_MS * (attempt + 2));
-        continue;
-      }
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return res.json();
     } catch (err) {
-      lastErr = err;
-      if (attempt < 4) await sleep(RATE_LIMIT_MS * (attempt + 2));
+      if (attempt === 4) throw new Error(`Network request failed for ${url}`, { cause: err });
     }
+    if (response?.ok) return response.json();
+    if (response) {
+      const transient = response.status === 429 || response.status >= 500;
+      await response.body?.cancel();
+      if (!transient || attempt === 4) throw new Error(`HTTP ${response.status} for ${url}`);
+    }
+    await sleep(RATE_LIMIT_MS * (attempt + 2));
   }
-  throw lastErr || new Error(`HTTP retry exhausted for ${url}`);
 }
 
 let lastFetch = 0;
+const pokeapiCache = new Map();
 async function rateLimitedJson(url) {
+  const pokeapi = url.startsWith(`${POKEAPI}/`);
+  if (pokeapi && pokeapiCache.has(url)) return pokeapiCache.get(url);
   const wait = RATE_LIMIT_MS - (Date.now() - lastFetch);
   if (wait > 0) await sleep(wait);
   lastFetch = Date.now();
-  return fetchJson(url);
+  const data = await fetchJson(url);
+  if (pokeapi) pokeapiCache.set(url, data);
+  return data;
 }
 
 async function rateLimitedJsonOptional(url) {
@@ -482,19 +499,17 @@ async function localizeItemRows(itemRows, itemCache) {
   const out = [];
   for (const row of itemRows) {
     const slug = row.id || toPokeapiMoveSlug(row.nameEn);
-    let rec = itemCache.get(slug);
-    if (!rec) {
+    if (!itemCache.has(slug)) {
+      let translated = null;
       try {
         const data = await rateLimitedJson(`${POKEAPI}/item/${encodeURIComponent(slug)}`);
-        rec = { slug, names: pickNames(data.names) };
-      } catch {
-        rec = { slug, names: { en: row.nameEn, 'zh-Hant': null, ja: null } };
-      }
-      itemCache.set(slug, rec);
+        translated = pickNames(data.names)['zh-Hant'];
+      } catch { /* keep the English label when no translation is available */ }
+      itemCache.set(slug, translated);
     }
     out.push({
       ...row,
-      nameZh: rec.names?.['zh-Hant'] || row.nameEn,
+      nameZh: itemCache.get(slug) || row.nameEn,
     });
   }
   return out;
@@ -526,7 +541,11 @@ function formatPct(n) {
 
 function categoryRows(data, category) {
   const rows = Array.isArray(data?.rows) ? data.rows : [];
-  return rows.filter((r) => r && r.category === category && r.name);
+  return rows.filter((r) => {
+    if (!r || r.category !== category || !r.name) return false;
+    const percentage = parsePct(r);
+    return percentage !== null && percentage >= 0 && percentage <= 100;
+  });
 }
 
 function movesLookComplete(moveRows) {
@@ -623,36 +642,46 @@ async function fetchCbdDoublesUsage(showdownId, { moveLimit = 6, itemLimit = 10 
   try {
     await ensureCbdSeason();
     const current = await rateLimitedJsonOptional(doublesBattleUrl(showdownId));
+    const today = formatUsageDate();
+    const verifiedDay = (snapshot) => {
+      if (snapshot?.season && snapshot.season !== cbdSeason.season) return '';
+      const day = normalizeUsageDay(snapshot?.date);
+      return day <= today ? day : '';
+    };
     let chosen = current;
+    let chosenDay = verifiedDay(chosen);
     let chosenMoves = categoryRows(current, 'move');
-    if (!movesLookComplete(chosenMoves)) {
+    if (!chosenDay || !movesLookComplete(chosenMoves)) {
       const dailyPack = await rateLimitedJsonOptional(doublesBattleUrl(showdownId, { days: 7 }));
       const days = Array.isArray(dailyPack?.daily) ? dailyPack.daily : [];
       for (const day of days) {
+        const date = verifiedDay(day);
         const m = categoryRows(day, 'move');
-        if (movesLookComplete(m)) {
+        if (date && movesLookComplete(m)) {
           chosen = day;
+          chosenDay = date;
           chosenMoves = m;
           console.log(
-            `  Doubles fallback ${showdownId}: ${day.date || day.source || 'daily'} (${cbdSeason.season} CSV missing rank-1 moves)`,
+            `  Doubles fallback ${showdownId}: ${date} (${cbdSeason.season}; current snapshot lacks a usable date or rank-1 moves)`,
           );
           break;
         }
       }
     }
-    if (!chosen) return { moves: [], items: [], meta: null };
+    if (!chosenDay) return { moves: [], items: [], meta: null };
     const items = categoryRows(chosen, 'held_item');
+    if (!chosenMoves.length && !items.length) return { moves: [], items: [], meta: null };
     return {
       moves: toUsageRows(chosenMoves, { limit: moveLimit }),
       items: toUsageRows(items, { asItem: true, limit: itemLimit }),
       meta: {
         source: 'championsbattledata.com',
         format: 'Doubles',
-        season: chosen.season ?? cbdSeason.season ?? current?.season ?? 'Current',
+        season: cbdSeason.season || chosen.season || 'Current',
         regulation: cbdSeason.regulation || null,
         battleSource: chosen.source ?? current?.source ?? null,
-        usageSnapshot: chosen.date || 'current',
-        label: formatUsageSourceLabel(new Date()),
+        usageSnapshot: chosen.date,
+        label: formatUsageSourceLabel(chosenDay),
       },
     };
   } catch (err) {
@@ -698,7 +727,7 @@ async function fetchTopDoublesFromCbdIndex(topN) {
   return ranked;
 }
 
-function writeAllowlist(filePath, ranked, topN) {
+function writeUsageAllowlist(filePath, ranked, topN) {
   const payload = {
     description:
       'Champions / Showdown IDs — top N by CBD Doubles (Current) usage position. Refresh: node scripts/build-pokemon-data.mjs --update-allowlist --top=50. Usage % from CBD Doubles (2v2 / 6-pick-4).',
@@ -709,7 +738,7 @@ function writeAllowlist(filePath, ranked, topN) {
     showdownIds: ranked.map((r) => r.showdownId),
   };
   fs.writeFileSync(filePath, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`wrote allowlist ${path.relative(ROOT, filePath)} (${ranked.length} ids)`);
+  console.log(`wrote usage rankings ${path.relative(ROOT, filePath)} (${ranked.length} ids)`);
 }
 
 async function loadFormEntry(varietyPokemonName, cbdShowdownId, doublesCache) {
@@ -746,11 +775,9 @@ async function loadFormEntry(varietyPokemonName, cbdShowdownId, doublesCache) {
       doublesCache.set(cbdShowdownId, await fetchCbdDoublesUsage(cbdShowdownId));
     }
     const { moves, items, meta } = doublesCache.get(cbdShowdownId);
-    if (moves?.length) {
-      vgcDoublesMoves = moves;
-      vgcDoublesMeta = meta;
-    }
+    if (moves?.length) vgcDoublesMoves = moves;
     if (items?.length) vgcDoublesItems = items;
+    vgcDoublesMeta = meta;
   }
 
   return {
@@ -766,7 +793,8 @@ async function loadFormEntry(varietyPokemonName, cbdShowdownId, doublesCache) {
       .sort((a, b) => a.slot - b.slot)
       .map((a) => a.ability.name),
     isDefault: Boolean(pokemonData.is_default),
-    ...(vgcDoublesMoves ? { vgcDoublesMoves, vgcDoublesMeta } : {}),
+    ...(vgcDoublesMoves ? { vgcDoublesMoves } : {}),
+    ...(vgcDoublesMeta ? { vgcDoublesMeta } : {}),
     ...(vgcDoublesItems ? { vgcDoublesItems } : {}),
   };
 }
@@ -884,12 +912,12 @@ async function buildPokemonRecord(showdownId, doublesCache, entryHint = null) {
   const { moves: doublesMoves, items: doublesItems, meta: doublesMeta } = doublesCache.get(showdownId);
   if (doublesMoves.length) {
     record.vgcDoublesMoves = doublesMoves;
-    record.vgcDoublesMeta = doublesMeta;
     for (const m of doublesMoves) {
       if (m.nameEn && !moveNames.includes(m.nameEn)) moveNames.push(m.nameEn);
     }
   }
   if (doublesItems?.length) record.vgcDoublesItems = doublesItems;
+  if (doublesMeta) record.vgcDoublesMeta = doublesMeta;
 
   // Forms list: skip full variety crawl in legal-form mode (entry has pokemonSlug) for speed.
   // Still attach a single self form so UI form metadata stays available.
@@ -990,91 +1018,126 @@ async function buildMoveRecord(displayOrSlug, cache) {
   }
 }
 
-function writeOutputs({ pokemon, moves, meta }, dryRun) {
-  const payloads = {
-    'pokemon.json': pokemon,
-    'moves.json': moves,
-    'meta.json': meta,
-  };
-  const targets = [path.join(ROOT, 'data'), path.join(ROOT, 'public/data')];
-  for (const dir of targets) {
-    fs.mkdirSync(dir, { recursive: true });
-    for (const [name, value] of Object.entries(payloads)) {
-      const out = path.join(dir, name);
-      const text = JSON.stringify(value, null, 2) + '\n';
-      if (dryRun) {
-        console.log(`dry-run would write ${path.relative(ROOT, out)} (${text.length} bytes)`);
-      } else {
-        fs.writeFileSync(out, text, 'utf8');
-        console.log(`wrote ${path.relative(ROOT, out)}`);
-      }
-    }
-  }
-}
-
-async function localizeAllItems(pokemon) {
+function publishedItemNames(pokemon) {
   const cache = new Map();
-  for (const rec of pokemon) {
-    if (rec.vgcDoublesItems) rec.vgcDoublesItems = await localizeItemRows(rec.vgcDoublesItems, cache);
-    if (Array.isArray(rec.forms)) {
-      for (const f of rec.forms) {
-        if (f.vgcDoublesItems) f.vgcDoublesItems = await localizeItemRows(f.vgcDoublesItems, cache);
+  for (const row of recordsWithUsage(pokemon)) {
+    for (const item of row.vgcDoublesItems || []) {
+      const name = typeof item?.nameZh === 'string' ? item.nameZh.trim() : '';
+      if (item?.id && !cache.has(item.id) && name &&
+          name.toLowerCase() !== String(item.nameEn || '').trim().toLowerCase()) {
+        cache.set(item.id, name);
       }
     }
   }
+  return cache;
 }
 
-async function applyUsageToRecord(rec, doublesCache, speciesCache) {
+async function localizeAllItems(pokemon, cache = new Map()) {
+  for (const row of recordsWithUsage(pokemon)) {
+    if (row.vgcDoublesItems) row.vgcDoublesItems = await localizeItemRows(row.vgcDoublesItems, cache);
+  }
+}
+
+function requireFreshUsage(doublesCache, pokemon) {
+  const count = [...doublesCache.values()].filter((usage) => usage.meta).length;
+  const latestDay = latestUsageDay(recordsWithUsage(pokemon));
+  if (count === 0 || !latestDay) {
+    throw new Error(`Pokémon data was not written. CBD returned no usable Doubles usage for ${cbdSeason.season}.`);
+  }
+  console.log(`Received usable ${cbdSeason.season} Doubles usage for ${count}/${doublesCache.size} requested IDs.`);
+  return latestDay;
+}
+
+function applyUsage(target, usage) {
+  const previous = target.vgcDoublesMeta;
+  if (previous?.season !== cbdSeason.season) {
+    delete target.vgcDoublesMoves;
+    delete target.vgcDoublesItems;
+    delete target.vgcDoublesMeta;
+  }
+  if (!usage.meta || (previous?.season === cbdSeason.season &&
+      normalizeUsageDay(usage.meta.usageSnapshot) < normalizeUsageDay(previous.usageSnapshot))) {
+    return false;
+  }
+  if (usage.moves.length) target.vgcDoublesMoves = usage.moves;
+  if (usage.items.length) target.vgcDoublesItems = usage.items;
+  target.vgcDoublesMeta = usage.meta;
+  return true;
+}
+
+async function applyUsageToRecord(rec, doublesCache, fetchedSpecies, savedSpecies) {
   const sid = rec.showdownId;
   if (!doublesCache.has(sid)) doublesCache.set(sid, await fetchCbdDoublesUsage(sid));
   const usage = doublesCache.get(sid);
-  if (usage.moves.length) rec.vgcDoublesMoves = usage.moves;
-  if (usage.items.length) rec.vgcDoublesItems = usage.items;
-  if (usage.meta) rec.vgcDoublesMeta = usage.meta;
+  let applied = applyUsage(rec, usage);
   if (Array.isArray(rec.forms)) {
     for (const f of rec.forms) {
       const fsid = f.showdownId || sid;
       if (!doublesCache.has(fsid)) doublesCache.set(fsid, await fetchCbdDoublesUsage(fsid));
-      const u = doublesCache.get(fsid) || usage;
-      if (u.moves.length) f.vgcDoublesMoves = u.moves;
-      if (u.items.length) f.vgcDoublesItems = u.items;
-      if (u.meta) f.vgcDoublesMeta = u.meta;
+      applied = applyUsage(f, doublesCache.get(fsid)) || applied;
     }
   }
   const speciesKey = rec.speciesKey || sid;
-  let species = speciesCache.get(speciesKey);
-  if (!species) {
-    species = await rateLimitedJsonOptional(`${POKEAPI}/pokemon-species/${encodeURIComponent(speciesKey)}`);
-    speciesCache.set(speciesKey, species);
+  const cached = savedSpecies.get(speciesKey);
+  const megaHint = recordMegaStoneHint(rec);
+  const needsMegaCheck = megaHint && !recordHasMegaForm(rec.forms);
+  if ((!cached || needsMegaCheck) && !fetchedSpecies.has(speciesKey)) {
+    const data = await rateLimitedJsonOptional(`${POKEAPI}/pokemon-species/${encodeURIComponent(speciesKey)}`);
+    fetchedSpecies.set(speciesKey, data);
+    savedSpecies.remember(speciesKey, data);
   }
   if (!rec.forms) rec.forms = [];
+  const previousFormCount = rec.forms.length;
   await attachMegaForms(
     rec.forms,
-    species,
+    fetchedSpecies.get(speciesKey) ?? cached,
     sid,
     doublesCache,
     rec.formKey,
-    recordMegaStoneHint(rec),
+    megaHint,
   );
+  return applied || rec.forms.slice(previousFormCount).some((form) => form.vgcDoublesMeta);
+}
+
+function checkRefreshSeason(releasedSeason, rosterRegulation) {
+  const { season, regulation } = cbdSeason;
+  if (!isNumberedCbdSeason(season) || !regulation || isNumberedCbdSeason(regulation)) {
+    throw new Error(`Pokémon data was not written. CBD season ${season} has no verified regulation mapping.`);
+  }
+  if (regulation !== rosterRegulation) {
+    throw new Error(
+      `Pokémon data was not written. CBD season ${season} (${regulation}) does not match the official roster (${rosterRegulation ?? 'no regulation'}).`,
+    );
+  }
+  if (isNumberedCbdSeason(releasedSeason) && Number(season.slice(1)) < Number(releasedSeason.slice(1))) {
+    throw new Error(`Pokémon data was not written. CBD season ${season} is older than the released season ${releasedSeason}.`);
+  }
 }
 
 async function refreshUsageOnly({ dryRun, allowlistPath }) {
   const pokemonPath = path.join(ROOT, 'data/pokemon.json');
-  const movesPath = path.join(ROOT, 'data/moves.json');
-  const pokemon = JSON.parse(fs.readFileSync(pokemonPath, 'utf8'));
-  const existingMoves = JSON.parse(fs.readFileSync(movesPath, 'utf8'));
+  const publishedBytes = Object.fromEntries(['pokemon', 'moves', 'meta'].map(key =>
+    [key, fs.readFileSync(path.join(ROOT, 'data', `${key}.json`))],
+  ));
+  const pokemon = JSON.parse(publishedBytes.pokemon.toString('utf8'));
+  const existingMoves = JSON.parse(publishedBytes.moves.toString('utf8'));
+  const released = JSON.parse(publishedBytes.meta.toString('utf8'));
+  const legal = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/legal-allowlist.json'), 'utf8'));
   console.log(`usage-only: ${pokemon.length} pokemon from ${path.relative(ROOT, pokemonPath)}`);
   await ensureCbdSeason();
+  checkRefreshSeason(released.usageSeason, legal.regulation);
   const doublesCache = new Map();
-  const speciesCache = new Map();
+  const fetchedSpecies = new Map();
+  const savedSpecies = openUsageSpeciesCache(ROOT, `${cbdSeason.season}:${cbdSeason.regulation}`);
+  const itemNames = publishedItemNames(pokemon);
   const moveNameSet = new Map();
-  const usageFetchedAt = new Date();
+  let appliedCount = 0;
   let i = 0;
   for (const rec of pokemon) {
     i += 1;
     console.log(`[usage ${i}/${pokemon.length}] ${rec.showdownId}`);
     try {
-      await applyUsageToRecord(rec, doublesCache, speciesCache);
+      if (await applyUsageToRecord(rec, doublesCache, fetchedSpecies, savedSpecies)) appliedCount += 1;
     } catch (err) {
       console.error(`  FAILED ${rec.showdownId}: ${err.message || err}`);
     }
@@ -1082,7 +1145,11 @@ async function refreshUsageOnly({ dryRun, allowlistPath }) {
       if (m.nameEn && !moveNameSet.has(m.id)) moveNameSet.set(m.id, m.nameEn);
     }
   }
-  await localizeAllItems(pokemon);
+  const usageUpdatedAt = requireFreshUsage(doublesCache, pokemon);
+  if (appliedCount === 0) {
+    throw new Error('Pokémon data was not written. All usable CBD snapshots were older than the stored snapshots.');
+  }
+  await localizeAllItems(pokemon, itemNames);
   const moveCache = new Map();
   for (const m of existingMoves) if (m?.id) moveCache.set(m.id, m);
   const moves = [...existingMoves];
@@ -1092,14 +1159,13 @@ async function refreshUsageOnly({ dryRun, allowlistPath }) {
   }
   moves.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   const generatedAt = new Date();
-  const usageUpdatedAt = formatUsageDate(usageFetchedAt);
   const battleUrls = usageSourceUrls();
   const meta = {
     schemaVersion: SCHEMA_VERSION,
     generatedAt: generatedAt.toISOString(),
     updatedAt: formatUsageDate(generatedAt),
     usageUpdatedAt,
-    usageSourceLabel: formatUsageSourceLabel(usageFetchedAt),
+    usageSourceLabel: formatUsageSourceLabel(usageUpdatedAt),
     usageSeason: cbdSeason.season || null,
     usageRegulation: cbdSeason.regulation || null,
     sources: {
@@ -1110,15 +1176,30 @@ async function refreshUsageOnly({ dryRun, allowlistPath }) {
       cbdIndex: `${CBD_ORIGIN}/api/index`,
       allowlist: path.relative(ROOT, allowlistPath).replace(/\\/g, '/'),
       legalAllowlist: 'data/legal-allowlist.json',
-      notes:
-        'Classic PokéAPI base stats + nationalDex + forms[] including Mega (not CBD screen-scaled). Move/item usage % from CBD VGC Doubles (2v2 / 6-pick-4) for the latest regulation folder from /api/index (battleDataFolders[0] / dailyDataFolders[0], currently M6 = Regulation M-C). Explicit ?season= on battle URLs (Current matches that folder today; M5 is Regulation M-B). Sorted highest-first; rank-1 gaps filled from newest complete daily snapshot. Locale keys: en / zh-Hant / ja. See assets/CREDITS.md.',
+      notes: SOURCES_NOTE,
     },
     pokemonCount: pokemon.length,
     movesCount: moves.length,
     allowlistCount: pokemon.length,
     usageMode: 'usage-only',
   };
-  writeOutputs({ pokemon, moves, meta }, dryRun);
+  const candidate = { pokemon, moves, meta };
+  checkDataRelease(ROOT, (passed, message) => {
+    if (!passed) throw new Error(`Pokémon data was not written. Release check “${message}” failed.`);
+  }, { candidate });
+  const { generatedAt: previousTimestamp, updatedAt: previousDay, ...releasedMetadata } = released;
+  const { generatedAt: _timestamp, updatedAt: _day, ...candidateMetadata } = meta;
+  const previousTime = typeof previousTimestamp === 'string' ? Date.parse(previousTimestamp) : NaN;
+  const unchanged = Number.isFinite(previousTime) && previousDay === formatUsageDate(new Date(previousTime)) &&
+    isDeepStrictEqual(candidateMetadata, releasedMetadata) &&
+    isDeepStrictEqual(pokemon, JSON.parse(publishedBytes.pokemon.toString('utf8'))) &&
+    isDeepStrictEqual(moves, JSON.parse(publishedBytes.moves.toString('utf8')));
+  if (unchanged && dataOutputsMatch(ROOT, publishedBytes)) {
+    console.log('Pokémon data is already current.');
+  } else {
+    writeDataOutputs(ROOT, candidate, dryRun, { publishedBytes: unchanged ? publishedBytes : undefined });
+  }
+  if (!dryRun) savedSpecies.save();
   console.log(`Done (usage-only). pokemon=${pokemon.length} moves=${moves.length}`);
 }
 
@@ -1155,7 +1236,8 @@ async function refreshFlavorOnly({ dryRun }) {
     pokeapi: POKEAPI,
     notes: `${meta.sources?.notes || ''} Move flavor_text from PokéAPI (zh-Hant / en / ja).`.trim(),
   };
-  writeOutputs({ pokemon: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pokemon.json'), 'utf8')), moves, meta }, dryRun);
+  const pokemon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pokemon.json'), 'utf8'));
+  writeDataOutputs(ROOT, { pokemon, moves, meta }, dryRun);
   console.log(`Done (flavor-only). moves=${moves.length} withFlavor=${filled}`);
 }
 
@@ -1163,14 +1245,34 @@ async function main() {
   const { allowlistPath, dryRun, updateAllowlist, usageOnly, flavorOnly, topN } = parseArgs(process.argv.slice(2));
 
   if (updateAllowlist) {
+    if (usageOnly || flavorOnly) {
+      throw new Error('--update-allowlist exports usage rankings. Run data refresh modes separately.');
+    }
+    const protectedOutputs = [
+      LEGAL_ALLOWLIST,
+      ...['legal-allowlist.json', 'legal-ids.txt', 'pokemon.json', 'moves.json', 'meta.json'].map((file) =>
+        path.join(ROOT, 'data', file)),
+      ...['pokemon.json', 'moves.json', 'meta.json'].map((file) => path.join(ROOT, 'public/data', file)),
+    ];
+    if (protectedOutputs.some((file) => path.relative(file, allowlistPath) === '')) {
+      throw new Error('The usage rankings cannot overwrite roster or app data. Choose a different --allowlist path.');
+    }
     const ranked = await fetchTopDoublesFromCbdIndex(topN);
+    if (ranked.length === 0) throw new Error('CBD returned no ranked Doubles species');
     if (ranked.length < topN) {
       console.warn(`Only found ${ranked.length} ranked Doubles species (requested ${topN})`);
     }
-    if (!dryRun) writeAllowlist(allowlistPath, ranked, topN);
+    if (!dryRun) writeUsageAllowlist(allowlistPath, ranked, topN);
     else console.log(`dry-run allowlist top${topN}: ${ranked.map((r) => r.showdownId).join(', ')}`);
+    return;
   }
 
+  const build = () => rebuildData({ allowlistPath, dryRun, usageOnly, flavorOnly });
+  if (dryRun) await build();
+  else await withDataUpdate(ROOT, build);
+}
+
+async function rebuildData({ allowlistPath, dryRun, usageOnly, flavorOnly }) {
   if (usageOnly) {
     await refreshUsageOnly({ dryRun, allowlistPath });
     return;
@@ -1187,9 +1289,9 @@ async function main() {
   console.log(`Rate limit ${RATE_LIMIT_MS}ms; dryRun=${dryRun}; schema=${SCHEMA_VERSION}`);
 
   const pokemon = [];
+  const failedIds = [];
   const moveNameSet = new Map();
   const doublesCache = new Map();
-  const usageFetchedAt = new Date();
 
   for (const id of showdownIds) {
     console.log(`[pokemon] ${id}`);
@@ -1209,13 +1311,20 @@ async function main() {
         if (!moveNameSet.has(key)) moveNameSet.set(key, mn);
       }
     } catch (err) {
+      failedIds.push(id);
       console.error(`  FAILED ${id}: ${err.message || err}`);
     }
   }
+  if (failedIds.length) {
+    throw new Error(`Pokémon data was not written. ${failedIds.length} allowlist records failed: ${failedIds.join(', ')}`);
+  }
+  const usageUpdatedAt = requireFreshUsage(doublesCache, pokemon);
 
   console.log(`[moves] fetching ${moveNameSet.size} unique move(s)…`);
   const moveCache = new Map();
-  const moves = [];
+  const movesPath = path.join(ROOT, 'data/moves.json');
+  const previousMoves = fs.existsSync(movesPath) ? JSON.parse(fs.readFileSync(movesPath, 'utf8')) : [];
+  const movesById = new Map(previousMoves.map((move) => [move.id, move]));
   let i = 0;
   for (const [, label] of moveNameSet) {
     i += 1;
@@ -1223,21 +1332,20 @@ async function main() {
       console.log(`  [${i}/${moveNameSet.size}] ${label}`);
     }
     const rec = await buildMoveRecord(label, moveCache);
-    if (!moves.find((m) => m.id === rec.id)) moves.push(rec);
+    if (rec.pokeapiId != null || !movesById.has(rec.id)) movesById.set(rec.id, rec);
   }
-  moves.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const moves = [...movesById.values()].sort((a, b) => a.id.localeCompare(b.id));
 
   await localizeAllItems(pokemon);
 
   const generatedAt = new Date();
-  const usageUpdatedAt = formatUsageDate(usageFetchedAt);
   const battleUrls = usageSourceUrls();
   const meta = {
     schemaVersion: SCHEMA_VERSION,
     generatedAt: generatedAt.toISOString(),
     updatedAt: formatUsageDate(generatedAt),
     usageUpdatedAt,
-    usageSourceLabel: formatUsageSourceLabel(usageFetchedAt),
+    usageSourceLabel: formatUsageSourceLabel(usageUpdatedAt),
     usageSeason: cbdSeason.season || null,
     usageRegulation: cbdSeason.regulation || null,
     sources: {
@@ -1248,15 +1356,14 @@ async function main() {
       cbdIndex: `${CBD_ORIGIN}/api/index`,
       allowlist: path.relative(ROOT, allowlistPath).replace(/\\/g, '/'),
       legalAllowlist: 'data/legal-allowlist.json',
-      notes:
-        'Classic PokéAPI base stats + nationalDex + forms[] including Mega (not CBD screen-scaled). Move/item names from PokéAPI; usage % from CBD VGC Doubles (2v2 / 6-pick-4) for the latest regulation folder from /api/index (explicit ?season=, currently M6 = Regulation M-C). Current CSV rank-1 gaps filled from newest complete daily snapshot (?days=7). Locale keys: en / zh-Hant / ja. Legal Champions forms via map-legal-allowlist.mjs. See assets/CREDITS.md.',
+      notes: SOURCES_NOTE,
     },
     pokemonCount: pokemon.length,
     movesCount: moves.length,
     allowlistCount: showdownIds.length,
   };
 
-  writeOutputs({ pokemon, moves, meta }, dryRun);
+  writeDataOutputs(ROOT, { pokemon, moves, meta }, dryRun);
   console.log(`Done. pokemon=${pokemon.length} moves=${moves.length} allowlist=${showdownIds.length}`);
 }
 

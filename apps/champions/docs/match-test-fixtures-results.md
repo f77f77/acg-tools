@@ -1,7 +1,7 @@
 # Test fixture match results
 
 - Fixtures: live-latest + test-1~4 (`test-1` == live-latest bytes)
-- Templates: `public/sprites/sprite_poke.png` + `atlas.json` (nationalDex-keyed in-memory crops; 262 cells / 262 ids)
+- Templates: `public/sprites/sprite_poke.png` + `atlas.json` (nationalDex-keyed in-memory crops; 287 cells / 287 ids)
 - Matcher: crop cleanup (right 0.05) + BG suppress + content-aware recenter + aHash prefilter + multi-scale/shift; NCC×0.55 + SSD×0.25 + aHash×0.20
 - Guards (v1.4): `CONFIDENCE_THRESHOLD=0.54`, `dyn ≥0.75→0.025 / ≥0.68→0.03 / ≥0.60→0.05 / ≥0.54→0.055 / else 0.08`, coarse hue ×0.85 if hist-dist>0.75, type **hard** gate (thr=0.58; skip if low-conf), aHash top40|ham≤18
 - Mask: template alpha ∩ query non-black
@@ -19,7 +19,7 @@
 | 1 | garchomp | garchomp | 0.8029 | 0.2099 | 0.0250 | - | ok | Y |
 | 2 | basculegion | basculegion | 0.8080 | 0.1974 | 0.0250 | water | ok | Y |
 | 3 | kingambit | kingambit | 0.7563 | 0.1735 | 0.0250 | - | ok | Y |
-| 4 | sneasler | sneasler | 0.8400 | 0.1812 | 0.0250 | - | ok | Y |
+| 4 | sneasler | sneasler | 0.8399 | 0.1810 | 0.0250 | - | ok | Y |
 | 5 | golisopod | golisopod | 0.9143 | 0.3291 | 0.0250 | water | ok | Y |
 
 ## team-preview-test-1
@@ -32,7 +32,7 @@
 | 1 | garchomp | garchomp | 0.8029 | 0.2099 | 0.0250 | - | ok | Y |
 | 2 | basculegion | basculegion | 0.8080 | 0.1974 | 0.0250 | water | ok | Y |
 | 3 | kingambit | kingambit | 0.7563 | 0.1735 | 0.0250 | - | ok | Y |
-| 4 | sneasler | sneasler | 0.8400 | 0.1812 | 0.0250 | - | ok | Y |
+| 4 | sneasler | sneasler | 0.8399 | 0.1810 | 0.0250 | - | ok | Y |
 | 5 | golisopod | golisopod | 0.9143 | 0.3291 | 0.0250 | water | ok | Y |
 
 ## team-preview-test-2
@@ -55,11 +55,11 @@
 | slot | expected | matched | confidence | margin | need | types | reason | ok |
 |------|----------|---------|------------|--------|------|-------|--------|----|
 | 0 | slowbrogalar | slowbrogalar | 0.7644 | 0.1060 | 0.0250 | - | ok | Y |
-| 1 | scizor | scizor | 0.7307 | 0.2379 | 0.0300 | - | ok | Y |
+| 1 | scizor | scizor | 0.7307 | 0.1804 | 0.0300 | - | ok | Y |
 | 2 | eelektross | eelektross | 0.8250 | 0.2576 | 0.0250 | electric | ok | Y |
 | 3 | salamence | salamence | 0.8499 | 0.2245 | 0.0250 | - | ok | Y |
 | 4 | rotomwash | rotomwash | 0.8445 | 0.2521 | 0.0250 | electric,water | ok | Y |
-| 5 | gallade | gallade | 0.8530 | 0.2498 | 0.0250 | - | ok | Y |
+| 5 | gallade | gallade | 0.8530 | 0.2457 | 0.0250 | - | ok | Y |
 
 ## team-preview-test-4
 
@@ -72,7 +72,7 @@
 | 2 | kingambit | kingambit | 0.7568 | 0.1293 | 0.0250 | - | ok | Y |
 | 3 | sylveon | sylveon | 0.6358 | 0.0038 | 0.0500 | - | ok | Y |
 | 4 | rotomwash | rotomwash | 0.8442 | 0.2436 | 0.0250 | electric,water | ok | Y |
-| 5 | sneasler | sneasler | 0.8412 | 0.1744 | 0.0250 | - | ok | Y |
+| 5 | sneasler | sneasler | 0.8411 | 0.1742 | 0.0250 | - | ok | Y |
 
 ## Misses / unidentified
 
@@ -89,7 +89,7 @@
 - Coarse hue filter is conservative (×0.85) so shinies without shiny templates are not hard-killed.
 - `recognize.ts` mirrors this pipeline (`cardRect` → type crop + `thumbRectInSlot` match).
 - Result: **correct 29/30, wrong=0, null=1**.
-- Atlas: official full-roster `sprite_sheet.png` + `sprite_poke.css` → 262 dex-keyed in-memory crops (no per-species PNG dump).
+- Atlas: official full-roster `sprite_sheet.png` + `sprite_poke.css` → 287 dex-keyed in-memory crops (no per-species PNG dump).
 - Formal fixtures: `team-preview-live-latest.jpg` (= test-1) plus test-2~4. live-latest enemy: Froslass, Garchomp, Basculegion-M, Kingambit, Sneasler, Golisopod. test-2: Chesnaught, Mimikyu, Alolan Ninetales, Swampert, Hisuian Typhlosion, Greninja. test-4: Salamence, Rillaboom, Kingambit, Sylveon, Rotom-Wash, Sneasler.
-- Legal roster counts: atlas cells=262, allowlist=262, pokemon.json=262.
-- Enemy/ally form selector uses sibling legal forms grouped by nationalDex (regional / gender / Rotom; Mega when present in the 262).
+- Legal roster counts: atlas cells=288, allowlist=288, pokemon.json=288.
+- Enemy/ally form selector uses sibling legal forms grouped by nationalDex (regional / gender / Rotom, plus available Mega forms).

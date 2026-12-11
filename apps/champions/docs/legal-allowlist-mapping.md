@@ -2,15 +2,18 @@
 
 Generated/updated for Champions legal list (`data/legal-allowlist.json`).
 
-- Mapped: **262** / 262
-- Unique showdownIds: **262**
+- Mapped: **288** / 288
+- Unique showdownIds: **288**
 - Unmapped: **0**
 - Method: Champions `form` → PokéAPI `pokemon-form.form_order - 1`; Gmax skipped
 - Showdown/CBD ids: explicit map for regional / gender / cosmetic forms; hyphen-strip fallback
+- [Official Regulation M-D eligible Pokémon](https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/tc/pokemon.html)
 
 ## Notes
 
-- CBD index coverage is a subset (~230); species without CBD rows still get PokéAPI stats/types; usage UI shows 未載入.
+- Forms without M9 usage rows still get PokéAPI stats and types. The usage UI shows 未載入.
+- `0658-001` uses the CBD id `greninjabond` and the PokéAPI slug `greninja-battle-bond`.
+- Tatsugiri maps in sprite order to `tatsugiri`, `tatsugiridroopy`, and `tatsugiristretchy`.
 - `maushold` (family-of-four) uses CBD id `maushold` (not `mausholdfour`).
 - `floette` maps to Eternal Flower (`floette-eternal`).
 - `vivillonfancy` is Champions form 18 (Fancy pattern).

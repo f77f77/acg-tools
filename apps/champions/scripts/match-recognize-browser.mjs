@@ -6,14 +6,12 @@
  *   node scripts/match-recognize-browser.mjs
  *   node scripts/match-recognize-browser.mjs --img fixtures/team-preview-user-basculegion-fail.png
  */
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
+import puppeteer from 'puppeteer-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const require = createRequire(import.meta.url);
 
 const LIVE_LATEST = ['froslass', 'garchomp', 'basculegion', 'kingambit', 'sneasler', 'golisopod'];
 
@@ -50,9 +48,11 @@ const EXPECTED = {
 function parseArgs(argv) {
   const imgs = [];
   let port = 5173;
+  let base = '/';
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--img' && argv[i + 1]) imgs.push(argv[++i]);
     else if (argv[i] === '--port' && argv[i + 1]) port = Number(argv[++i]);
+    else if (argv[i] === '--base' && argv[i + 1]) base = argv[++i];
   }
   if (!imgs.length) {
     const defaults = [
@@ -63,12 +63,15 @@ function parseArgs(argv) {
       'fixtures/team-preview-test-4.jpg',
     ];
     for (const rel of defaults) {
-      if (fs.existsSync(path.join(ROOT, 'public', rel))) imgs.push(rel);
+      if (!fs.existsSync(path.join(ROOT, 'public', rel))) {
+        throw new Error(`Missing required recognition fixture: ${rel}`);
+      }
+      imgs.push(rel);
     }
     const userFx = path.join(ROOT, 'public/fixtures/team-preview-user-basculegion-fail.png');
     if (fs.existsSync(userFx)) imgs.push('fixtures/team-preview-user-basculegion-fail.png');
   }
-  return { imgs, port };
+  return { imgs, port, base };
 }
 
 async function waitFor(url, ms = 30000) {
@@ -76,7 +79,7 @@ async function waitFor(url, ms = 30000) {
   while (Date.now() - t0 < ms) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(1500) });
-      if (res.ok || res.status === 404) return;
+      if (res.ok) return;
     } catch {
       /* retry */
     }
@@ -85,25 +88,8 @@ async function waitFor(url, ms = 30000) {
   throw new Error(`timeout waiting for ${url}`);
 }
 
-async function loadPuppeteer() {
-  try {
-    return require('puppeteer-core');
-  } catch {
-    /* install on demand */
-  }
-  await new Promise((resolve, reject) => {
-    const child = spawn('npm', ['install', '--no-save', 'puppeteer-core'], {
-      cwd: ROOT,
-      stdio: 'inherit',
-    });
-    child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error('npm install puppeteer-core failed'))));
-  });
-  return require('puppeteer-core');
-}
-
 async function main() {
-  const { imgs, port } = parseArgs(process.argv.slice(2));
-  const puppeteer = await loadPuppeteer();
+  const { imgs, port, base: basePath } = parseArgs(process.argv.slice(2));
   const chrome =
     process.env.CHROME_PATH ||
     ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/local/bin/google-chrome'].find((p) =>
@@ -112,8 +98,8 @@ async function main() {
   if (!chrome) throw new Error('google-chrome not found');
 
   const origin = `http://127.0.0.1:${port}`;
-  const base = `${origin}/pokemon-champions-assistant/`;
-  await waitFor(base);
+  const base = new URL(basePath, origin).href;
+  await waitFor(new URL('recognize-debug.html', base));
 
   const browser = await puppeteer.launch({
     executablePath: chrome,
@@ -175,17 +161,7 @@ async function main() {
     }
     if (expected) {
       console.log(`Overall: correct=${correct}/6 wrong=${wrong} null=${unidentified}`);
-      const isLive = img.endsWith('live-latest.jpg') || img.endsWith('test-1.jpg');
-      const ids = dump.slots.map((s) => s.speciesId);
-      if (wrong !== 0 || (isLive && (correct < 6 || ids[2] !== 'basculegion'))) {
-        failed += 1;
-      } else if (img.includes('test-2') && (ids[1] !== 'mimikyu' || ids[2] !== 'ninetalesalola')) {
-        failed += 1;
-      } else if (img.includes('test-4') && ids[3] !== 'sylveon') {
-        failed += 1;
-      } else if (correct < 5) {
-        failed += 1;
-      }
+      if (correct !== 6 || wrong !== 0) failed += 1;
     }
   }
 
@@ -205,11 +181,11 @@ async function main() {
     failed += 1;
   } else {
     await page.waitForFunction(() => {
-      const btn = [...document.querySelectorAll('button')].find((b) => b.textContent?.includes('辨認敵方隊伍'));
+      const btn = document.querySelector('button[aria-label="辨認敵方隊伍"]');
       return !!btn && !btn.disabled;
     });
     await page.evaluate(() => {
-      const btn = [...document.querySelectorAll('button')].find((b) => b.textContent?.includes('辨認敵方隊伍'));
+      const btn = document.querySelector('button[aria-label="辨認敵方隊伍"]');
       btn?.click();
     });
     await page.waitForFunction(() => {

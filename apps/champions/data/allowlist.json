@@ -1,10 +1,10 @@
 {
   "description": "Champions legal forms (official event allowlist) mapped to Showdown/CBD ids via PokéAPI form_order. Refresh mapping: node scripts/map-legal-allowlist.mjs. Daily CBD usage: node scripts/build-pokemon-data.mjs",
-  "source": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/tc/pokemon.html",
+  "source": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/tc/pokemon.html",
   "legalSource": "data/legal-allowlist.json",
   "format": "Doubles",
-  "mappedAt": "2026-09-10T01:44:09.175Z",
-  "count": 262,
+  "mappedAt": "2026-12-03T10:21:50.282Z",
+  "count": 288,
   "unmappedCount": 0,
   "duplicateShowdownIds": [],
   "entries": [
@@ -834,6 +834,28 @@
       "pokeapiFormOrder": 1
     },
     {
+      "id": "0326-000",
+      "nationalDex": 326,
+      "form": 0,
+      "zhHant": "噗噗豬",
+      "showdownId": "grumpig",
+      "formKey": "grumpig",
+      "pokemonSlug": "grumpig",
+      "speciesKey": "grumpig",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0330-000",
+      "nationalDex": 330,
+      "form": 0,
+      "zhHant": "沙漠蜻蜓",
+      "showdownId": "flygon",
+      "formKey": "flygon",
+      "pokemonSlug": "flygon",
+      "speciesKey": "flygon",
+      "pokeapiFormOrder": 1
+    },
+    {
       "id": "0334-000",
       "nationalDex": 334,
       "form": 0,
@@ -842,6 +864,28 @@
       "formKey": "altaria",
       "pokemonSlug": "altaria",
       "speciesKey": "altaria",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0335-000",
+      "nationalDex": 335,
+      "form": 0,
+      "zhHant": "貓鼬斬",
+      "showdownId": "zangoose",
+      "formKey": "zangoose",
+      "pokemonSlug": "zangoose",
+      "speciesKey": "zangoose",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0336-000",
+      "nationalDex": 336,
+      "form": 0,
+      "zhHant": "飯匙蛇",
+      "showdownId": "seviper",
+      "formKey": "seviper",
+      "pokemonSlug": "seviper",
+      "speciesKey": "seviper",
       "pokeapiFormOrder": 1
     },
     {
@@ -864,6 +908,17 @@
       "formKey": "castform",
       "pokemonSlug": "castform",
       "speciesKey": "castform",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0352-000",
+      "nationalDex": 352,
+      "form": 0,
+      "zhHant": "變隱龍",
+      "showdownId": "kecleon",
+      "formKey": "kecleon",
+      "pokemonSlug": "kecleon",
+      "speciesKey": "kecleon",
       "pokeapiFormOrder": 1
     },
     {
@@ -930,6 +985,61 @@
       "formKey": "metagross",
       "pokemonSlug": "metagross",
       "speciesKey": "metagross",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0377-000",
+      "nationalDex": 377,
+      "form": 0,
+      "zhHant": "雷吉洛克",
+      "showdownId": "regirock",
+      "formKey": "regirock",
+      "pokemonSlug": "regirock",
+      "speciesKey": "regirock",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0378-000",
+      "nationalDex": 378,
+      "form": 0,
+      "zhHant": "雷吉艾斯",
+      "showdownId": "regice",
+      "formKey": "regice",
+      "pokemonSlug": "regice",
+      "speciesKey": "regice",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0379-000",
+      "nationalDex": 379,
+      "form": 0,
+      "zhHant": "雷吉斯奇魯",
+      "showdownId": "registeel",
+      "formKey": "registeel",
+      "pokemonSlug": "registeel",
+      "speciesKey": "registeel",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0380-000",
+      "nationalDex": 380,
+      "form": 0,
+      "zhHant": "拉帝亞斯",
+      "showdownId": "latias",
+      "formKey": "latias",
+      "pokemonSlug": "latias",
+      "speciesKey": "latias",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0381-000",
+      "nationalDex": 381,
+      "form": 0,
+      "zhHant": "拉帝歐斯",
+      "showdownId": "latios",
+      "formKey": "latios",
+      "pokemonSlug": "latios",
+      "speciesKey": "latios",
       "pokeapiFormOrder": 1
     },
     {
@@ -1164,6 +1274,17 @@
       "pokeapiFormOrder": 1
     },
     {
+      "id": "0474-000",
+      "nationalDex": 474,
+      "form": 0,
+      "zhHant": "多邊獸Ｚ",
+      "showdownId": "porygonz",
+      "formKey": "porygon-z",
+      "pokemonSlug": "porygon-z",
+      "speciesKey": "porygon-z",
+      "pokeapiFormOrder": 1
+    },
+    {
       "id": "0475-000",
       "nationalDex": 475,
       "form": 0,
@@ -1250,6 +1371,28 @@
       "pokemonSlug": "rotom-mow",
       "speciesKey": "rotom",
       "pokeapiFormOrder": 6
+    },
+    {
+      "id": "0485-000",
+      "nationalDex": 485,
+      "form": 0,
+      "zhHant": "席多藍恩",
+      "showdownId": "heatran",
+      "formKey": "heatran",
+      "pokemonSlug": "heatran",
+      "speciesKey": "heatran",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0486-000",
+      "nationalDex": 486,
+      "form": 0,
+      "zhHant": "雷吉奇卡斯",
+      "showdownId": "regigigas",
+      "formKey": "regigigas",
+      "pokemonSlug": "regigigas",
+      "speciesKey": "regigigas",
+      "pokeapiFormOrder": 1
     },
     {
       "id": "0497-000",
@@ -1549,6 +1692,17 @@
       "pokeapiFormOrder": 1
     },
     {
+      "id": "0615-000",
+      "nationalDex": 615,
+      "form": 0,
+      "zhHant": "幾何雪花",
+      "showdownId": "cryogonal",
+      "formKey": "cryogonal",
+      "pokemonSlug": "cryogonal",
+      "speciesKey": "cryogonal",
+      "pokeapiFormOrder": 1
+    },
+    {
       "id": "0618-000",
       "nationalDex": 618,
       "form": 0,
@@ -1604,6 +1758,39 @@
       "pokeapiFormOrder": 1
     },
     {
+      "id": "0638-000",
+      "nationalDex": 638,
+      "form": 0,
+      "zhHant": "勾帕路翁",
+      "showdownId": "cobalion",
+      "formKey": "cobalion",
+      "pokemonSlug": "cobalion",
+      "speciesKey": "cobalion",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0639-000",
+      "nationalDex": 639,
+      "form": 0,
+      "zhHant": "代拉基翁",
+      "showdownId": "terrakion",
+      "formKey": "terrakion",
+      "pokemonSlug": "terrakion",
+      "speciesKey": "terrakion",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0640-000",
+      "nationalDex": 640,
+      "form": 0,
+      "zhHant": "畢力吉翁",
+      "showdownId": "virizion",
+      "formKey": "virizion",
+      "pokemonSlug": "virizion",
+      "speciesKey": "virizion",
+      "pokeapiFormOrder": 1
+    },
+    {
       "id": "0652-000",
       "nationalDex": 652,
       "form": 0,
@@ -1635,6 +1822,17 @@
       "pokemonSlug": "greninja",
       "speciesKey": "greninja",
       "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0658-001",
+      "nationalDex": 658,
+      "form": 1,
+      "zhHant": "甲賀忍蛙 (牽絆變身)",
+      "showdownId": "greninjabond",
+      "formKey": "greninja-battle-bond",
+      "pokemonSlug": "greninja-battle-bond",
+      "speciesKey": "greninja",
+      "pokeapiFormOrder": 2
     },
     {
       "id": "0660-000",
@@ -2517,6 +2715,28 @@
       "pokeapiFormOrder": 1
     },
     {
+      "id": "0894-000",
+      "nationalDex": 894,
+      "form": 0,
+      "zhHant": "雷吉艾勒奇",
+      "showdownId": "regieleki",
+      "formKey": "regieleki",
+      "pokemonSlug": "regieleki",
+      "speciesKey": "regieleki",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0895-000",
+      "nationalDex": 895,
+      "form": 0,
+      "zhHant": "雷吉鐸拉戈",
+      "showdownId": "regidrago",
+      "formKey": "regidrago",
+      "pokemonSlug": "regidrago",
+      "speciesKey": "regidrago",
+      "pokeapiFormOrder": 1
+    },
+    {
       "id": "0899-000",
       "nationalDex": 899,
       "form": 0,
@@ -2726,6 +2946,17 @@
       "pokeapiFormOrder": 1
     },
     {
+      "id": "0945-000",
+      "nationalDex": 945,
+      "form": 0,
+      "zhHant": "塗標客",
+      "showdownId": "grafaiai",
+      "formKey": "grafaiai",
+      "pokemonSlug": "grafaiai",
+      "speciesKey": "grafaiai",
+      "pokeapiFormOrder": 1
+    },
+    {
       "id": "0952-000",
       "nationalDex": 952,
       "form": 0,
@@ -2801,6 +3032,61 @@
       "pokemonSlug": "houndstone",
       "speciesKey": "houndstone",
       "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0973-000",
+      "nationalDex": 973,
+      "form": 0,
+      "zhHant": "纏紅鶴",
+      "showdownId": "flamigo",
+      "formKey": "flamigo",
+      "pokemonSlug": "flamigo",
+      "speciesKey": "flamigo",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0977-000",
+      "nationalDex": 977,
+      "form": 0,
+      "zhHant": "吃吼霸",
+      "showdownId": "dondozo",
+      "formKey": "dondozo",
+      "pokemonSlug": "dondozo",
+      "speciesKey": "dondozo",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0978-000",
+      "nationalDex": 978,
+      "form": 0,
+      "zhHant": "米立龍 (上弓姿勢)",
+      "showdownId": "tatsugiri",
+      "formKey": "tatsugiri-curly",
+      "pokemonSlug": "tatsugiri-curly",
+      "speciesKey": "tatsugiri",
+      "pokeapiFormOrder": 1
+    },
+    {
+      "id": "0978-001",
+      "nationalDex": 978,
+      "form": 1,
+      "zhHant": "米立龍 (下垂姿勢)",
+      "showdownId": "tatsugiridroopy",
+      "formKey": "tatsugiri-droopy",
+      "pokemonSlug": "tatsugiri-droopy",
+      "speciesKey": "tatsugiri",
+      "pokeapiFormOrder": 2
+    },
+    {
+      "id": "0978-002",
+      "nationalDex": 978,
+      "form": 2,
+      "zhHant": "米立龍 (平挺姿勢)",
+      "showdownId": "tatsugiristretchy",
+      "formKey": "tatsugiri-stretchy",
+      "pokemonSlug": "tatsugiri-stretchy",
+      "speciesKey": "tatsugiri",
+      "pokeapiFormOrder": 3
     },
     {
       "id": "0979-000",
@@ -2967,15 +3253,25 @@
     "sharpedo",
     "camerupt",
     "torkoal",
+    "grumpig",
+    "flygon",
     "altaria",
+    "zangoose",
+    "seviper",
     "milotic",
     "castform",
+    "kecleon",
     "banette",
     "chimecho",
     "absol",
     "glalie",
     "salamence",
     "metagross",
+    "regirock",
+    "regice",
+    "registeel",
+    "latias",
+    "latios",
     "torterra",
     "infernape",
     "empoleon",
@@ -2997,6 +3293,7 @@
     "glaceon",
     "gliscor",
     "mamoswine",
+    "porygonz",
     "gallade",
     "froslass",
     "rotom",
@@ -3005,6 +3302,8 @@
     "rotomfrost",
     "rotomfan",
     "rotommow",
+    "heatran",
+    "regigigas",
     "serperior",
     "emboar",
     "samurott",
@@ -3032,14 +3331,19 @@
     "eelektross",
     "chandelure",
     "beartic",
+    "cryogonal",
     "stunfisk",
     "stunfiskgalar",
     "golurk",
     "hydreigon",
     "volcarona",
+    "cobalion",
+    "terrakion",
+    "virizion",
     "chesnaught",
     "delphox",
     "greninja",
+    "greninjabond",
     "diggersby",
     "talonflame",
     "vivillonfancy",
@@ -3120,6 +3424,8 @@
     "indeedeef",
     "morpeko",
     "dragapult",
+    "regieleki",
+    "regidrago",
     "wyrdeer",
     "kleavor",
     "basculegion",
@@ -3139,6 +3445,7 @@
     "ceruledge",
     "bellibolt",
     "mabosstiff",
+    "grafaiai",
     "scovillain",
     "espathra",
     "tinkaton",
@@ -3146,6 +3453,11 @@
     "orthworm",
     "glimmora",
     "houndstone",
+    "flamigo",
+    "dondozo",
+    "tatsugiri",
+    "tatsugiridroopy",
+    "tatsugiristretchy",
     "annihilape",
     "farigiraf",
     "kingambit",
@@ -3154,6 +3466,5 @@
     "sinistcha",
     "archaludon",
     "hydrapple"
-  ],
-  "fixedAt": "2026-09-10T01:44:34.584Z"
+  ]
 }

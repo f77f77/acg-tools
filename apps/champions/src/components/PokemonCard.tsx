@@ -1,13 +1,13 @@
 import { decemberAccuracy, moveNotes } from '../lib/moveNotes';
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import type { HeldItemSlot, PokemonFormOption, PokemonSet, PokemonType, StatKey } from '../types';
 import { ALL_TYPES, TYPE_COLORS, defensiveMatchups } from '../lib/typeChart';
 import { typeIconUrl } from '../lib/typeIcons';
 import { calcAllStats } from '../lib/speedCalc';
-import { formatSpeciesLabel } from '../lib/species';
+import { formatSpeciesLabel, megaShortLabel } from '../lib/species';
 import { getMoveDetails, MOVES_SOURCE_LABEL, sortByUsageDesc, splitHeldItemUsage } from '../lib/movesCache';
-import { sheetSpriteDataUrl } from '../lib/spriteSheet';
+import { useSheetSprite } from '../lib/useSheetSprite';
 
 const STAT_LABELS: { key: StatKey; label: string }[] = [
   { key: 'hp', label: 'HP' },
@@ -69,28 +69,6 @@ function formatItemUsageLine(items: HeldItemSlot[] | undefined, fallback: string
       return u ? `${it.name} ${u}` : it.name;
     })
     .join(' · ');
-}
-
-function useSheetSprite(pokemon: PokemonSet): string | null {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!pokemon.identified || !pokemon.speciesKey) {
-      setUrl(null);
-      return;
-    }
-    let cancelled = false;
-    void sheetSpriteDataUrl({
-      speciesId: pokemon.speciesKey,
-      formKey: pokemon.formKey,
-      nationalDex: pokemon.nationalDex,
-    }).then((next) => {
-      if (!cancelled) setUrl(next);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [pokemon.identified, pokemon.speciesKey, pokemon.formKey, pokemon.nationalDex]);
-  return url;
 }
 
 function placeFixedTooltip(
@@ -330,6 +308,7 @@ export function PokemonCard({
   toggleScarf,
   onSelect,
 }: Props) {
+  const speedInputId = useId();
   const stats = calcAllStats(pokemon.baseStats, pokemon.evs, pokemon.nature, pokemon.evsArePts);
   const maxStat = Math.max(150, ...Object.values(pokemon.baseStats));
   const matchups = pokemon.types.length ? defensiveMatchups(pokemon.types) : null;
@@ -348,9 +327,19 @@ export function PokemonCard({
   })();
   const forms = formOptionsOf(pokemon);
   const showFormSelect = forms.length > 1 && !!onFormChange;
-  const formSelectValue = forms.some((f) => f.formKey === pokemon.formKey)
-    ? (pokemon.formKey as string)
-    : forms.find((f) => f.isDefault)?.formKey || forms[0]?.formKey || '';
+  const chosenForm = forms.find((form) => form.formKey === pokemon.formKey);
+  const formSelectValue = chosenForm?.formKey ?? forms.find((form) => form.isDefault)?.formKey ?? forms[0]?.formKey ?? '';
+  const allyMega = variant === 'my' && pokemon.formKey && megaShortLabel(pokemon.formKey);
+  const megaAbility = allyMega && chosenForm?.abilities?.length === 1
+    ? chosenForm.abilities[0].split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+    : '';
+  const pendingFormLabel = pokemon.formUncertain
+    ? '形態待確認'
+    : pokemon.formKey && pokemon.baseStats.spe === 0 ? '形態資料未載入' : '';
+  const formSummary = pendingFormLabel ||
+    (pokemon.formLabel && !/^base$/i.test(pokemon.formLabel) && !pokemon.species.includes(pokemon.formLabel)
+      ? pokemon.formLabel
+      : '');
   const speciesTitle = formatSpeciesLabel(pokemon);
   const sheetUrl = useSheetSprite(pokemon);
   const avatarUrl = sheetUrl || (pokemon.identified ? null : pokemon.thumbnailDataUrl);
@@ -393,6 +382,9 @@ export function PokemonCard({
       aria-label={variant === 'enemy' ? '手動覆寫種族' : '選擇種族'}
     >
       {variant === 'enemy' ? <option value="">未識別</option> : null}
+      {variant === 'my' && !speciesValue ? (
+        <option value="" disabled>{pokemon.identified ? speciesTitle : '選擇寶可夢'}</option>
+      ) : null}
       {!speciesKnown ? <option value={speciesValue}>{speciesTitle}</option> : null}
       {(speciesOptions ?? []).map((opt) => (
         <option key={opt.key} value={opt.key}>
@@ -409,49 +401,53 @@ export function PokemonCard({
       <span className="muted">形態</span>
       <select
         className="pkmn-card__form-select"
-        value={formSelectValue}
+        value={pendingFormLabel ? '' : formSelectValue}
         onChange={(e) => onFormChange?.(e.target.value)}
         aria-label="切換形態／Mega"
       >
+        {pendingFormLabel && <option value="" disabled>{pendingFormLabel}</option>}
         {forms.map((f) => (
           <option key={f.formKey} value={f.formKey}>
-            {f.label}
+            {/^base$/i.test(f.label) ? '一般形態' : f.label}
           </option>
         ))}
       </select>
     </label>
   ) : (
-    pokemon.formLabel && <span className="pkmn-card__form">{pokemon.formLabel}</span>
+    (pendingFormLabel || pokemon.formLabel) &&
+      <span className="pkmn-card__form">{pendingFormLabel || pokemon.formLabel}</span>
   );
 
   const metaEl = (
     <div className="pkmn-card__meta">
       {megaStones.length ? (
         <span className="pkmn-card__items" title={`${formatItemUsageLine(megaStones, '')} · ${MOVES_SOURCE_LABEL}`}>
-          進化石 · {formatItemUsageLine(megaStones, '—')}
+          {variant === 'my' ? '常用進化石' : '進化石'} · {formatItemUsageLine(megaStones, '—')}
         </span>
       ) : null}
-      <span
-        className="pkmn-card__items"
-        title={
-          held.length
-            ? `${formatItemUsageLine(held, '')} · ${MOVES_SOURCE_LABEL}`
-            : variant === 'enemy'
-              ? 'CBD Doubles 道具使用率（非猜測持有）'
-              : undefined
-        }
-      >
-        {variant === 'enemy'
-          ? <>道具 · {held.length ? held.map((item, index) => (
-              <span key={item.name}>{index > 0 && ' · '}{item.name === '講究圍巾'
-                ? <button type="button" className="scarf-toggle" aria-pressed={!!scarf} title="假設持有講究圍巾" onClick={toggleScarf}>{formatItemUsageLine([item], '')}</button>
-                : formatItemUsageLine([item], '')}</span>
-            )) : '—'}</>
-          : held.length
-            ? `道具：${formatItemUsageLine(held, pokemon.item || '無道具')}`
-            : pokemon.item || '無道具'}
-      </span>
-      {(pokemon.ability || variant === 'my') && <span>{pokemon.ability || '—'}</span>}
+      {variant === 'my' && pokemon.item && (
+        <span className="pkmn-card__items">持有道具 · {pokemon.item}</span>
+      )}
+      {(variant === 'enemy' || held.length > 0) && (
+        <span
+          className="pkmn-card__items"
+          title={held.length ? `${formatItemUsageLine(held, '')} · ${MOVES_SOURCE_LABEL}` : 'CBD Doubles 道具使用率（非猜測持有）'}
+        >
+          {variant === 'enemy'
+            ? <>道具 · {held.length ? held.map((item, index) => (
+                <span key={item.name}>{index > 0 && ' · '}{item.name === '講究圍巾'
+                  ? <button type="button" className="scarf-toggle" aria-pressed={!!scarf} title="假設持有講究圍巾" onClick={toggleScarf}>{formatItemUsageLine([item], '')}</button>
+                  : formatItemUsageLine([item], '')}</span>
+              )) : '—'}</>
+            : <>常用道具 · {formatItemUsageLine(held, '—')}</>}
+        </span>
+      )}
+      {allyMega ? (
+        <span title={megaAbility && pokemon.ability ? `匯入特性 · ${pokemon.ability}` : undefined}>
+          {megaAbility ? `Mega 特性 · ${megaAbility}` : 'Mega 特性未載入'}
+        </span>
+      ) : (pokemon.ability || variant === 'my') && <span>{pokemon.ability ? `特性 · ${pokemon.ability}` : '—'}</span>}
+      {allyMega && !megaAbility && pokemon.ability && <span>匯入特性 · {pokemon.ability}</span>}
     </div>
   );
 
@@ -467,8 +463,7 @@ export function PokemonCard({
             />
           </div>
           <span className="stat-row__num">
-            {pokemon.baseStats[key]}
-            <small>({stats[key]})</small>
+            {pokemon.baseStats[key] > 0 ? <>{pokemon.baseStats[key]}<small>({stats[key]})</small></> : '—'}
           </span>
         </div>
       ))}
@@ -516,18 +511,20 @@ export function PokemonCard({
       </header>
       {statsEl}
       {variant === 'my' && onSpeedChange && (
-        <label className="pkmn-card__speed-input" onClick={(e) => e.stopPropagation()}>
-          Spe 實值
+        <div className="pkmn-card__speed-input" onClick={(e) => e.stopPropagation()}>
+          <label htmlFor={speedInputId}>面板 Spe</label>
           <input
+            id={speedInputId}
             type="number"
             min={0}
             max={300}
             value={pokemon.speed || ''}
             placeholder="手填"
+            title="填寫遊戲面板顯示的速度，圍巾及順風由速度軸計算"
             onChange={(e) => onSpeedChange(Number(e.target.value) || 0)}
             onClick={(e) => e.stopPropagation()}
           />
-        </label>
+        </div>
       )}
     </div>
   );
@@ -549,7 +546,7 @@ export function PokemonCard({
       onKeyDown={
         selectable
           ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
                 e.preventDefault();
                 onSelect?.();
               }
@@ -569,8 +566,12 @@ export function PokemonCard({
               {typesEl}
             </div>
             <div className="pkmn-card__dense-info">
-              <details className="enemy-edit" key={pokemon.speciesKey + ':' + pokemon.formKey}>
-                <summary title="更改種族或形態">{pokemon.species}{pokemon.formLabel && !/^base$/i.test(pokemon.formLabel) && !pokemon.species.includes(pokemon.formLabel) ? ' · ' + pokemon.formLabel : ''}</summary>
+              <details className="enemy-edit" onKeyDown={(event) => {
+                if (event.key !== 'Escape') return;
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }}>
+                <summary title="更改種族或形態">{pokemon.species}{formSummary ? ` · ${formSummary}` : ''}</summary>
                 <div>{speciesEl}{formEl}</div>
               </details>
             </div>

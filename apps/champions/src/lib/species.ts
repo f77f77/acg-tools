@@ -1,4 +1,5 @@
 import type { PokemonFormOption, PokemonSet, PokemonType, Stats } from '../types';
+import { loadPokemonRows } from './staticData';
 import { TYPE_ID_TO_ZH, type TypeIconId } from './typeIcons';
 
 export interface SpeciesFormData {
@@ -7,6 +8,7 @@ export interface SpeciesFormData {
   label: string;
   types: PokemonType[];
   baseStats: Stats;
+  abilities?: string[];
   isDefault?: boolean;
 }
 
@@ -22,7 +24,7 @@ export interface SpeciesData {
   forms?: SpeciesFormData[];
   /** PokéAPI species slug (shared by gender/mega siblings). */
   speciesKey?: string;
-  /** True when this showdownId is in the Champions legal allowlist (262). Independent of CBD usage rows. */
+  /** True when this Showdown ID is in the Champions legal roster. */
   championsLegal?: boolean;
 }
 
@@ -78,6 +80,10 @@ export const SPECIES_ID_ALIASES: Record<string, string> = {
 
 /** 離線示範用種族資料（足夠 demo；boot 時由 pokemon.json overlay） */
 export const SPECIES_DB: SpeciesData[] = [
+  { key: 'kingambit', nameZh: '仆斬將軍', nameEn: 'Kingambit', nationalDex: 983, types: ['惡', '鋼'], baseStats: { hp: 100, atk: 135, def: 120, spa: 60, spd: 85, spe: 50 } },
+  { key: 'delphox', nameZh: '妖火紅狐', nameEn: 'Delphox', nationalDex: 655, types: ['火', '超能力'], baseStats: { hp: 75, atk: 69, def: 72, spa: 114, spd: 100, spe: 104 } },
+  { key: 'salamence', nameZh: '暴飛龍', nameEn: 'Salamence', nationalDex: 373, types: ['龍', '飛行'], baseStats: { hp: 95, atk: 135, def: 80, spa: 110, spd: 80, spe: 100 } },
+  { key: 'sneasler', nameZh: '大狃拉', nameEn: 'Sneasler', nationalDex: 903, types: ['格鬥', '毒'], baseStats: { hp: 80, atk: 130, def: 60, spa: 40, spd: 80, spe: 120 } },
   { key: 'incineroar', nameZh: '熾焰咆哮虎', nameEn: 'Incineroar', nationalDex: 727, types: ['火', '惡'], baseStats: { hp: 95, atk: 115, def: 90, spa: 80, spd: 90, spe: 60 } },
   { key: 'rillaboom', nameZh: '轟擂金剛猩', nameEn: 'Rillaboom', nationalDex: 812, types: ['草'], baseStats: { hp: 100, atk: 125, def: 90, spa: 60, spd: 70, spe: 85 } },
   { key: 'urshifu-rapid-strike', nameZh: '武道熊師-連擊', nameEn: 'Urshifu-Rapid-Strike', nationalDex: 892, types: ['格鬥', '水'], baseStats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 } },
@@ -131,8 +137,10 @@ function reindexSpeciesMaps() {
   byName.clear();
   for (const s of SPECIES_DB) {
     byKey.set(s.key.toLowerCase(), s);
-    byName.set(s.nameZh.toLowerCase(), s);
-    byName.set(s.nameEn.toLowerCase(), s);
+    const nameZh = s.nameZh.toLowerCase();
+    const nameEn = s.nameEn.toLowerCase();
+    if (!byName.has(nameZh)) byName.set(nameZh, s);
+    if (!byName.has(nameEn)) byName.set(nameEn, s);
     addAlias(s.key, s);
     addAlias(s.formKey, s);
     addAlias(s.speciesKey, s);
@@ -359,6 +367,7 @@ export function speciesToSet(s: SpeciesData, id: string, extras?: Partial<Pokemo
     label: f.label,
     types: [...f.types],
     baseStats: { ...f.baseStats },
+    abilities: f.abilities,
     isDefault: f.isDefault,
   }));
   const resolvedFormKey =
@@ -466,7 +475,7 @@ function displayNameZh(rec: GeneratedPokemonRecord): string {
   return rec.names['zh-Hant'] || rec.names.en || rec.showdownId;
 }
 
-function megaShortLabel(formKey: string): string | null {
+export function megaShortLabel(formKey: string): string | null {
   const k = formKey.toLowerCase();
   if (k.endsWith('-mega-x')) return 'Mega X';
   if (k.endsWith('-mega-y')) return 'Mega Y';
@@ -493,6 +502,7 @@ function recordToSpecies(rec: GeneratedPokemonRecord): SpeciesData {
         label: formLabelOf(f, displayNameZh(rec)),
         types: (f.types || []).map(enTypeToZh),
         baseStats: { ...f.baseStats },
+        abilities: f.abilities ?? (f.formKey === rec.formKey ? rec.abilities : undefined),
         isDefault: f.isDefault,
       }))
     : undefined;
@@ -509,7 +519,7 @@ function recordToSpecies(rec: GeneratedPokemonRecord): SpeciesData {
     types: rec.types.map(enTypeToZh),
     baseStats: { ...rec.baseStats },
     forms,
-    // pokemon.json is the allowlist dump (262). CBD usage may be missing; still legal.
+    // Roster eligibility comes from the generated Pokémon data.
     championsLegal: true,
   };
 }
@@ -523,6 +533,7 @@ function formOptionFromSpecies(s: SpeciesData): SpeciesFormData {
     label: s.formLabel || own?.label || s.nameZh,
     types: [...(own?.types ?? s.types)],
     baseStats: { ...(own?.baseStats ?? s.baseStats) },
+    abilities: own?.abilities,
     isDefault: own?.isDefault ?? false,
   };
 }
@@ -562,33 +573,26 @@ function attachSiblingLegalForms() {
   }
 }
 
-/**
- * Load `public/data/pokemon.json` and overlay SPECIES_DB (繁中 display names + classic base stats).
- * Failures leave offline stubs intact.
- */
+let appliedPokemonRows: GeneratedPokemonRecord[] | null = null;
+
+/** Load the complete generated roster. Failures leave offline stubs intact. */
 export async function loadGeneratedSpeciesData(
   url = `${import.meta.env.BASE_URL}data/pokemon.json`,
+  timeoutMs?: number,
 ): Promise<number> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return 0;
-    const rows = (await res.json()) as GeneratedPokemonRecord[];
-    if (!Array.isArray(rows)) return 0;
-    let n = 0;
-    for (const rec of rows) {
-      if (!rec?.showdownId) continue;
-      const next = recordToSpecies(rec);
+  const rows = await loadPokemonRows(url, timeoutMs);
+  if (!rows) return 0;
+  if (rows !== appliedPokemonRows) {
+    for (const next of rows.map(recordToSpecies)) {
       const idx = SPECIES_DB.findIndex((s) => s.key === next.key);
       if (idx >= 0) SPECIES_DB[idx] = { ...SPECIES_DB[idx], ...next };
       else SPECIES_DB.push(next);
-      n += 1;
     }
     attachSiblingLegalForms();
     reindexSpeciesMaps();
-    return n;
-  } catch {
-    return 0;
+    appliedPokemonRows = rows;
   }
+  return rows.length;
 }
 
 /** Demo ally strip — Champions-legal ids that exist on sprite_poke.png (fixture left list). */

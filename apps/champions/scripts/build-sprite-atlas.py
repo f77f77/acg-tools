@@ -9,7 +9,9 @@ Never writes hundreds of tiny per-species PNGs.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -51,6 +53,15 @@ def _find_official() -> tuple[Path, Path] | None:
         "sprite_poke_3.css",
     )
     for d in HANDOFF_DIRS:
+        numbered_pairs = []
+        for sheet in d.glob("sprite_poke_*.png"):
+            number = re.fullmatch(r"sprite_poke_([0-9]+)\.png", sheet.name)
+            css = sheet.with_suffix(".css")
+            if number and sheet.is_file() and css.is_file():
+                numbered_pairs.append((int(number[1]), sheet, css))
+        if numbered_pairs:
+            _, sheet, css = max(numbered_pairs)
+            return sheet, css
         sheets = [d / n for n in sheet_names if (d / n).exists()]
         csss = [d / n for n in css_names if (d / n).exists()]
         if sheets and csss:
@@ -65,6 +76,8 @@ def _allow_index() -> dict[tuple[int, int], dict]:
     for e in load_allowlist():
         dex = int(e["nationalDex"])
         form = int(e.get("form") or 0)
+        if (dex, form) in out:
+            raise ValueError(f"Duplicate allowlist form: {dex}-{form}")
         out[(dex, form)] = e
     return out
 
@@ -108,26 +121,44 @@ def build_from_official(sheet_path: Path, css_path: Path, type_map: dict[str, li
     css_text = css_path.read_text(encoding="utf-8", errors="replace")
     pos = parse_sprite_css(css_text, sheet_w=sw, sheet_h=sh, cell=CELL)
     allow = _allow_index()
-    entries = []
-    unmatched = []
-    # Only exact (dex, form) cells — never alias a different form onto form-0 art.
-    for key, rect in sorted(pos.items()):
-        rec = allow.get(key)
-        if rec:
-            entries.append(_entry_from_allow(rec, rect, type_map))
-        else:
-            unmatched.append(f"{key[0]}-{key[1]}")
-    if unmatched:
-        print(f"CSS cells without allowlist map: {len(unmatched)} (ok if extras)")
+    if not allow:
+        raise ValueError("Cannot build an atlas without a mapped legal roster")
+    missing = sorted(allow.keys() - pos.keys())
+    if missing:
+        raise ValueError(f"Official sheet is missing allowlisted dex/form cells: {missing}")
+    entries = [_entry_from_allow(allow[key], pos[key], type_map) for key in sorted(allow)]
+    rectangles = {(e["x"], e["y"], e["w"], e["h"]) for e in entries}
+    if len(rectangles) != len(entries) or any(w != CELL or h != CELL for _, _, w, h in rectangles):
+        raise ValueError("Allowlisted sprite rectangles must be unique, full-sized cells")
+    alpha = sheet.getchannel("A")
+    transparent = Image.new("RGBA", (CELL, CELL))
+    visual_forms = {}
+    for e in entries:
+        if not e["types"]:
+            raise ValueError(f"Missing Pokémon type data for {e['speciesId']}")
+        x, y = e["x"], e["y"]
+        box = (x, y, x + CELL, y + CELL)
+        if alpha.crop(box).getbbox() is None:
+            raise ValueError(f"Empty sprite cell for {e['speciesId']}")
+        # Transparent RGB is invisible. Keep all the atlas entries for the form picker,
+        # but compare identical same-species, same-type art as one recognition candidate.
+        visible = Image.alpha_composite(transparent, sheet.crop(box))
+        signature = (e["nationalDex"], tuple(e["types"]), hashlib.sha256(visible.tobytes()).digest())
+        first = visual_forms.setdefault(signature, e["dexKey"])
+        if first != e["dexKey"]:
+            e["sameSpriteAs"] = first
+    extras = pos.keys() - allow.keys()
+    if extras:
+        print(f"CSS cells outside the allowlist: {len(extras)}")
     print(f"CSS map: {len(pos)} cells → {len(entries)} allowlisted exact dex+form matches")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     dest_png = OUT_DIR / "sprite_poke.png"
     dest_css = OUT_DIR / "sprite_poke.css"
+    css_text = re.sub(r"url\(\s*['\"]?[^)'\"]+\.png['\"]?\s*\)", "url('./sprite_poke.png')", css_text)
     if sheet_path.resolve() != dest_png.resolve():
         shutil.copy2(sheet_path, dest_png)
-    if css_path.resolve() != dest_css.resolve():
-        dest_css.write_text(css_text, encoding="utf-8")
+    dest_css.write_text(css_text, encoding="utf-8")
     atlas = {
         "version": 2,
         "primaryKey": "nationalDex",

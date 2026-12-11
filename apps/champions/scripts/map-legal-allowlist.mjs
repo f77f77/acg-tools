@@ -19,6 +19,8 @@ const UA = 'pokemon-champions-assistant-data-build/0.1 (+https://github.com/f77f
 
 /** PokéAPI pokemon / form name → CBD / Showdown id */
 const POKEAPI_TO_SHOWDOWN = {
+  'greninja-battle-bond': 'greninjabond',
+  'tatsugiri-curly': 'tatsugiri',
   'lycanroc-midday': 'lycanroc',
   'lycanroc-midnight': 'lycanrocmidnight',
   'lycanroc-dusk': 'lycanrocdusk',
@@ -192,6 +194,9 @@ async function main() {
   const { legalPath, outPath, docsPath } = parseArgs(process.argv.slice(2));
   const legal = JSON.parse(fs.readFileSync(legalPath, 'utf8'));
   const pokemon = Array.isArray(legal.pokemon) ? legal.pokemon : [];
+  if (!pokemon.length || pokemon.length !== legal.count) {
+    throw new Error(`Invalid legal roster count: expected ${legal.count}, found ${pokemon.length}`);
+  }
   console.log(`Mapping ${pokemon.length} legal entries from ${path.relative(ROOT, legalPath)}`);
 
   const entries = [];
@@ -246,6 +251,9 @@ async function main() {
     }
     seenIds.add(e.showdownId);
     showdownIds.push(e.showdownId);
+  }
+  if (unmapped.length || dupes.length) {
+    throw new Error(`Allowlist was not written: ${unmapped.length} unmapped rows, ${dupes.length} duplicate Showdown IDs`);
   }
 
   const payload = {

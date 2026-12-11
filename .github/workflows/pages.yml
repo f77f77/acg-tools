@@ -14,7 +14,7 @@ on:
   # Bot commits pushed with GITHUB_TOKEN do not trigger `push` workflows,
   # so redeploy after the data-refresh workflows finish on main.
   workflow_run:
-    workflows: ["Sync anime subtitle table", "Update season.json", "Build Pokémon data", "Sync subscriptions", "Sync Hong Kong events"]
+    workflows: ["Sync anime subtitle table", "Update season.json", "Sync subscriptions", "Sync Hong Kong events"]
     types: [completed]
     branches: [main]
 
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
           cache-dependency-path: apps/champions/package-lock.json
       - name: Assemble hub + champions

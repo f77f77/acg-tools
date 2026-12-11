@@ -24,12 +24,32 @@ v0.6: Showdown import applies EVs/natures and `Species-Mega` / mega-stone forms;
 
 ## Quick start
 
+Use Node.js 24 for the desktop and web builds. The Windows package uses Electron 45.7.0. [Electron release schedule](https://releases.electronjs.org/schedule)
+
 ```bash
 npm install
 npm run dev
 npm run electron:dev
 npm run typecheck
 ```
+
+Build the Windows installer with `npm run electron:build -- --win`. It writes the installer and unpacked app to `release/`. The desktop app serves its bundled data and sprites from the local app origin. [Electron protocol documentation](https://www.electronjs.org/docs/latest/api/protocol/)
+
+## Verification
+
+Use Node.js 22.18 or newer for the test suites. From this directory, run `npm ci` and set `CHROME_PATH` to the executable for an installed Chrome or Chromium. The commands below show the Windows PowerShell setup.
+
+```powershell
+$env:CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+npm run typecheck
+npm run test:unit
+npm run test:browser
+npm run check:usage
+```
+
+`test:browser` builds the production bundle, serves it on a temporary local port, and runs the browser regression suites. To include an in-battle screenshot in the rejection test, run `npm run test:browser -- "<battle-image-path>"`.
+
+To check the five recognition screenshots, start `npm run dev` in one terminal and run `npm run match:recognize` in another with the same `CHROME_PATH` setting. Each required screenshot must be present for the default run.
 
 ## Capture device / static Team Preview
 
@@ -40,11 +60,17 @@ Without GC551:
 
 Same contentRect → ROI → thumb → recognize pipeline + green/yellow debug overlay. Still image overrides the preview until you re-open the camera.
 
+While the season data loads, you can preview a screenshot, edit saved speeds, or paste a team. Recognition and import become available when the data is ready.
+
+You can load another screenshot during recognition. Switching the source or clicking **下一局** cancels the old recognition.
+
+Refreshing the current tab restores the enemy team, selected forms and speed comparison settings. Use **下一局** to clear the battle. Only battle data is kept for the tab session. The capture preview starts closed after a reload.
+
 ## Capture device
 
 1. Plug in AverMedia GC551 (normal videoinput). PC-side capture is typically **1920×1080 60fps YUY2**; the app requests `width/height/frameRate` ideal 1920×1080@60 and prefers MJPEG when Chromium exposes a format constraint (fallback = whatever 1080p60 the card grants).
 
-2. Open camera; picker prefers GC551/AVerMedia (★), then OBS Virtual Camera. Re-open re-applies those video constraints.
+2. Select **自動** and open the camera to prefer GC551/AVerMedia (★), then OBS Virtual Camera. Camera permission is requested when you open the camera. When the browser hides device names until permission is granted, the app selects the preferred device before displaying the preview. A manual selection is remembered, and a loaded screenshot stays available if the selected camera is absent.
 
 3. Persist video `deviceId` in `pkmn-champions-video-device`. Audio input (if any `audioinput` exists) is listed as 擷取音訊 and persisted in `pkmn-champions-audio-device`.
 
@@ -100,7 +126,7 @@ Do not guess held items. Templates must be Team Preview / sprite_poke_3 small th
 
 ### Sprite sheet library (nationalDex keys)
 
-Matching loads `public/sprites/sprite_poke.png` **once** and crops cells in memory from `atlas.json` (parsed from `sprite_poke.css` percent positions). Current commit uses the **official Champions sheet** (2208×2078 → **262** allowlisted dex-keyed cells).
+Matching loads `public/sprites/sprite_poke.png` once and crops cells in memory using `atlas.json`. The official Regulation M-D sheet has 288 legal dex/form cells in a 2208×2208 PNG. There are 287 recognition candidates because normal and Battle Bond Greninja share a sprite. The form selector lets the user confirm which Greninja they see.
 
 | Key | Meaning |
 |-----|---------|
@@ -120,8 +146,7 @@ Re-ingest / refresh from official sheet + CSS:
 ```bash
 python3 scripts/build-sprite-atlas.py \
   --sheet sprite-sheet-handoff/sprite_sheet.png \
-  --css sprite-sheet-handoff/sprite_poke.css \
-  --delete-legacy-pngs
+  --css sprite-sheet-handoff/sprite_poke.css
 ```
 
 `recognize.ts` loads every atlas entry via `loadPreviewThumbTemplates()` (one sheet decode).
@@ -159,7 +184,7 @@ node scripts/fetch-cbd-templates.mjs --ids=noivern,lycanroc
 - PNGs are gitignored; see `assets/CREDITS.md`
 - **Recognition default** remains `public/sprites/` sheet crops (`nationalDex` keys); CBD only fills gaps
 - CBD menu-style art often mismatches Team Preview thumbs — keep as optional secondary
-- Never HOME / official-artwork; atlas is the 262 Champions legal allowlist
+- The master atlas follows the official Champions ranked roster.
 
 Offline match:
 
@@ -169,6 +194,10 @@ python scripts/match-seed-templates.py                        # 圖二 ~6/6
 ```
 
 Results: `docs/match-seed-results.md`
+
+## Ally team import
+
+Paste a Showdown team, a JSON array, or a JSON object with a `team` or `pokemon` array. A JSON entry can use the exact `formKey`, such as `garchomp-mega`. Import errors show by the input and preserve the current team. To clear the team deliberately, import `[]`.
 
 ## Pokémon data JSON (PokéAPI + CBD allowlist)
 
@@ -183,19 +212,17 @@ Offline species / move tables live under `data/` (mirrored to `public/data/` for
 
 Locale keys are exactly `en` / `zh-Hant` / `ja` (PokéAPI `zh-hant` ‒ `zh-Hant`). Base stats are **classic PokéAPI** values, not CBD screen-scaled numbers. See `assets/CREDITS.md`.
 
-### Expand the allowlist
+### Update the official roster and export usage rankings
 
-1. Prefer refreshing from CBD Doubles rankings (top 50+):
+Update `data/legal-allowlist.json` from the official regulation list, including its `source` URL and `regulation` label. Rebuild the mapped allowlist, Pokémon data, and sprite atlas, then run `node scripts/check-data-release.mjs` from this directory. When CBD introduces a season with a new mapping, confirm its official regulation before updating the season-to-regulation match in `scripts/build-pokemon-data.mjs`. To export a separate report of the most-used Pokémon, run:
 
 ```bash
 node scripts/build-pokemon-data.mjs --update-allowlist --top=50
 ```
 
-   Or edit `data/allowlist.json` manually ‒ add Showdown / CBD ids (e.g. `"landorus-therian"`).
-2. Regenerate locally or via Actions (below).
-3. Prefer small batches; the build script rate-limits PokéAPI / CBD.
+The rankings export writes `data/usage-allowlist.json`. Use `--allowlist` with this command to choose another report path.
 
-Form mapping notes (best-effort): `lycanroc` ‒ lycanroc-midday; `rotom` ‒ base form. Override map lives in `scripts/build-pokemon-data.mjs` (`SHIWDOWN_OVERRIDES`).
+The `SHOWDOWN_OVERRIDES` mapping in `scripts/build-pokemon-data.mjs` uses the midday form for `lycanroc` and the base form for `rotom`.
 
 ### Run locally
 
@@ -213,17 +240,24 @@ node scripts/build-pokemon-data.mjs --dry-run
 
 Writes both `data/*` and `public/data/*`. The app loads `public/data/pokemon.json` + `moves.json` on boot (`loadGeneratedSpeciesData` / `loadMovesData`) for 繁中 names/stats and CBD Doubles move usage (missing → 未載入).
 
+A refresh with zero usable CBD Doubles results leaves the previous files and update date in place. The builder prepares backups before publishing a new set. If publication is interrupted, the next write-mode run restores the previous files before fetching data. Run `node --test scripts/test-data-refresh.mjs scripts/test-data-usage-export.mjs` to verify the failure and recovery paths without external requests.
+
+The daily usage command checks the CBD season against the verified official roster and the released season before fetching individual results. It validates the candidate Pokémon, moves, and metadata against the mapped roster and atlas before replacing the six published files. Use `node scripts/build-pokemon-data.mjs --usage-only --dry-run` to run these checks for a proposed refresh without writing the files.
+
+Daily usage refreshes reuse published Traditional Chinese item names and keep PokéAPI species form lists in `cache/pokeapi-species-v1.json` for up to seven days within the same season and regulation. A new season or an own Mega Stone on a record with a missing Mega form triggers a fresh species lookup. A full data rebuild refreshes the static data.
+
 ### GitHub Actions
 
-Workflow lives in the acg-tools monorepo root: `.github/workflows/build-pokemon-data.yml` (this folder no longer has its own `.github/workflows`; GitHub only runs workflows from the repository root). It checks out the monorepo, runs the data script with working directory `apps/champions`, refreshes hub `data/names.json`, then dispatches root `.github/workflows/pages.yml`.
+The root `.github/workflows/build-pokemon-data.yml` generates and validates Champions data, then refreshes hub `data/names.json`. The Pages assembly script runs the same offline validation before replacing its output.
 
-- Triggers: `workflow_dispatch` + **daily** cron (`0 16 * * *` UTC = 00:00 HKT)
+- Runs on `main` via `workflow_dispatch` or the daily cron (`0 16 * * *` UTC = 00:00 HKT). Queued runs and retries start from the current `main` data.
 - Runs `node scripts/build-pokemon-data.mjs --usage-only`
-- Uploads a `pokemon-data` artifact
-- Commits updated JSON to `main` as `github-actions[bot]` when `contents: write` is allowed
-- On a successful data commit, **explicitly dispatches** `.github/workflows/pages.yml` via `actions/github-script` → `actions.createWorkflowDispatch` (`workflow_id: pages.yml`, `ref: main`).
-- Why: `pages.yml` already has `on: push` to `main`, but commits from `github-actions[bot]` using the default `GITHUB_TOKEN` **do not start subsequent `push` workflows**. That is why `usageUpdatedAt` could be **2026-09-16** on `main` while Pages last deployed **2026-09-12**. GitHub still allows that token to create `workflow_dispatch` / `repository_dispatch` runs, so no fine-grained PAT is required.
+- Requires `node scripts/check-data-release.mjs` to pass before creating an artifact or committing. A regulation mismatch stops release until the official roster, generated data, and atlas agree.
+- Uploads a `pokemon-data` artifact. A retry can replace the artifact from the earlier attempt.
+- Commits the seven refreshed JSON files to `main` as `github-actions[bot]`. The publisher retries a push after unrelated changes such as updates to the hub's events. Changes to Champions data, the roster, or build inputs require a fresh run from `main`.
+- Replaying identical data preserves the published timestamps and files. Same-day corrections and repairs to missing public files still publish.
+- A separate job dispatches `pages.yml` after a data commit. If dispatch fails, re-run the failed job to reuse the successful publication result. [GitHub Actions job re-runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
 
 The UI reads the deployed `public/data/meta.json` via `loadMovesData()` (`usageUpdatedAt` / `usageSourceLabel`) — it does not hardcode the date.
 
-If the commit step fails (branch protection / missing permission), download the artifact and copy into `data/` + `public/data/` manually. Merging this PR to `main` deploys Pages via `on: push` with the current meta; the next successful daily cron will commit CBD usage and dispatch Pages again.
+If branch protection prevents the bot from publishing, the artifact contains the generated files for a reviewed change. Rebuild from current `main` if Champions data or build inputs have moved on since the run.

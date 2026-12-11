@@ -31,13 +31,13 @@
 - Rate-limited politely; do not hammer the public API
 - PokéAPI data © respective Pokémon trademark holders; PokéAPI itself is fan-made
 
-## Champions Battle Data (roster allowlist + Doubles usage)
+## Champions Battle Data (Doubles usage)
 
 - Index API: https://championsbattledata.com/api/index
-  - Refresh top-N Doubles allowlist: `node scripts/build-pokemon-data.mjs --update-allowlist --top=50`
+  - Export the top 50 for Doubles to `data/usage-allowlist.json` with `node scripts/build-pokemon-data.mjs --update-allowlist --top=50`
   - Rank = `summary.battleSummary.Current.Doubles.position` (lower = higher usage)
 - API: https://championsbattledata.com/api/pokemon/{showdownId}
-  - Roster presence (`championsLegal`) + learnable move *names* for `data/allowlist.json`
+  - Learnable move names for the forms in the official roster
 - Battle API: https://championsbattledata.com/api/battle/Doubles/{showdownId}
   - **VGC Doubles (2v2 / 6-pick-4)** top moves + held items + usage % → `vgcDoublesMoves` / `vgcDoublesItems` on `data/pokemon.json`
   - Sorted **highest usage % first** (CSV `rank` is table column position, not usage order)

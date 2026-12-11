@@ -1,5 +1,6 @@
 import { championsMoves } from './moveNotes';
 import type { HeldItemSlot, MoveSlot, PokemonType } from '../types';
+import { isDataRecord, loadPokemonRows, loadStaticJson } from './staticData';
 import { TYPE_ID_TO_ZH, type TypeIconId } from './typeIcons';
 
 /**
@@ -20,6 +21,7 @@ const MOVES_SOURCE_BASE = 'VGC Doubles (2v2 / 6-pick-4) · championsbattledata.c
 export let MOVES_SOURCE_LABEL = MOVES_SOURCE_BASE;
 
 let usageUpdatedAt: string | null = null;
+let usageDataset: string | null = null;
 
 export function getUsageUpdatedAt(): string | null {
   return usageUpdatedAt;
@@ -30,7 +32,18 @@ export function formatMovesSourceLabel(dateYmd?: string | null): string {
   return d ? `${MOVES_SOURCE_BASE} · 更新 ${d}` : MOVES_SOURCE_BASE;
 }
 
-function applyMetaUsageDate(meta: { usageUpdatedAt?: string; updatedAt?: string; usageSourceLabel?: string } | null) {
+interface UsageMetadata {
+  generatedAt?: string;
+  usageSeason?: string;
+  usageUpdatedAt?: string;
+  updatedAt?: string;
+  usageSourceLabel?: string;
+}
+
+function applyMetaUsageDate(meta: UsageMetadata | null) {
+  usageDataset = meta?.generatedAt || (meta?.usageSeason && meta.usageUpdatedAt
+    ? `${meta.usageSeason}:${meta.usageUpdatedAt}`
+    : null);
   if (!meta) return;
   const d = meta.usageUpdatedAt || meta.updatedAt || null;
   if (d) {
@@ -75,19 +88,6 @@ export interface VgcDoublesMeta {
   season?: string | null;
   battleSource?: string | null;
   label?: string;
-}
-
-interface PokemonMovesRecord {
-  showdownId: string;
-  vgcDoublesMoves?: VgcDoublesMoveRow[];
-  vgcDoublesItems?: VgcDoublesItemRow[];
-  vgcDoublesMeta?: VgcDoublesMeta | null;
-  forms?: {
-    showdownId?: string;
-    vgcDoublesMoves?: VgcDoublesMoveRow[];
-    vgcDoublesItems?: VgcDoublesItemRow[];
-    vgcDoublesMeta?: VgcDoublesMeta | null;
-  }[];
 }
 
 const MEMORY = new Map<string, { fetchedAt: string; moves: MoveSlot[]; sourceLabel: string | null }>();
@@ -162,14 +162,15 @@ function unloadedSlots(count: number): MoveSlot[] {
   }));
 }
 
-async function fetchJson<T>(url: string): Promise<T | null> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  }
+function validMoveCatalog(value: unknown): boolean {
+  return Array.isArray(value) && value.every((row) =>
+    isDataRecord(row) && typeof row.id === 'string' && isDataRecord(row.names),
+  );
+}
+
+function validUsageMeta(value: unknown): boolean {
+  return isDataRecord(value) && [value.generatedAt, value.usageUpdatedAt, value.updatedAt]
+    .some((field) => typeof field === 'string' && Boolean(field));
 }
 
 /**
@@ -185,11 +186,13 @@ export async function loadMovesData(
   if (!loadPromise) {
     loadPromise = (async () => {
       const [moves, pokemon, meta] = await Promise.all([
-        fetchJson<GeneratedMoveRecord[]>(`${baseUrl}/moves.json`),
-        fetchJson<PokemonMovesRecord[]>(`${baseUrl}/pokemon.json`),
-        fetchJson<{ usageUpdatedAt?: string; updatedAt?: string; usageSourceLabel?: string }>(`${baseUrl}/meta.json`),
+        loadStaticJson<GeneratedMoveRecord[]>(`${baseUrl}/moves.json`, validMoveCatalog),
+        loadPokemonRows(`${baseUrl}/pokemon.json`),
+        loadStaticJson<UsageMetadata>(`${baseUrl}/meta.json`, validUsageMeta),
       ]);
       applyMetaUsageDate(meta);
+      MEMORY.clear();
+      ITEM_MEMORY.clear();
       MOVES_BY_ID.clear();
       DOUBLES_BY_SPECIES.clear();
       ITEMS_BY_SPECIES.clear();
@@ -235,10 +238,11 @@ export async function loadMovesData(
           }
         }
       }
-      loaded = true;
+      loaded = Array.isArray(moves) && Array.isArray(pokemon) && !!meta;
     })().catch(() => {
-      loadPromise = null;
       loaded = false;
+    }).finally(() => {
+      if (!loaded) loadPromise = null;
     });
   }
   await loadPromise;
@@ -252,11 +256,12 @@ function ensureLoaded(): Promise<void> {
 export function getCachedMoves(speciesKey: string): MoveSlot[] | null {
   const mem = MEMORY.get(speciesKey);
   if (mem && mem.fetchedAt === todayKey()) return mem.moves;
+  if (!usageDataset) return null;
   try {
     const raw = localStorage.getItem(storageKey(speciesKey));
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { fetchedAt: string; moves: MoveSlot[] };
-    if (parsed.fetchedAt !== todayKey()) return null;
+    const parsed = JSON.parse(raw) as { fetchedAt: string; moves: MoveSlot[]; dataset?: string };
+    if (parsed.fetchedAt !== todayKey() || parsed.dataset !== usageDataset || !Array.isArray(parsed.moves)) return null;
     MEMORY.set(speciesKey, { ...parsed, sourceLabel: getMovesSourceLabel(speciesKey) });
     return parsed.moves;
   } catch {
@@ -267,8 +272,9 @@ export function getCachedMoves(speciesKey: string): MoveSlot[] | null {
 export function setCachedMoves(speciesKey: string, moves: MoveSlot[]): void {
   const payload = { fetchedAt: todayKey(), moves, sourceLabel: getMovesSourceLabel(speciesKey) };
   MEMORY.set(speciesKey, payload);
+  if (!usageDataset) return;
   try {
-    localStorage.setItem(storageKey(speciesKey), JSON.stringify({ fetchedAt: payload.fetchedAt, moves }));
+    localStorage.setItem(storageKey(speciesKey), JSON.stringify({ fetchedAt: payload.fetchedAt, dataset: usageDataset, moves }));
   } catch {
     /* ignore quota */
   }

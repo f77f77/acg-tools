@@ -16,21 +16,8 @@ interface StoredAllySlot {
   nature?: string;
   speed?: number;
   moves?: MoveSlot[];
+  movesSource?: PokemonSet['movesSource'];
   identified?: boolean;
-}
-
-function applyStoredForm(set: PokemonSet, formKey?: string): PokemonSet {
-  if (!formKey || !set.forms?.length) return set;
-  const form = set.forms.find((f) => f.formKey === formKey);
-  if (!form) return set;
-  return {
-    ...set,
-    formKey: form.formKey,
-    formLabel: form.label,
-    types: [...form.types],
-    baseStats: { ...form.baseStats },
-    speed: speedFromInvestment(form.baseStats.spe, set, true),
-  };
 }
 
 export function serializeAllyTeam(team: PokemonSet[]): StoredAllySlot[] {
@@ -44,8 +31,10 @@ export function serializeAllyTeam(team: PokemonSet[]): StoredAllySlot[] {
     evs: p.evs,
     evsArePts: p.evsArePts,
     nature: p.nature,
-    speed: p.speed,
+    // An unresolved form's placeholder speed should not become an explicit value.
+    speed: p.speed !== 0 || p.baseStats.spe > 0 ? p.speed : undefined,
     moves: p.moves,
+    movesSource: p.movesSource,
     identified: p.identified,
   }));
 }
@@ -54,27 +43,40 @@ export function hydrateAllyTeam(raw: unknown): PokemonSet[] | null {
   if (!Array.isArray(raw) || !raw.length) return null;
   const slots = raw.slice(0, 6) as StoredAllySlot[];
   const hasMember = slots.some((s) => s && (s.speciesKey || (s.identified && s.species)));
-  if (!hasMember) return null;
+  if (!hasMember) {
+    const empty = Array.from({ length: 6 }, (_, i) => emptySlot(i, 'my'));
+    return slots.length === empty.length &&
+      slots.every((slot, i) => slot?.identified === false && slot.species === empty[i].species)
+      ? empty : null;
+  }
   const out: PokemonSet[] = [];
   for (let i = 0; i < 6; i++) {
     const row = slots[i];
+    const empty = emptySlot(i, 'my');
     if (!row?.speciesKey && !row?.species) {
-      out.push(emptySlot(i, 'my'));
+      out.push(empty);
       continue;
     }
+    const moves = Array.isArray(row.moves)
+      ? row.moves.filter((move) => typeof move?.name === 'string' && typeof move.type === 'string')
+      : undefined;
+    const movesSource = row.movesSource === 'team' || row.movesSource === 'usage' ? row.movesSource : undefined;
+    const speed = typeof row.speed === 'number' && Number.isFinite(row.speed) ? row.speed : undefined;
     const sp = (row.speciesKey && findSpecies(row.speciesKey)) || (row.species ? findSpecies(row.species) : undefined);
     if (!sp) {
       out.push({
-        ...emptySlot(i, 'my'),
-        species: row.species || `空位 ${i + 1}`,
+        ...empty,
+        species: row.species || empty.species,
+        speciesKey: row.speciesKey,
         item: row.item,
         items: row.items,
         ability: row.ability,
         evs: row.evs,
         evsArePts: row.evsArePts,
         nature: row.nature,
-        speed: row.speed ?? 0,
-        moves: row.moves ?? emptySlot(i, 'my').moves,
+        speed: speed ?? 0,
+        moves: moves ?? empty.moves,
+        movesSource,
         identified: Boolean(row.identified ?? row.speciesKey),
         formKey: row.formKey,
       });
@@ -82,35 +84,52 @@ export function hydrateAllyTeam(raw: unknown): PokemonSet[] | null {
     }
     const evs = row.evs;
     const evsArePts = row.evsArePts ?? inferEvsArePts(evs);
-    const base = speciesToSet(sp, `my-${i}`, {
+    const base = speciesToSet(sp, empty.id, {
       item: row.item,
       items: row.items,
       ability: row.ability,
       evs,
       evsArePts,
       nature: row.nature,
-      speed: row.speed ?? speedFromInvestment(sp.baseStats.spe, { evs, evsArePts, nature: row.nature }),
-      moves: row.moves,
+      movesSource,
+      ...(moves ? { moves } : {}),
     });
-    out.push(applyStoredForm(base, row.formKey));
+    const form = base.forms?.find((option) => option.formKey === row.formKey);
+    const missingForm = row.formKey && !form && row.formKey !== base.formKey && row.formKey !== base.speciesKey;
+    const baseStats = form?.baseStats ?? (missingForm ? empty.baseStats : base.baseStats);
+    out.push({
+      ...base,
+      formKey: form?.formKey ?? (missingForm ? row.formKey : base.formKey),
+      formLabel: form?.label ?? (missingForm ? undefined : base.formLabel),
+      types: form?.types ?? (missingForm ? [] : base.types),
+      baseStats,
+      speed: speed ?? (baseStats.spe > 0 ? speedFromInvestment(baseStats.spe, base) : 0),
+    });
   }
   return out;
 }
 
-export function loadAllyTeam(): PokemonSet[] | null {
+export function readAllyTeamValue(): string | null {
   try {
-    const raw = localStorage.getItem(ALLY_TEAM_STORAGE_KEY);
-    if (!raw) return null;
-    return hydrateAllyTeam(JSON.parse(raw));
+    return localStorage.getItem(ALLY_TEAM_STORAGE_KEY);
   } catch {
     return null;
   }
 }
 
-export function saveAllyTeam(team: PokemonSet[]): void {
+export function loadAllyTeam(raw: string | null): PokemonSet[] | null {
   try {
-    localStorage.setItem(ALLY_TEAM_STORAGE_KEY, JSON.stringify(serializeAllyTeam(team)));
+    return raw ? hydrateAllyTeam(JSON.parse(raw)) : null;
   } catch {
-    /* ignore quota / private mode */
+    return null;
+  }
+}
+
+export function writeAllyTeamValue(value: string, previousValue: string | null): string | null {
+  try {
+    if (value !== previousValue) localStorage.setItem(ALLY_TEAM_STORAGE_KEY, value);
+    return value;
+  } catch {
+    return previousValue;
   }
 }

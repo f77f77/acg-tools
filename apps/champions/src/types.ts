@@ -38,6 +38,7 @@ export interface PokemonFormOption {
   label: string;
   types: PokemonType[];
   baseStats: Stats;
+  abilities?: string[];
   isDefault?: boolean;
 }
 
@@ -62,9 +63,12 @@ export interface PokemonSet {
   /** Showdown / 中文性格名（如 Jolly、爽朗） */
   nature?: string;
   moves: MoveSlot[];
+  /** Ally slots can contain imported moves or CBD suggestions. */
+  movesSource?: 'team' | 'usage';
   identified: boolean;
   confidence?: number;
   formLabel?: string;
+  formUncertain?: boolean;
   /** Current form key (PokéAPI pokemon name), e.g. lycanroc-dusk */
   formKey?: string;
   /** Available forms for dropdown */
@@ -79,6 +83,7 @@ export interface RecognizeResult {
   /** 種族 key；低信心／低 margin／type veto → null → UI「未識別」 */
   speciesId?: string | null;
   speciesNameZh?: string | null;
+  formUncertain?: boolean;
   /** @deprecated 相容舊欄位；等同 speciesId */
   species?: string | null;
   thumbnailDataUrl?: string;

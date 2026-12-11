@@ -1,7 +1,8 @@
 {
-  "source": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/tc/pokemon.html",
-  "fetchedNote": "event legal list; flag==1 only",
-  "count": 262,
+  "source": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/tc/pokemon.html",
+  "regulation": "Regulation M-D",
+  "fetchedNote": "Regulation M-D ranked battle eligible Pokémon; flag==1 only",
+  "count": 288,
   "pokemon": [
     {
       "id": "0003-000",
@@ -454,10 +455,34 @@
       "zhHant": "煤炭龜"
     },
     {
+      "id": "0326-000",
+      "nationalDex": 326,
+      "form": 0,
+      "zhHant": "噗噗豬"
+    },
+    {
+      "id": "0330-000",
+      "nationalDex": 330,
+      "form": 0,
+      "zhHant": "沙漠蜻蜓"
+    },
+    {
       "id": "0334-000",
       "nationalDex": 334,
       "form": 0,
       "zhHant": "七夕青鳥"
+    },
+    {
+      "id": "0335-000",
+      "nationalDex": 335,
+      "form": 0,
+      "zhHant": "貓鼬斬"
+    },
+    {
+      "id": "0336-000",
+      "nationalDex": 336,
+      "form": 0,
+      "zhHant": "飯匙蛇"
     },
     {
       "id": "0350-000",
@@ -470,6 +495,12 @@
       "nationalDex": 351,
       "form": 0,
       "zhHant": "飄浮泡泡"
+    },
+    {
+      "id": "0352-000",
+      "nationalDex": 352,
+      "form": 0,
+      "zhHant": "變隱龍"
     },
     {
       "id": "0354-000",
@@ -506,6 +537,36 @@
       "nationalDex": 376,
       "form": 0,
       "zhHant": "巨金怪"
+    },
+    {
+      "id": "0377-000",
+      "nationalDex": 377,
+      "form": 0,
+      "zhHant": "雷吉洛克"
+    },
+    {
+      "id": "0378-000",
+      "nationalDex": 378,
+      "form": 0,
+      "zhHant": "雷吉艾斯"
+    },
+    {
+      "id": "0379-000",
+      "nationalDex": 379,
+      "form": 0,
+      "zhHant": "雷吉斯奇魯"
+    },
+    {
+      "id": "0380-000",
+      "nationalDex": 380,
+      "form": 0,
+      "zhHant": "拉帝亞斯"
+    },
+    {
+      "id": "0381-000",
+      "nationalDex": 381,
+      "form": 0,
+      "zhHant": "拉帝歐斯"
     },
     {
       "id": "0389-000",
@@ -634,6 +695,12 @@
       "zhHant": "象牙豬"
     },
     {
+      "id": "0474-000",
+      "nationalDex": 474,
+      "form": 0,
+      "zhHant": "多邊獸Ｚ"
+    },
+    {
       "id": "0475-000",
       "nationalDex": 475,
       "form": 0,
@@ -680,6 +747,18 @@
       "nationalDex": 479,
       "form": 5,
       "zhHant": "洛托姆 (切割洛托姆)"
+    },
+    {
+      "id": "0485-000",
+      "nationalDex": 485,
+      "form": 0,
+      "zhHant": "席多藍恩"
+    },
+    {
+      "id": "0486-000",
+      "nationalDex": 486,
+      "form": 0,
+      "zhHant": "雷吉奇卡斯"
     },
     {
       "id": "0497-000",
@@ -844,6 +923,12 @@
       "zhHant": "凍原熊"
     },
     {
+      "id": "0615-000",
+      "nationalDex": 615,
+      "form": 0,
+      "zhHant": "幾何雪花"
+    },
+    {
       "id": "0618-000",
       "nationalDex": 618,
       "form": 0,
@@ -874,6 +959,24 @@
       "zhHant": "火神蛾"
     },
     {
+      "id": "0638-000",
+      "nationalDex": 638,
+      "form": 0,
+      "zhHant": "勾帕路翁"
+    },
+    {
+      "id": "0639-000",
+      "nationalDex": 639,
+      "form": 0,
+      "zhHant": "代拉基翁"
+    },
+    {
+      "id": "0640-000",
+      "nationalDex": 640,
+      "form": 0,
+      "zhHant": "畢力吉翁"
+    },
+    {
       "id": "0652-000",
       "nationalDex": 652,
       "form": 0,
@@ -890,6 +993,12 @@
       "nationalDex": 658,
       "form": 0,
       "zhHant": "甲賀忍蛙"
+    },
+    {
+      "id": "0658-001",
+      "nationalDex": 658,
+      "form": 1,
+      "zhHant": "甲賀忍蛙 (牽絆變身)"
     },
     {
       "id": "0660-000",
@@ -1372,6 +1481,18 @@
       "zhHant": "多龍巴魯托"
     },
     {
+      "id": "0894-000",
+      "nationalDex": 894,
+      "form": 0,
+      "zhHant": "雷吉艾勒奇"
+    },
+    {
+      "id": "0895-000",
+      "nationalDex": 895,
+      "form": 0,
+      "zhHant": "雷吉鐸拉戈"
+    },
+    {
       "id": "0899-000",
       "nationalDex": 899,
       "form": 0,
@@ -1486,6 +1607,12 @@
       "zhHant": "獒教父"
     },
     {
+      "id": "0945-000",
+      "nationalDex": 945,
+      "form": 0,
+      "zhHant": "塗標客"
+    },
+    {
       "id": "0952-000",
       "nationalDex": 952,
       "form": 0,
@@ -1526,6 +1653,36 @@
       "nationalDex": 972,
       "form": 0,
       "zhHant": "墓揚犬"
+    },
+    {
+      "id": "0973-000",
+      "nationalDex": 973,
+      "form": 0,
+      "zhHant": "纏紅鶴"
+    },
+    {
+      "id": "0977-000",
+      "nationalDex": 977,
+      "form": 0,
+      "zhHant": "吃吼霸"
+    },
+    {
+      "id": "0978-000",
+      "nationalDex": 978,
+      "form": 0,
+      "zhHant": "米立龍 (上弓姿勢)"
+    },
+    {
+      "id": "0978-001",
+      "nationalDex": 978,
+      "form": 1,
+      "zhHant": "米立龍 (下垂姿勢)"
+    },
+    {
+      "id": "0978-002",
+      "nationalDex": 978,
+      "form": 2,
+      "zhHant": "米立龍 (平挺姿勢)"
     },
     {
       "id": "0979-000",

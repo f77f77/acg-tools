@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -56,11 +57,9 @@ function pokemonEntry(rec) {
   };
 }
 
-function indexExisting(file) {
+function indexExisting(data) {
   const map = new Map();
-  if (!fs.existsSync(file)) return map;
-  const data = readJson(file);
-  for (const entry of data.entries || []) {
+  for (const entry of data?.entries || []) {
     map.set(`${entry.kind}:${entry.id}`, entry);
   }
   return map;
@@ -130,7 +129,8 @@ function needsFetch(entry) {
 async function main() {
   const pokemon = readJson(path.join(CHAMP, "pokemon.json"));
   const moves = readJson(path.join(CHAMP, "moves.json"));
-  const previous = indexExisting(OUT);
+  const released = fs.existsSync(OUT) ? readJson(OUT) : null;
+  const previous = indexExisting(released);
   const entries = [];
   const seen = new Set();
 
@@ -222,6 +222,14 @@ async function main() {
     },
     entries,
   };
+
+  const { generatedAt: previousTimestamp, ...releasedContent } = released ?? {};
+  const { generatedAt: _timestamp, ...candidateContent } = payload;
+  if (typeof previousTimestamp === "string" && Number.isFinite(Date.parse(previousTimestamp)) &&
+      isDeepStrictEqual(releasedContent, candidateContent)) {
+    console.log(`Names index is already current (${entries.length} entries).`);
+    return;
+  }
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(payload));

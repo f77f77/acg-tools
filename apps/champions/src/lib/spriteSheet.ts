@@ -25,6 +25,7 @@ export interface SpriteAtlasEntry extends SpriteRect {
   speciesNameEn?: string;
   formKey?: string;
   types?: string[];
+  sameSpriteAs?: string;
 }
 
 export interface SpriteAtlas {
@@ -97,39 +98,50 @@ export function parseSpriteCss(
   return out;
 }
 
-let atlasPromise: Promise<SpriteAtlas | null> | null = null;
-let sheetPromise: Promise<ImageBitmap | null> | null = null;
+let spriteAssetsPromise: Promise<{ atlas: SpriteAtlas; sheet: ImageBitmap } | null> | null = null;
 const SPRITE_URL_CACHE = new Map<string, string>();
+const spriteRecoveryListeners = new Set<() => void>();
+let spriteAssetsFailed = false;
 
-export async function loadSpriteAtlas(): Promise<SpriteAtlas | null> {
-  if (atlasPromise) return atlasPromise;
-  atlasPromise = (async () => {
-    try {
-      const res = await fetch(`${spritesBaseUrl()}atlas.json`);
-      if (!res.ok) return null;
-      const atlas = (await res.json()) as SpriteAtlas;
-      if (!atlas?.entries?.length) return null;
-      return atlas;
-    } catch {
-      return null;
-    }
-  })();
-  return atlasPromise;
+export function onSpriteAssetsRecovered(listener: () => void): () => void {
+  spriteRecoveryListeners.add(listener);
+  return () => { spriteRecoveryListeners.delete(listener); };
 }
 
-export async function loadSpriteSheetBitmap(): Promise<ImageBitmap | null> {
-  if (sheetPromise) return sheetPromise;
-  sheetPromise = (async () => {
+export function loadSpriteAssets(): Promise<{ atlas: SpriteAtlas; sheet: ImageBitmap } | null> {
+  if (spriteAssetsPromise) return spriteAssetsPromise;
+  spriteAssetsPromise = (async () => {
     try {
-      const res = await fetch(`${spritesBaseUrl()}sprite_poke.png`);
-      if (!res.ok) return null;
-      const blob = await res.blob();
-      return await createImageBitmap(blob);
+      const base = spritesBaseUrl();
+      const options = { cache: 'no-cache', signal: AbortSignal.timeout(8000) } as const;
+      const [atlasResponse, sheetResponse] = await Promise.all([
+        fetch(`${base}atlas.json`, options),
+        fetch(`${base}sprite_poke.png`, options),
+      ]);
+      if (!atlasResponse.ok || !sheetResponse.ok) return null;
+      const atlas = (await atlasResponse.json()) as SpriteAtlas;
+      if (!atlas?.entries?.length || !atlas.sheetSize) return null;
+      const sheet = await createImageBitmap(await sheetResponse.blob());
+      const [width, height] = atlas.sheetSize;
+      if (sheet.width !== width || sheet.height !== height) {
+        sheet.close();
+        return null;
+      }
+      return { atlas, sheet };
     } catch {
       return null;
     }
-  })();
-  return sheetPromise;
+  })().then((assets) => {
+    if (!assets) {
+      spriteAssetsPromise = null;
+      spriteAssetsFailed = true;
+    } else if (spriteAssetsFailed) {
+      spriteAssetsFailed = false;
+      for (const listener of spriteRecoveryListeners) listener();
+    }
+    return assets;
+  });
+  return spriteAssetsPromise;
 }
 
 export function findAtlasEntry(
@@ -173,8 +185,9 @@ export async function sheetSpriteDataUrl(opts: {
   const cacheKey = `${opts.speciesId || ''}::${opts.formKey || ''}::${opts.nationalDex ?? ''}`;
   const hit = SPRITE_URL_CACHE.get(cacheKey);
   if (hit) return hit;
-  const [atlas, sheet] = await Promise.all([loadSpriteAtlas(), loadSpriteSheetBitmap()]);
-  if (!atlas || !sheet) return null;
+  const assets = await loadSpriteAssets();
+  if (!assets) return null;
+  const { atlas, sheet } = assets;
   const entry = findAtlasEntry(atlas, opts);
   if (!entry) return null;
   const cell = cropSheetCell(sheet, sheet.width, sheet.height, {

@@ -128,12 +128,10 @@ export function saveAudioDeviceId(deviceId: string): void {
   }
 }
 
-async function probePermission(kind: 'video' | 'audio'): Promise<void> {
+async function probeAudioPermission(): Promise<void> {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia(
-      kind === 'video' ? { video: true, audio: false } : { video: false, audio: true },
-    );
-    stream.getTracks().forEach((t) => t.stop());
+    const stream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+    stopStream(stream);
   } catch {
     /* labels may stay empty; listing still proceeds */
   }
@@ -153,10 +151,8 @@ async function enumerateKind(
     }));
 }
 
-export async function listVideoDevices(opts?: { probe?: boolean }): Promise<VideoDevice[]> {
+export async function listVideoDevices(): Promise<VideoDevice[]> {
   try {
-    // 部分瀏覽器需先取得權限才會顯示 label；已有 live stream 時唔好 probe，以免搶走鏡頭。
-    if (opts?.probe !== false) await probePermission('video');
     return rankVideoDevices(await enumerateKind('videoinput', '攝影機'));
   } catch {
     return [];
@@ -165,7 +161,7 @@ export async function listVideoDevices(opts?: { probe?: boolean }): Promise<Vide
 
 export async function listAudioDevices(opts?: { probe?: boolean }): Promise<AudioDevice[]> {
   try {
-    if (opts?.probe !== false) await probePermission('audio');
+    if (opts?.probe !== false) await probeAudioPermission();
     return await enumerateKind('audioinput', '音訊輸入');
   } catch {
     return [];
@@ -243,7 +239,7 @@ async function applyIdeal1080p60(track: MediaStreamTrack): Promise<void> {
   await tryPreferMjpeg(track);
 }
 
-export async function openVideoStream(deviceId?: string): Promise<MediaStream> {
+async function requestVideoStream(deviceId?: string, signal?: AbortSignal): Promise<MediaStream> {
   const attempts: MediaStreamConstraints[] = [
     { audio: false, video: buildVideoConstraints(deviceId, true) },
     { audio: false, video: buildVideoConstraints(deviceId, false) },
@@ -254,22 +250,64 @@ export async function openVideoStream(deviceId?: string): Promise<MediaStream> {
   ];
 
   let lastError: unknown;
-  for (let i = 0; i < attempts.length; i++) {
+  for (const constraints of attempts) {
+    signal?.throwIfAborted();
+    let stream: MediaStream;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia(attempts[i]);
-      const track = stream.getVideoTracks()[0];
-      if (track) await applyIdeal1080p60(track);
-      return stream;
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
     } catch (e) {
+      signal?.throwIfAborted();
       lastError = e;
       const name = (e as DOMException | undefined)?.name ?? '';
       // 權限／占用／找不到裝置：唔好再試較寬約束，直接交俾 UI 分類。
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') throw e;
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError') throw e;
       if (name === 'NotReadableError' || name === 'AbortError') throw e;
+      continue;
+    }
+    const release = () => stopStream(stream);
+    signal?.addEventListener('abort', release, { once: true });
+    try {
+      signal?.throwIfAborted();
+      const track = stream.getVideoTracks()[0];
+      if (track) await applyIdeal1080p60(track);
+      signal?.throwIfAborted();
+      return stream;
+    } catch (e) {
+      release();
+      throw e;
+    } finally {
+      signal?.removeEventListener('abort', release);
     }
   }
   throw lastError instanceof Error ? lastError : new Error('無法開啟擷取裝置');
+}
+
+export async function openVideoStream(deviceId?: string, signal?: AbortSignal): Promise<MediaStream> {
+  const initialId = deviceId || pickPreferredDeviceId(await listVideoDevices());
+  signal?.throwIfAborted();
+  if (initialId) return requestVideoStream(initialId, signal);
+
+  // The browser can hide device IDs until the user permits capture. Keep the
+  // granted stream out of the preview while resolving the automatic choice.
+  const stream = await requestVideoStream(undefined, signal);
+  const release = () => stopStream(stream);
+  signal?.addEventListener('abort', release, { once: true });
+  let preferredId: string;
+  try {
+    signal?.throwIfAborted();
+    preferredId = pickPreferredDeviceId(await listVideoDevices());
+    signal?.throwIfAborted();
+    const grantedId = stream.getVideoTracks()[0]?.getSettings().deviceId;
+    if (!preferredId || preferredId === grantedId) return stream;
+  } catch (error) {
+    release();
+    throw error;
+  } finally {
+    signal?.removeEventListener('abort', release);
+  }
+  release();
+  return requestVideoStream(preferredId, signal);
 }
 
 export async function openAudioStream(deviceId?: string): Promise<MediaStream> {
@@ -284,6 +322,19 @@ export async function openAudioStream(deviceId?: string): Promise<MediaStream> {
 
 export function stopStream(stream: MediaStream | null): void {
   stream?.getTracks().forEach((t) => t.stop());
+}
+
+/** Compare capture devices in the battle without storing the browser's device ID. */
+export async function battleVideoDeviceKey(deviceId: string | undefined): Promise<string | undefined> {
+  if (!deviceId) return undefined;
+  try {
+    const input = new TextEncoder().encode(`champions-battle-preview:${deviceId}`);
+    const hash = await crypto.subtle.digest('SHA-256', input);
+    const hex = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return `sha256:${hex}`;
+  } catch {
+    return `transient:${deviceId}`;
+  }
 }
 
 export function classifyGetUserMediaError(e: unknown, kind: 'video' | 'audio' = 'video'): string {
@@ -349,31 +400,6 @@ export function describeCaptureSignal(
   const fpsPart = fps ? ` @ ${fps}` : '';
   const fmtPart = format ? ` · ${format}` : ' · YUY2|MJPG';
   return `${w}×${h}${fpsPart}${fmtPart}`;
-}
-
-export function waitForVideoDimensions(
-  video: HTMLVideoElement,
-  timeoutMs = 2500,
-): Promise<{ width: number; height: number }> {
-  return new Promise((resolve) => {
-    const started = performance.now();
-    const finish = () => {
-      resolve({ width: video.videoWidth || 0, height: video.videoHeight || 0 });
-    };
-    const tick = () => {
-      if (video.videoWidth > 0 && video.videoHeight > 0) {
-        finish();
-        return;
-      }
-      if (performance.now() - started >= timeoutMs) {
-        finish();
-        return;
-      }
-      requestAnimationFrame(tick);
-    };
-    video.addEventListener('loadedmetadata', tick, { once: true });
-    tick();
-  });
 }
 
 /** 從 video 元素抓一幀到 canvas（單次，非連續） */
