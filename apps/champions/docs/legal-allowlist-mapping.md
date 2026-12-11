@@ -14,7 +14,7 @@ Generated/updated for Champions legal list (`data/legal-allowlist.json`).
 - Forms without M9 usage rows still get PokéAPI stats and types. The usage UI shows 未載入.
 - `0658-001` uses the CBD id `greninjabond` and the PokéAPI slug `greninja-battle-bond`.
 - Tatsugiri maps in sprite order to `tatsugiri`, `tatsugiridroopy`, and `tatsugiristretchy`.
-- `maushold` (family-of-four) uses CBD id `maushold` (not `mausholdfour`).
+- The legal four-member Maushold uses the app ID `maushold`. CBD Doubles snapshots use `maushold` in M1–M4 and `mausholdfour` from M5. [CBD species and season index](https://championsbattledata.com/api/index)
 - `floette` maps to Eternal Flower (`floette-eternal`).
 - `vivillonfancy` is Champions form 18 (Fancy pattern).
 - Cosmetic defaults: `mimikyu` (disguised), `aegislash` (shield), `morpeko` (full belly), `palafin` (zero), `pyroar` (male).

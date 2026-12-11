@@ -16,20 +16,7 @@ const pokemon = [
   vgcDoublesMoves: [{ id: 'protect', nameEn: 'Protect', usage: '25%', rank: 1 }],
   vgcDoublesMeta: { season: 'M9', regulation: 'Regulation M-D', usageSnapshot: '2026-12-01' },
 }));
-const official = {
-  source: 'https://example.invalid/roster', regulation: 'Regulation M-D', count: pokemon.length,
-  pokemon: pokemon.map(({ championsId: id, nationalDex }) => ({ id, nationalDex, form: 0 })),
-};
-const allowlist = {
-  source: official.source, count: official.count,
-  entries: official.pokemon.map((row, i) => ({ ...row, showdownId: pokemon[i].showdownId, formKey: pokemon[i].formKey })),
-};
-const atlas = {
-  sheet: 'fixture.png', sheetSize: [2, 1], cell: 1, entryCount: pokemon.length,
-  entries: pokemon.map(({ nationalDex, showdownId: speciesId, formKey, types }, x) => ({
-    nationalDex, dexKey: String(nationalDex), form: 0, speciesId, formKey, types, x, y: 0, w: 1, h: 1,
-  })),
-};
+const sheetName = 'fixture.png';
 const sheet = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGP8////fwYGBgYAGfgD/g/eHX8AAAAASUVORK5CYII=', 'base64',
 );
@@ -38,7 +25,21 @@ const payloads = { pokemon, moves: [{ id: 'protect', names: { en: 'Protect' } }]
 const dataFiles = ['allowlist.json', 'legal-allowlist.json', 'meta.json', 'moves.json', 'pokemon.json'];
 const cacheFile = 'cache/pokeapi-species-v1.json';
 
-async function fixture(t, initial = payloads, regulation = official.regulation) {
+async function fixture(t, initial = payloads, regulation = oldMeta.usageRegulation) {
+  const source = 'https://example.invalid/roster';
+  const count = initial.pokemon.length;
+  const entries = initial.pokemon.map(({ championsId: id, nationalDex, showdownId, formKey }) => ({
+    id, nationalDex, form: Number(id.split('-')[1]), showdownId, formKey,
+  }));
+  const official = { source, regulation, count, pokemon: entries.map(({ id, nationalDex, form }) => ({ id, nationalDex, form })) };
+  const allowlist = { source, count, entries };
+  const atlas = {
+    sheet: sheetName, sheetSize: [2, 1], cell: 1, entryCount: count,
+    entries: entries.map(({ nationalDex, form, showdownId: speciesId, formKey }, x) => ({
+      nationalDex, dexKey: form ? `${nationalDex}-${form}` : String(nationalDex), form, speciesId, formKey,
+      types: initial.pokemon[x].types, x, y: 0, w: 1, h: 1,
+    })),
+  };
   const directory = await mkdtemp(path.join(tmpdir(), 'champions-data-refresh-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   await mkdir(path.join(directory, 'scripts'));
@@ -54,7 +55,7 @@ async function fixture(t, initial = payloads, regulation = official.regulation) 
   }
   await mkdir(path.join(directory, 'public/sprites'), { recursive: true });
   await Promise.all([
-    writeFile(path.join(directory, 'data/legal-allowlist.json'), JSON.stringify({ ...official, regulation })),
+    writeFile(path.join(directory, 'data/legal-allowlist.json'), JSON.stringify(official)),
     writeFile(path.join(directory, 'data/allowlist.json'), JSON.stringify(allowlist)),
     writeFile(path.join(directory, 'public/sprites/atlas.json'), JSON.stringify(atlas)),
     writeFile(path.join(directory, 'public/sprites', atlas.sheet), sheet),
@@ -72,7 +73,8 @@ function refreshArgs({ season = 'M9', fresh = false, empty = false, battle = {},
       const override = globalThis.overrideResponse?.(url);
       if (override) return override;
       if (url.pathname === '/api/index') return Response.json({ battleDataFolders: [${JSON.stringify(season)}] });
-      if (url.pathname.endsWith('/pokemon-species/sneasler') || url.pathname.endsWith('/pokemon-species/rillaboom')) {
+      const speciesKey = url.pathname.split('/').at(-1);
+      if (url.pathname.includes('/pokemon-species/') && ['sneasler', 'rillaboom', 'maushold'].includes(speciesKey)) {
         return Response.json({ varieties: [] });
       }
       if (url.pathname.startsWith('/api/battle/Doubles/')) {
@@ -399,6 +401,38 @@ test('a partial new-season refresh accepts the verified roster and drops older u
   }
 });
 
+test('Maushold uses the Doubles ID for its season while preserving its roster and form IDs', async (t) => {
+  const cases = [
+    { season: 'M4', regulation: 'Regulation M-B', battle: { maushold: moveSnapshot('2026-08-05', 35) }, day: '2026-08-05' },
+    { season: 'M9', regulation: 'Regulation M-D', battle: {
+      'mausholdfour:daily': { daily: [{ ...moveSnapshot('2026-12-03', 35), season: 'M9' }] },
+    }, day: '2026-12-03' },
+  ];
+  for (const { season, regulation, battle, day } of cases) {
+    const initial = previousRelease(season, regulation);
+    const form = { showdownId: 'maushold', formKey: 'maushold-family-of-four' };
+    initial.pokemon[1] = {
+      ...initial.pokemon[1], ...form, championsId: '0925-001', nationalDex: 925, types: ['normal'],
+      forms: [form], vgcDoublesMeta: undefined, vgcDoublesMoves: undefined,
+    };
+    initial.pokemon[0] = { ...initial.pokemon[0], vgcDoublesMeta: undefined, vgcDoublesMoves: undefined };
+    const directory = await fixture(t, initial, regulation);
+    const result = refresh(directory, { season, battle });
+    assert.equal(result.status, 0, result.stderr);
+    const data = await readFile(path.join(directory, 'data/pokemon.json'));
+    assert.deepEqual(await readFile(path.join(directory, 'public/data/pokemon.json')), data);
+    const [, maushold] = JSON.parse(data);
+    assert.equal(maushold.championsId, '0925-001');
+    for (const record of [maushold, maushold.forms[0]]) {
+      assert.equal(record.showdownId, form.showdownId);
+      assert.equal(record.formKey, form.formKey);
+      assert.equal(record.vgcDoublesMeta.season, season);
+      assert.equal(record.vgcDoublesMeta.usageSnapshot, day);
+      assert.equal(record.vgcDoublesMoves[0].usage, '35%');
+    }
+  }
+});
+
 test('daily refresh rejects an unmapped season, mismatched rules, or a regressed season before fetching usage', async (t) => {
   const cases = [
     { season: 'M10', initial: payloads, regulation: 'Regulation M-D', error: /no verified regulation mapping/ },
@@ -422,6 +456,7 @@ test('daily refresh rejects an unmapped season, mismatched rules, or a regressed
 
 test('an invalid release candidate never replaces existing files even if the feed has fresh usage', async (t) => {
   const directory = await fixture(t);
+  const atlas = JSON.parse(await readFile(path.join(directory, 'public/sprites/atlas.json'), 'utf8'));
   const damaged = { ...atlas, entries: atlas.entries.map((row) => ({ ...row, formKey: 'wrong-form' })) };
   await writeFile(path.join(directory, 'public/sprites/atlas.json'), JSON.stringify(damaged));
   const result = refresh(directory, { fresh: true });
@@ -435,7 +470,7 @@ test('a corrupt sprite sheet cannot publish newer usage or species cache', async
   const directory = await fixture(t);
   const damaged = Buffer.from(sheet);
   damaged[44] ^= 1; // Change the IDAT body while keeping the PNG header and end intact.
-  await writeFile(path.join(directory, 'public/sprites', atlas.sheet), damaged);
+  await writeFile(path.join(directory, 'public/sprites', sheetName), damaged);
   const result = refresh(directory, { fresh: true });
   assert.equal(result.status, 1, result.stdout);
   assert.match(result.stderr, /PNG image data failed validation \(IDAT checksum mismatch\)/);

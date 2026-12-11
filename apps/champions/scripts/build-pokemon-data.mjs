@@ -251,11 +251,13 @@ function formatUsageSourceLabel(day) {
 }
 
 function doublesBattleUrl(showdownId, { days } = {}) {
+  // CBD uses maushold for the four-member family in M1–M4 and mausholdfour from M5.
+  const cbdId = showdownId === 'maushold' && !/^M[1-4]$/i.test(cbdSeason.season) ? 'mausholdfour' : showdownId;
   const params = new URLSearchParams();
   if (cbdSeason.season) params.set('season', cbdSeason.season);
   if (days) params.set('days', String(days));
   const q = params.toString();
-  return `${CBD_ORIGIN}/api/battle/Doubles/${encodeURIComponent(showdownId)}${q ? `?${q}` : ''}`;
+  return `${CBD_ORIGIN}/api/battle/Doubles/${encodeURIComponent(cbdId)}${q ? `?${q}` : ''}`;
 }
 
 function usageSourceUrls() {
