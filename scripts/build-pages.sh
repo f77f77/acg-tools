@@ -28,7 +28,8 @@ if [[ "${NPM_CI:-}" == "1" ]]; then
 else
   npm install
 fi
-VITE_BASE="$VITE_BASE" npx vite build
+# Keep Git Bash from treating the Pages URL prefix as a Windows path.
+MSYS2_ARG_CONV_EXCL='--base=' npx vite build --base="$VITE_BASE"
 cp -a dist/. "$DIST/champions/"
 
 echo "pages output: $DIST"

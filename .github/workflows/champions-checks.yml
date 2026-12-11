@@ -1,0 +1,82 @@
+name: Validate Pokémon Champions
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/champions/**'
+      - 'data/names.json'
+      - 'scripts/build_names_index.mjs'
+      - 'scripts/build-pages.sh'
+      - '.gitattributes'
+      - '.github/workflows/build-pokemon-data.yml'
+      - '.github/workflows/champions-checks.yml'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: apps/champions
+
+jobs:
+  app:
+    name: Pages build and browser regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/champions/package-lock.json
+      - name: Build GitHub Pages
+        working-directory: .
+        env:
+          NPM_CI: '1'
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: |
+          bash scripts/build-pages.sh
+          grep -Fq 'src="/acg-tools/champions/assets/' dist/champions/index.html
+          grep -Fq 'href="/acg-tools/champions/assets/' dist/champions/index.html
+      - name: Validate types, data and logic
+        run: |
+          npm run typecheck
+          npm run check:usage
+          npm run test:unit
+      - name: Locate Chrome
+        run: |
+          chrome_bin=$(command -v google-chrome)
+          "$chrome_bin" --version
+          printf 'CHROME_PATH=%s\n' "$chrome_bin" >> "$GITHUB_ENV"
+      - name: Run production browser suites
+        run: npm run test:browser
+      - name: Recognize all five team preview fixtures
+        run: |
+          node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort &
+          vite_pid=$!
+          trap 'kill "$vite_pid" 2>/dev/null || true' EXIT
+          npm run match:recognize
+
+  daily-data:
+    name: Daily data and Git publication regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm run test:data
