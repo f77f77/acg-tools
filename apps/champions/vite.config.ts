@@ -12,13 +12,13 @@ const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "ut
  *   https://f77f77.github.io/acg-tools/champions/
  * Asset prefix is `/acg-tools/champions/` (site path `/champions/`).
  * `npm run dev` keeps base `/` so Electron can load http://localhost:5173.
- * Packaged Electron (`electron:build`) sets VITE_BASE=./ for file:// loads.
+ * Packaged Electron (`electron:build`) supplies a relative base for its app origin.
  */
 const PAGES_BASE = "/acg-tools/champions/";
 
-export default defineConfig(({ command }) => {
+export default defineConfig(({ command, isPreview }) => {
   const pagesBase = process.env.VITE_BASE || PAGES_BASE;
-  const base = command === "serve" ? "/" : pagesBase;
+  const base = command === "serve" && !isPreview ? "/" : pagesBase;
   return {
     plugins: [react()],
     define: {

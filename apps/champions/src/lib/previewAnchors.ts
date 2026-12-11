@@ -1,9 +1,11 @@
 /**
  * Team Preview auto-recognize — ROI color anchors, not per-frame OCR.
  *
- * Every ~500ms in IDLE, sample 1–2 tiny fixed boxes (relative to 16:9 contentRect):
+ * Every ~500ms, sample two tiny fixed boxes (relative to 16:9 contentRect):
  *   1. Top-center 「級別對戰／雙打對戰」 HUD (dark bar + bright magenta/cyan glyphs)
  *   2. Enemy panel slot-0 card body (maroon / magenta Champions cards)
+ * When the title is absent or uses a different palette, confirm the whole
+ * enemy card stack before starting recognition.
  *
  * State machine: IDLE → (anchors hold) TRIGGERED (full recognize once) → LOCK
  * until the preview HUD disappears → IDLE. Never re-fire while locked on the
@@ -12,7 +14,13 @@
  * Calibrated on public/fixtures/team-preview-test-1.jpg～test-4.jpg @ 1920×1080.
  */
 
-import { computeContentRect, type ContentRect } from './roi';
+import {
+  computeContentRect,
+  resolveEnemyPanel,
+  type ContentRect,
+  type RoiFineTune,
+} from './roi';
+import { hasPreviewCardBands, PREVIEW_SAMPLE_HEIGHT, PREVIEW_SAMPLE_WIDTH } from './previewCardBands';
 
 export type AutoRecognizePhase = 'idle' | 'triggered' | 'lock';
 
@@ -25,7 +33,7 @@ export interface AutoRecognizeState {
 export const AUTO_RECOGNIZE_TICK_MS = 500;
 /** Consecutive IDLE hits before firing (≈1s). */
 export const AUTO_RECOGNIZE_HIT_NEEDED = 2;
-/** Consecutive LOCK misses before returning to IDLE (≈1.5s). */
+/** Consecutive misses before confirming the preview has left (≈1.5s). */
 export const AUTO_RECOGNIZE_MISS_NEEDED = 3;
 
 /** Top-center mode labels: 「級別對戰」「雙打對戰」 */
@@ -45,24 +53,21 @@ export function stepAutoRecognize(
   state: AutoRecognizeState,
   previewVisible: boolean,
   busy: boolean,
-): { next: AutoRecognizeState; fire: boolean } {
+): { next: AutoRecognizeState; fire: boolean; previewEnded?: boolean } {
   if (state.phase === 'triggered') {
     if (busy) return { next: state, fire: false };
     return { next: { phase: 'lock', hitStreak: 0, missStreak: 0 }, fire: false };
   }
-  if (state.phase === 'lock') {
-    if (previewVisible) {
-      return { next: { ...state, missStreak: 0 }, fire: false };
-    }
-    const miss = state.missStreak + 1;
-    if (miss >= AUTO_RECOGNIZE_MISS_NEEDED) {
-      return { next: initialAutoRecognizeState(), fire: false };
-    }
-    return { next: { ...state, missStreak: miss }, fire: false };
+  if (!previewVisible) {
+    const missStreak = Math.min(state.missStreak + 1, AUTO_RECOGNIZE_MISS_NEEDED);
+    const absent = missStreak === AUTO_RECOGNIZE_MISS_NEEDED;
+    return {
+      next: { phase: absent ? 'idle' : state.phase, hitStreak: 0, missStreak },
+      fire: false,
+      previewEnded: absent && state.missStreak < missStreak,
+    };
   }
-  // idle
-  if (!previewVisible) return { next: initialAutoRecognizeState(), fire: false };
-  if (busy) return { next: state, fire: false };
+  if (state.phase === 'lock' || busy) return { next: { ...state, missStreak: 0 }, fire: false };
   const hit = state.hitStreak + 1;
   if (hit >= AUTO_RECOGNIZE_HIT_NEEDED) {
     return { next: { phase: 'triggered', hitStreak: 0, missStreak: 0 }, fire: true };
@@ -157,16 +162,46 @@ function isEnemyPreviewCards(s: BoxStats): boolean {
   return s.reddish >= 0.35;
 }
 
-/** True when Team Preview HUD anchors are both present. Never runs OCR / template match. */
+function hasEnemyPreviewCardLayout(source: CanvasImageSource, content: ContentRect, tune?: RoiFineTune): boolean {
+  const panel = resolveEnemyPanel(tune);
+  const width = (panel.right - panel.left) * content.width;
+  const sample = getSampleCanvas();
+  sample.width = PREVIEW_SAMPLE_WIDTH;
+  sample.height = PREVIEW_SAMPLE_HEIGHT;
+  const ctx = sample.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return false;
+  const bounds = {
+    x: content.x + panel.left * content.width + width * 0.07,
+    y: content.y + panel.top * content.height,
+    width: width * 0.86,
+    height: (panel.bottom - panel.top) * content.height,
+  };
+  try {
+    ctx.drawImage(source, bounds.x, bounds.y, bounds.width, bounds.height, 0, 0, sample.width, sample.height);
+    return hasPreviewCardBands(ctx.getImageData(0, 0, sample.width, sample.height).data);
+  } catch {
+    return false;
+  }
+}
+
+/** Check the card layout independently of the language and title HUD. */
+export function detectTeamPreviewCards(canvas: HTMLCanvasElement, tune?: RoiFineTune): boolean {
+  if (canvas.width < 64 || canvas.height < 64) return false;
+  return hasEnemyPreviewCardLayout(canvas, computeContentRect(canvas.width, canvas.height), tune);
+}
+
+/** A colored title or a confirmed card layout can corroborate the maroon card anchor. */
 export function detectTeamPreviewAnchors(
   source: CanvasImageSource,
   frameW: number,
   frameH: number,
-): boolean {
-  if (frameW < 16 || frameH < 16) return false;
+): boolean | null {
+  if (frameW < 16 || frameH < 16) return null;
   const content = computeContentRect(frameW, frameH);
   const title = sampleBox(source, content, TITLE_HUD_BOX, 32, 16);
   const enemy = sampleBox(source, content, ENEMY_CARD0_BOX, 24, 16);
-  if (!title || !enemy) return false;
-  return isTitleHud(title) && isEnemyPreviewCards(enemy);
+  if (!title || !enemy || (title.dark === 1 && enemy.dark === 1)) return null;
+  return isEnemyPreviewCards(enemy) && (isTitleHud(title) || (
+    frameW >= 64 && frameH >= 64 && hasEnemyPreviewCardLayout(source, content)
+  ));
 }

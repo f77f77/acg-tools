@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
 import type { PokemonSet } from '../types';
-import { sheetSpriteDataUrl } from '../lib/spriteSheet';
+import { useSheetSprite } from '../lib/useSheetSprite';
 
 interface Props {
   team: PokemonSet[];
@@ -19,24 +18,7 @@ function AllyIcon({
   onSelect: () => void;
   slot: number;
 }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!pokemon.identified || !pokemon.speciesKey) {
-      setUrl(null);
-      return;
-    }
-    let cancelled = false;
-    void sheetSpriteDataUrl({
-      speciesId: pokemon.speciesKey,
-      formKey: pokemon.formKey,
-      nationalDex: pokemon.nationalDex,
-    }).then((next) => {
-      if (!cancelled) setUrl(next);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [pokemon.identified, pokemon.speciesKey, pokemon.formKey, pokemon.nationalDex]);
+  const url = useSheetSprite(pokemon);
 
   const label = pokemon.identified ? pokemon.species : `空位 ${slot + 1}`;
   return (

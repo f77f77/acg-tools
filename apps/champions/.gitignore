@@ -5,6 +5,9 @@ __pycache__/
 *.pyc
 dist-electron/
 release/
+/data/usage-allowlist.json
+/data/.pokemon-data-stage-*/
+/data/.pokemon-data-update.lock
 *.local
 .DS_Store
 .env

@@ -83,7 +83,7 @@ function evsFromUnknown(row: Record<string, unknown>): { evs?: Partial<Stats>; e
   const evs: Partial<Stats> = {};
   for (const [k, v] of Object.entries(src)) {
     const key = EV_STAT_ALIASES[k.toLowerCase()] || (k as StatKey);
-    const n = typeof v === 'number' ? v : Number(v);
+    const n = typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Number(v) : NaN;
     if (['hp', 'atk', 'def', 'spa', 'spd', 'spe'].includes(key) && Number.isFinite(n)) {
       evs[key as StatKey] = n;
     }
@@ -103,16 +103,25 @@ function buildImportedSet(
     nature?: string;
     moves?: string[];
     speed?: number;
+    formHint?: string;
   },
 ): PokemonSet {
-  const hit = resolveImportSpecies(name, extras.item);
+  const base = resolveImportSpecies(name, extras.item);
+  const form = extras.formHint && base?.species.forms?.find((entry) =>
+    entry.formKey.toLowerCase() === extras.formHint?.toLowerCase(),
+  );
+  const extendedName = extras.formHint && !name.includes('-') ? `${name}-${extras.formHint}` : name;
+  const hit = base && form
+    ? { species: base.species, formKey: form.formKey }
+    : extendedName === name ? base : resolveImportSpecies(extendedName, extras.item);
   const evs = extras.evs;
   const evsArePts = extras.evsArePts ?? inferEvsArePts(evs);
   const nature = extras.nature;
+  const movesSource = extras.moves?.some((move) => move.trim()) ? 'team' : undefined;
   if (!hit) {
     return {
       ...emptySlot(index, 'my'),
-      species: name,
+      species: extendedName,
       item: extras.item,
       ability: extras.ability,
       evs,
@@ -120,12 +129,13 @@ function buildImportedSet(
       nature,
       identified: Boolean(name),
       moves: parseMoveList(extras.moves ?? [], '一般'),
+      movesSource,
     };
   }
   const { species: sp, formKey } = hit;
-  const form = formKey ? sp.forms?.find((f) => f.formKey === formKey) : undefined;
-  const types = form?.types ?? sp.types;
-  const baseStats = form?.baseStats ?? sp.baseStats;
+  const selectedForm = formKey ? sp.forms?.find((f) => f.formKey === formKey) : undefined;
+  const types = selectedForm?.types ?? sp.types;
+  const baseStats = selectedForm?.baseStats ?? sp.baseStats;
   const speed =
     extras.speed && extras.speed > 0
       ? extras.speed
@@ -137,11 +147,12 @@ function buildImportedSet(
     evsArePts,
     nature,
     speed,
-    formKey: form?.formKey ?? formKey ?? sp.formKey,
-    formLabel: form?.label ?? sp.formLabel,
+    formKey: selectedForm?.formKey ?? formKey ?? sp.formKey,
+    formLabel: selectedForm?.label ?? sp.formLabel,
     types: [...types],
     baseStats: { ...baseStats },
     moves: parseMoveList(extras.moves ?? [], types[0] ?? '一般'),
+    movesSource,
   });
 }
 
@@ -149,9 +160,11 @@ function buildImportedSet(
  * Showdown paste / JSON 匯入。
  * 支援種族行 `Salamence-Mega`、Mega 石切形態、EVs／性格寫入 Spe。
  */
-export function parseTeamImport(raw: string): PokemonSet[] {
+export type TeamImportResult = { team: PokemonSet[] } | { error: string };
+
+export function parseTeamImport(raw: string): TeamImportResult {
   const trimmed = raw.trim();
-  if (!trimmed) return Array.from({ length: 6 }, (_, i) => emptySlot(i, 'my'));
+  if (!trimmed) return { error: '請貼上 Showdown 隊伍或 JSON。' };
 
   if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
     return parseJsonTeam(trimmed);
@@ -159,38 +172,55 @@ export function parseTeamImport(raw: string): PokemonSet[] {
   return parseShowdownPaste(trimmed);
 }
 
-function parseJsonTeam(raw: string): PokemonSet[] {
+function parseJsonTeam(raw: string): TeamImportResult {
+  let data: unknown;
   try {
-    const data = JSON.parse(raw);
-    const arr = Array.isArray(data) ? data : data.team ?? data.pokemon ?? [];
-    return padSix(
-      arr.slice(0, 6).map((row: Record<string, unknown>, i: number) => {
-        const name = String(row.species ?? row.name ?? row.speciesKey ?? '');
-        const item = row.item != null ? String(row.item) : undefined;
-        const ability = row.ability != null ? String(row.ability) : undefined;
-        const nature = row.nature != null ? String(row.nature) : undefined;
-        const { evs, evsArePts } = evsFromUnknown(row);
-        const moves = Array.isArray(row.moves)
-          ? row.moves.map((m) => (typeof m === 'string' ? m : String((m as { name?: string })?.name ?? '')))
-          : [];
-        const speed = typeof row.speed === 'number' ? row.speed : undefined;
-        const formHint = row.formKey != null ? String(row.formKey) : row.form != null ? String(row.form) : undefined;
-        const speciesName = formHint && !/-/i.test(name) ? `${name}-${formHint}` : name;
-        return buildImportedSet(i, speciesName, { item, ability, evs, evsArePts, nature, moves, speed });
-      }),
-    );
+    data = JSON.parse(raw);
   } catch {
-    return Array.from({ length: 6 }, (_, i) => emptySlot(i, 'my'));
+    return { error: 'JSON 格式有誤，請檢查引號及括號。' };
   }
+  const container = data && typeof data === 'object' ? data as Record<string, unknown> : {};
+  const members = Array.isArray(data) ? data : container.team ?? container.pokemon;
+  if (!Array.isArray(members)) return { error: 'JSON 須包含隊伍陣列，或使用 team／pokemon 欄位。' };
+
+  const sets: PokemonSet[] = [];
+  for (const [i, member] of members.slice(0, 6).entries()) {
+    if (!member || typeof member !== 'object' || Array.isArray(member)) {
+      return { error: `JSON 隊伍第 ${i + 1} 格須為寶可夢資料。` };
+    }
+    const row = member as Record<string, unknown>;
+    const name = row.species ?? row.name ?? row.speciesKey;
+    if (typeof name !== 'string') return { error: `JSON 隊伍第 ${i + 1} 格缺少有效的種族名稱。` };
+    if (!name.trim()) {
+      sets.push(emptySlot(i, 'my'));
+      continue;
+    }
+    const item = typeof row.item === 'string' ? row.item : undefined;
+    const ability = typeof row.ability === 'string' ? row.ability : undefined;
+    const nature = typeof row.nature === 'string' ? row.nature : undefined;
+    const { evs, evsArePts } = evsFromUnknown(row);
+    const moves = Array.isArray(row.moves)
+      ? row.moves.map((move) => {
+        const label = typeof move === 'string' ? move : move?.name;
+        return typeof label === 'string' ? label : '';
+      })
+      : [];
+    const speed = typeof row.speed === 'number' ? row.speed : undefined;
+    const rawForm = row.formKey ?? row.form;
+    const formHint = typeof rawForm === 'string' ? rawForm.trim() : undefined;
+    sets.push(buildImportedSet(i, name.trim(), { item, ability, evs, evsArePts, nature, moves, speed, formHint }));
+  }
+  return { team: padSix(sets) };
 }
 
-function parseShowdownPaste(raw: string): PokemonSet[] {
+function parseShowdownPaste(raw: string): TeamImportResult {
   const blocks = raw.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const sets: PokemonSet[] = [];
   for (let i = 0; i < Math.min(blocks.length, 6); i++) {
     const lines = blocks[i].split('\n').map((l) => l.trim()).filter(Boolean);
     if (!lines.length) continue;
     const { species, item } = parseShowdownHeader(lines[0]);
+    if (!species) return { error: `Showdown 隊伍第 ${i + 1} 格缺少種族名稱。` };
     let ability: string | undefined;
     let nature: string | undefined;
     let evs: Partial<Stats> | undefined;
@@ -217,7 +247,7 @@ function parseShowdownPaste(raw: string): PokemonSet[] {
       }),
     );
   }
-  return padSix(sets);
+  return { team: padSix(sets) };
 }
 
 function padSix(sets: PokemonSet[]): PokemonSet[] {

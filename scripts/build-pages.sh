@@ -7,6 +7,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/dist"
 VITE_BASE="${VITE_BASE:-/acg-tools/champions/}"
 
+node "$ROOT/apps/champions/scripts/check-data-release.mjs"
+
 rm -rf "$DIST"
 mkdir -p "$DIST/data" "$DIST/champions"
 

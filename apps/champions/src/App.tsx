@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TeamPanel } from './components/TeamPanel';
 import { EnemyPanel } from './components/EnemyPanel';
-import { CapturePanel, type CapturePanelHandle } from './components/CapturePanel';
+import { CapturePanel, type CapturePanelHandle, type CaptureSource } from './components/CapturePanel';
 import { SpeedAxis } from './components/SpeedAxis';
 import { emptySlot, type PokemonSet } from './types';
-import { SAMPLE_MY_TEAM_KEYS, SPECIES_DB, findSpecies, speciesToSet } from './lib/species';
+import { SAMPLE_MY_TEAM_KEYS, findSpecies, loadGeneratedSpeciesData, speciesToSet } from './lib/species';
 import { calcStat, speedFromInvestment } from './lib/speedCalc';
-import { loadAllyTeam, saveAllyTeam } from './lib/allyTeamStorage';
+import { hydrateAllyTeam, serializeAllyTeam } from './lib/allyTeamStorage';
+import { useSharedAllyTeam } from './lib/useSharedAllyTeam';
+import { loadBattleSession, refreshBattleTeam, saveBattleSession, type BattlePreview } from './lib/battleSession';
+import { lineupsDiffer } from './lib/battleLineup';
 import {
   recognizeEnemyTeamFromCanvas,
   CONFIDENCE_THRESHOLD,
@@ -18,7 +21,7 @@ import {
   ENEMY_PANEL_DEFAULT,
   type RoiFineTune,
 } from './lib/recognize';
-import { fetchTopMoves, fetchTopItems, top4ForCard, top6ForCard, MOVES_SOURCE_LABEL } from './lib/movesCache';
+import { fetchTopMoves, fetchTopItems, loadMovesData, top4ForCard, top6ForCard, MOVES_SOURCE_LABEL } from './lib/movesCache';
 import { APP_NAME, SHOWDOWN_TEAMBUILDER_URL, formatAppVersion } from './version';
 import {
   AUTO_RECOGNIZE_KEY,
@@ -39,11 +42,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 function loadTeamPanelOpen(): boolean {
   try {
-    const v = localStorage.getItem(TEAM_PANEL_STORAGE_KEY);
-    if (v == null) return true;
-    return v === '1';
+    return localStorage.getItem(TEAM_PANEL_STORAGE_KEY) === '1';
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -77,24 +78,22 @@ function TeamPanelIcon() {
   );
 }
 
-async function buildDemoMyTeam(): Promise<PokemonSet[]> {
-  const out: PokemonSet[] = [];
-  for (let i = 0; i < SAMPLE_MY_TEAM_KEYS.length; i++) {
-    const key = SAMPLE_MY_TEAM_KEYS[i];
-    const sp = findSpecies(key)!;
-    const moves = top4ForCard(await fetchTopMoves(sp.key));
-    const items = await fetchTopItems(sp.key, 8);
-    out.push(
-      speciesToSet(sp, `my-${i}`, {
-        speed: calcStat(sp.baseStats.spe, 31, 0, 50, 1),
-        item: items[0]?.name || ['勿花果', '突擊背心', '氣勢披帶', '講究眼鏡', '生命寶珠', '岩石盔甲'][i],
-        items,
-        ability: ['不服輸', '猛火', '威嚇', '毒手', '青草製造者', '威嚇'][i],
-        moves,
-      }),
-    );
-  }
-  return out;
+async function enrichDemoTeam(team: PokemonSet[]): Promise<PokemonSet[]> {
+  return Promise.all(team.map(async (pokemon): Promise<PokemonSet> => {
+    if (!pokemon.speciesKey) return pokemon;
+    const [moves, items] = await Promise.all([
+      fetchTopMoves(pokemon.speciesKey),
+      fetchTopItems(pokemon.speciesKey, 8),
+    ]);
+    return { ...pokemon, moves: top4ForCard(moves), movesSource: 'usage', items };
+  }));
+}
+
+function hasConfiguredMoves(pokemon: PokemonSet): boolean {
+  if (pokemon.movesSource) return pokemon.movesSource === 'team';
+  // Legacy ally saves did not distinguish imported moves from CBD suggestions.
+  return pokemon.moves.some(({ name }) => name && name !== '—' && name !== '未載入') &&
+    pokemon.moves.every(({ usage }) => usage == null || usage === '');
 }
 
 function buildEmptyEnemy(): PokemonSet[] {
@@ -114,6 +113,7 @@ function applyFormSync(prev: PokemonSet, formKey: string): PokemonSet | null {
     ...prev,
     formKey: form.formKey,
     formLabel: form.label,
+    formUncertain: false,
     types: [...form.types],
     baseStats: { ...form.baseStats },
     speed: nextSpeed,
@@ -145,19 +145,14 @@ function applyFormSync(prev: PokemonSet, formKey: string): PokemonSet | null {
 
 /** Resolve CBD showdown id for a formKey without reading React state. */
 function resolveFormMoveIds(formKey: string): { primaryId: string; fallbackId?: string; label: string } | null {
-  for (const s of SPECIES_DB) {
-    const form = s.forms?.find((f) => f.formKey === formKey);
-    if (form) {
-      return {
-        primaryId: form.showdownId || s.key,
-        fallbackId: s.key,
-        label: form.label,
-      };
-    }
-  }
   const sp = findSpecies(formKey);
-  if (sp) return { primaryId: sp.key, fallbackId: sp.key, label: sp.formLabel || sp.nameZh };
-  return null;
+  if (!sp) return null;
+  const form = sp.forms?.find((option) => option.formKey === formKey);
+  const primaryId = form?.showdownId || sp.key;
+  // An independently listed sibling has its own usage record. Only a nested
+  // form that belongs to this same record can fall back to that record.
+  const fallbackId = primaryId !== sp.key && findSpecies(primaryId)?.key === sp.key ? sp.key : undefined;
+  return { primaryId, fallbackId, label: form?.label || sp.formLabel || sp.nameZh };
 }
 
 async function fetchMovesForForm(formKey: string, moveCount: 4 | 6) {
@@ -184,7 +179,8 @@ async function fetchMovesForForm(formKey: string, moveCount: 4 | 6) {
 
 function buildSyncDemoTeam(): PokemonSet[] {
   return SAMPLE_MY_TEAM_KEYS.map((key, i) => {
-    const sp = findSpecies(key)!;
+    const sp = findSpecies(key);
+    if (!sp) return emptySlot(i, 'my');
     return speciesToSet(sp, `my-${i}`, {
       speed: calcStat(sp.baseStats.spe, 31, 0, 50, 1),
       item: ['勿花果', '突擊背心', '氣勢披帶', '講究眼鏡', '生命寶珠', '岩石盔甲'][i],
@@ -193,17 +189,52 @@ function buildSyncDemoTeam(): PokemonSet[] {
   });
 }
 
-export default function App() {
-  const [restoredAlly] = useState(() => loadAllyTeam());
-  const [myTeam, setMyTeam] = useState<PokemonSet[]>(() => restoredAlly ?? buildSyncDemoTeam());
-  const [enemyTeam, setEnemyTeam] = useState<PokemonSet[]>(() => buildEmptyEnemy());
-  const [status, setStatus] = useState('');
+export default function App({ startupRoster }: { startupRoster: Promise<boolean> }) {
+  const { initialAlly, myTeam, allyEdits, updateTeam, saveError, retrySave } = useSharedAllyTeam(buildSyncDemoTeam);
+  const [rosterState, setRosterState] = useState<'loading' | 'ready' | 'offline'>('loading');
+  const [retryingRoster, setRetryingRoster] = useState(false);
+  const [demoForUsage, setDemoForUsage] = useState<PokemonSet[] | null>(null);
+  const [initialBattle] = useState(loadBattleSession);
+  const [enemyTeam, setEnemyTeam] = useState<PokemonSet[]>(() => initialBattle?.team ?? buildEmptyEnemy());
+  const [status, setStatus] = useState(initialBattle ? '已復原此分頁的對戰資料。' : '');
+  const [recognizedSlots, setRecognizedSlots] = useState(initialBattle?.recognizedSlots ?? null);
+  const [livePreview, setLivePreview] = useState<BattlePreview | null>(initialBattle?.livePreview ?? null);
+  const lastLivePreview = useRef(livePreview);
+  const previewWasInterrupted = useRef(livePreview !== null);
+  const videoDeviceKeyRef = useRef<string | undefined>(undefined);
+  const replaceLivePreview = useCallback((preview: BattlePreview | null) => {
+    lastLivePreview.current = preview;
+    previewWasInterrupted.current = false;
+    setLivePreview(preview);
+  }, []);
   const requestId = useRef(0);
-  const [scarfSlot, setScarfSlot] = useState<number | null>(null);
+  const recognitionRequest = useRef<{ controller: AbortController; source: CaptureSource } | null>(null);
+  const invalidateRecognition = useCallback(() => {
+    const id = ++requestId.current;
+    recognitionRequest.current?.controller.abort();
+    recognitionRequest.current = null;
+    return id;
+  }, []);
+  const enemyEdits = useRef<number[]>([]);
+  const noteEnemyEdit = useCallback((index: number) => {
+    const revision = (enemyEdits.current[index] ?? 0) + 1;
+    enemyEdits.current[index] = revision;
+    return revision;
+  }, []);
+  const [scarfSlot, setScarfSlot] = useState<number | null>(initialBattle?.scarfSlot ?? null);
+  const [allyTailwind, setAllyTailwind] = useState(initialBattle?.allyTailwind ?? false);
+  const [enemyTailwind, setEnemyTailwind] = useState(initialBattle?.enemyTailwind ?? false);
+  const [trickRoom, setTrickRoom] = useState(initialBattle?.trickRoom ?? false);
   const [round, setRound] = useState(0);
   const nextRound = useCallback(() => {
-    requestId.current++;
+    invalidateRecognition();
+    replaceLivePreview(null);
+    setRecognizedSlots(null);
+    enemyEdits.current = [];
     setScarfSlot(null);
+    setAllyTailwind(false);
+    setEnemyTailwind(false);
+    setTrickRoom(false);
     setRound(n => n + 1);
     setEnemyTeam(buildEmptyEnemy());
     setSelectedAllyIndex(null);
@@ -211,7 +242,25 @@ export default function App() {
     setHoveredEnemy(null);
     setBusy(false);
     setStatus('');
+  }, [invalidateRecognition, replaceLivePreview]);
+  const onCaptureSourceChange = useCallback((videoDeviceKey?: string) => {
+    videoDeviceKeyRef.current = videoDeviceKey;
+    if (!videoDeviceKey || videoDeviceKey !== lastLivePreview.current?.deviceKey) replaceLivePreview(null);
+    invalidateRecognition();
+    setBusy(false);
+    setStatus('來源已切換，請在選隊畫面辨認。');
+  }, [invalidateRecognition, replaceLivePreview]);
+  const onLivePreviewEnded = useCallback(() => replaceLivePreview(null), [replaceLivePreview]);
+  const onLivePreviewObscured = useCallback(() => {
+    if (lastLivePreview.current) previewWasInterrupted.current = true;
   }, []);
+  const onVideoUnavailable = useCallback(() => {
+    onLivePreviewObscured();
+    if (recognitionRequest.current?.source !== 'video') return;
+    invalidateRecognition();
+    setBusy(false);
+    setStatus('擷取畫面已中斷，已保留目前隊伍。');
+  }, [invalidateRecognition, onLivePreviewObscured]);
   const [busy, setBusy] = useState(false);
   const [fineTune, setFineTune] = useState<RoiFineTune>(() => loadFineTune());
   const [debugOverlay, setDebugOverlay] = useState(() => loadDebugOverlay());
@@ -226,7 +275,7 @@ export default function App() {
     hover: setHoveredEnemy,
     pin: (index: number) => setPinnedEnemy(previous => previous === index ? null : index),
   };
-  const [selectedAllyIndex, setSelectedAllyIndex] = useState<number | null>(null);
+  const [selectedAllyIndex, setSelectedAllyIndex] = useState<number | null>(initialBattle?.selectedAllyIndex ?? null);
   const [teamOpen, setTeamOpen] = useState(() => loadTeamPanelOpen());
   const [autoRecognize, setAutoRecognize] = useState(() => loadBoolPref(AUTO_RECOGNIZE_KEY, true));
   const [saveRecognizeFrames, setSaveRecognizeFrames] = useState(() =>
@@ -239,23 +288,75 @@ export default function App() {
     document.title = `${APP_NAME} ${appVersion} · Doubles`;
   }, [appVersion]);
 
-  // Prefer CBD Doubles top-4 for ally demo when baked usage exists; else 未載入 (no fake stubs).
-  // Skip when localStorage already has an imported / edited team (F5 must restore it).
+  useEffect(() => () => { invalidateRecognition(); }, [invalidateRecognition]);
+
+  const applyLoadedRoster = useCallback(() => {
+    const demo = initialAlly.restored ? null : buildSyncDemoTeam();
+    updateTeam((prev) => {
+      const updated = hydrateAllyTeam(serializeAllyTeam(prev));
+      return prev.map((pokemon, slot) => {
+        if (demo && pokemon === initialAlly.team[slot]) return demo[slot];
+        return updated?.[slot] ?? pokemon;
+      });
+    });
+    setEnemyTeam(refreshBattleTeam);
+    setDemoForUsage(demo);
+    setRosterState('ready');
+  }, [initialAlly, updateTeam]);
+
   useEffect(() => {
-    if (restoredAlly) return;
+    let cancelled = false;
+    void startupRoster.then((ready) => {
+      if (cancelled) return;
+      if (ready) applyLoadedRoster();
+      else setRosterState('offline');
+    }).catch(() => {
+      if (!cancelled) setRosterState('offline');
+    });
+    return () => { cancelled = true; };
+  }, [applyLoadedRoster, startupRoster]);
+
+  // Enrich the demo in the background. Do not replace edits made during loading.
+  useEffect(() => {
+    if (!demoForUsage) return;
     let cancelled = false;
     void (async () => {
-      const next = await buildDemoMyTeam();
-      if (!cancelled) setMyTeam(next);
+      const enriched = await enrichDemoTeam(demoForUsage);
+      if (!cancelled) {
+        updateTeam((prev) => prev.map((pokemon, slot) =>
+          pokemon === demoForUsage[slot] ? enriched[slot] : pokemon,
+        ));
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, [restoredAlly]);
+  }, [demoForUsage, updateTeam]);
 
   useEffect(() => {
-    saveAllyTeam(myTeam);
-  }, [myTeam]);
+    if (rosterState === 'offline') updateTeam((team) => team);
+  }, [rosterState, updateTeam]);
+
+  useEffect(() => {
+    saveBattleSession(enemyTeam, { scarfSlot, selectedAllyIndex, allyTailwind, enemyTailwind, trickRoom }, {
+      livePreview,
+      recognizedSlots,
+    });
+  }, [enemyTeam, scarfSlot, selectedAllyIndex, allyTailwind, enemyTailwind, trickRoom, livePreview, recognizedSlots]);
+
+  async function retryRoster() {
+    if (retryingRoster) return;
+    setRetryingRoster(true);
+    try {
+      const [count] = await Promise.all([loadGeneratedSpeciesData(), loadMovesData()]);
+      if (!count) return;
+      applyLoadedRoster();
+    } catch {
+      setRosterState('offline');
+    } finally {
+      setRetryingRoster(false);
+    }
+  }
 
   const panelPreview = useMemo(() => {
     const l = ENEMY_PANEL_DEFAULT.left + fineTune.dLeft;
@@ -266,41 +367,65 @@ export default function App() {
   }, [fineTune]);
 
   const onSpeedChange = useCallback((index: number, speed: number) => {
-    setMyTeam((prev) => prev.map((p, i) => (i === index ? { ...p, speed } : p)));
-  }, []);
+    const selected = myTeam[index];
+    if (!selected) return;
+    const form = selected.formKey ?? selected.speciesKey;
+    updateTeam((prev) => {
+      const current = prev[index];
+      if (current?.speciesKey !== selected.speciesKey || (current?.formKey ?? current?.speciesKey) !== form) return prev;
+      return prev.map((pokemon, slot) => slot === index ? { ...pokemon, speed } : pokemon);
+    });
+  }, [myTeam, updateTeam]);
 
   const onSelectAlly = useCallback((index: number) => {
     setSelectedAllyIndex((prev) => (prev === index ? null : index));
   }, []);
 
   const onMyTeamChange = useCallback((team: PokemonSet[]) => {
-    setMyTeam(team);
+    allyEdits.current = [];
+    updateTeam(() => team);
     setSelectedAllyIndex((prev) =>
       prev != null && prev >= 0 && prev < team.length ? prev : null,
     );
-  }, []);
+  }, [allyEdits, updateTeam]);
 
   const onAllyFormChange = useCallback((index: number, formKey: string) => {
-    setMyTeam((prev) => {
+    const edit = Symbol();
+    allyEdits.current[index] = edit;
+    updateTeam((prev) => {
       const cur = prev[index];
       if (!cur) return prev;
       const next = applyFormSync(cur, formKey);
       if (!next) return prev;
-      return prev.map((p, i) => (i === index ? next : p));
+      const sameSpecies = next.speciesKey === cur.speciesKey;
+      const keepMoves = sameSpecies && hasConfiguredMoves(cur);
+      return prev.map((pokemon, slot) => slot === index ? {
+        ...next,
+        item: sameSpecies ? cur.item : undefined,
+        items: [],
+        moves: keepMoves ? cur.moves : top4ForCard([]),
+        movesSource: keepMoves ? 'team' : 'usage',
+      } : pokemon);
     });
     const meta = resolveFormMoveIds(formKey);
     const label = meta?.label || formKey;
     setStatus(`已切換形態：${label}（種族值／屬性已更新）`);
     void (async () => {
       const { moves, items } = await fetchMovesForForm(formKey, 4);
-      setMyTeam((prev) =>
-        prev.map((p, i) => (i === index && p.formKey === formKey ? { ...p, moves, items, item: items[0]?.name ?? p.item } : p)),
-      );
-      setStatus(`已切換形態：${label}（種族值／屬性／招式已更新）`);
+      if (allyEdits.current[index] !== edit) return;
+      updateTeam((prev) => {
+        if (allyEdits.current[index] !== edit) return prev;
+        return prev.map((pokemon, slot) => slot === index && pokemon.formKey === formKey ? {
+          ...pokemon,
+          moves: pokemon.movesSource === 'team' ? pokemon.moves : moves,
+          items,
+        } : pokemon);
+      });
     })();
-  }, []);
+  }, [allyEdits, updateTeam]);
 
   const onEnemyFormChange = useCallback((index: number, formKey: string) => {
+    const revision = noteEnemyEdit(index);
     setScarfSlot(prev => prev === index ? null : prev);
     setEnemyTeam((prev) => {
       const cur = prev[index];
@@ -314,25 +439,26 @@ export default function App() {
     void (async () => {
       const id = requestId.current;
       const { moves, items } = await fetchMovesForForm(formKey, 6);
-      if (id !== requestId.current) return;
+      if (id !== requestId.current || revision !== enemyEdits.current[index]) return;
       setEnemyTeam((prev) =>
         prev.map((p, i) => (i === index && p.formKey === formKey ? { ...p, moves, items } : p)),
       );
     })();
-  }, []);
+  }, [noteEnemyEdit]);
 
   const onAllySpeciesChange = useCallback((index: number, speciesKey: string) => {
     if (!speciesKey) return;
     const sp = findSpecies(speciesKey);
     if (!sp) return;
-    setMyTeam((prev) =>
+    const edit = Symbol();
+    allyEdits.current[index] = edit;
+    updateTeam((prev) =>
       prev.map((p, i) =>
         i === index
           ? speciesToSet(sp, p.id, {
               speed: calcStat(sp.baseStats.spe, 31, 0, 50, 1),
               moves: top4ForCard([]),
-              item: p.item,
-              ability: p.ability,
+              movesSource: 'usage',
               thumbnailDataUrl: p.thumbnailDataUrl,
             })
           : p,
@@ -342,15 +468,18 @@ export default function App() {
     void (async () => {
       const moves = top4ForCard(await fetchTopMoves(sp.key));
       const items = await fetchTopItems(sp.key, 8);
-      setMyTeam((prev) =>
-        prev.map((p, i) => (i === index && p.speciesKey === sp.key ? { ...p, moves, items, item: items[0]?.name ?? p.item } : p)),
-      );
+      if (allyEdits.current[index] !== edit) return;
+      updateTeam((prev) => {
+        if (allyEdits.current[index] !== edit) return prev;
+        return prev.map((p, i) => (i === index && p.speciesKey === sp.key ? { ...p, moves, items } : p));
+      });
     })();
-  }, []);
+  }, [allyEdits, updateTeam]);
 
   const onSpeciesOverride = useCallback((index: number, speciesKey: string) => {
-    setScarfSlot(prev => prev === index ? null : prev);
     if (!speciesKey) {
+      noteEnemyEdit(index);
+      setScarfSlot(prev => prev === index ? null : prev);
       setEnemyTeam((prev) =>
         prev.map((p, i) => (i === index ? { ...emptySlot(index, 'enemy'), thumbnailDataUrl: p.thumbnailDataUrl } : p)),
       );
@@ -359,6 +488,8 @@ export default function App() {
     }
     const sp = findSpecies(speciesKey);
     if (!sp) return;
+    const revision = noteEnemyEdit(index);
+    setScarfSlot(prev => prev === index ? null : prev);
     // Apply species + stats + types immediately so override works even when
     // template match failed / moves fetch is slow (controlled select must update on first change).
     setEnemyTeam((prev) =>
@@ -381,12 +512,12 @@ export default function App() {
       const id = requestId.current;
       const moves = top6ForCard(await fetchTopMoves(sp.key));
       const items = await fetchTopItems(sp.key, 8);
-      if (id !== requestId.current) return;
+      if (id !== requestId.current || revision !== enemyEdits.current[index]) return;
       setEnemyTeam((prev) =>
         prev.map((p, i) => (i === index && p.speciesKey === sp.key ? { ...p, moves, items } : p)),
       );
     })();
-  }, []);
+  }, [noteEnemyEdit]);
 
   const updateTune = useCallback((patch: Partial<RoiFineTune>) => {
     setFineTune((prev) => {
@@ -461,68 +592,108 @@ export default function App() {
   }, [onSelectAlly]);
 
   const onRecognize = useCallback(
-    async (canvas: HTMLCanvasElement, fresh = false) => {
-      if (fresh) nextRound();
-      const id = ++requestId.current;
+    async (canvas: HTMLCanvasElement, source: CaptureSource, fresh = false) => {
+      const id = invalidateRecognition();
+      const request = new AbortController();
+      recognitionRequest.current = { controller: request, source };
+      const editsAtStart = enemyEdits.current.slice();
       setBusy(true);
       setStatus('辨認中… 擷取單幀並裁切右側 6 縮圖');
       try {
-        const results = await recognizeEnemyTeamFromCanvas(canvas, fineTune);
-        const next: PokemonSet[] = [];
-        for (let i = 0; i < 6; i++) {
-          const r = results[i];
-          const speciesKey = r?.speciesId ?? r?.species ?? null;
-          const conf = r?.confidence ?? 0;
-          if (!r || conf < CONFIDENCE_THRESHOLD || !speciesKey) {
-            next.push({
-              ...emptySlot(i, 'enemy'),
-              confidence: conf,
-              thumbnailDataUrl: r?.thumbnailDataUrl,
-            });
-            continue;
-          }
-          const sp = findSpecies(speciesKey);
+        const results = await recognizeEnemyTeamFromCanvas(canvas, fineTune, request.signal);
+        if (id !== requestId.current) return;
+        if (results[0]?.rejectReason === 'not-team-preview') {
+          setStatus('未找到敵方選隊畫面，已保留目前隊伍。');
+          return;
+        }
+        if (results[0]?.rejectReason === 'no-templates') {
+          setStatus('辨認素材載入失敗，請再試一次');
+          return;
+        }
+        const species = Array.from({ length: 6 }, (_, index) => {
+          const result = results[index];
+          const key = result?.speciesId ?? result?.species;
+          return key && result.confidence >= CONFIDENCE_THRESHOLD ? findSpecies(key) : undefined;
+        });
+        if (!species.some(Boolean)) {
+          setStatus('未能辨認敵方寶可夢，已保留目前隊伍。');
+          return;
+        }
+        const slots = species.map((record) => record?.key ?? null);
+        const liveSlots = source === 'video' ? slots : null;
+        const previousPreview = lastLivePreview.current;
+        if (fresh && liveSlots && previousPreview && previewWasInterrupted.current && !liveSlots.some((key, slot) =>
+          key && previousPreview.slots[slot] && key !== previousPreview.slots[slot],
+        )) {
+          previewWasInterrupted.current = false;
+          setStatus('擷取已恢復，已保留目前對戰。');
+          return;
+        }
+        const next = await Promise.all(species.map(async (sp, i): Promise<PokemonSet> => {
+          const result = results[i];
+          const confidence = result?.confidence ?? 0;
           if (!sp) {
-            next.push({
+            return {
               ...emptySlot(i, 'enemy'),
-              confidence: conf,
-              thumbnailDataUrl: r.thumbnailDataUrl,
-            });
-            continue;
+              confidence,
+              thumbnailDataUrl: result?.thumbnailDataUrl,
+            };
           }
           const [movesRaw, items] = await Promise.all([fetchTopMoves(sp.key), fetchTopItems(sp.key, 8)]);
-          next.push(
-            speciesToSet(sp, `enemy-${i}`, {
-              speed: calcStat(sp.baseStats.spe, 31, 0, 50, 1),
-              confidence: conf,
-              moves: top6ForCard(movesRaw),
-              item: undefined,
-              items,
-              ability: undefined,
-              thumbnailDataUrl: r.thumbnailDataUrl,
-            }),
-          );
-        }
+          return speciesToSet(sp, `enemy-${i}`, {
+            speed: calcStat(sp.baseStats.spe, 31, 0, 50, 1),
+            confidence,
+            moves: top6ForCard(movesRaw),
+            item: undefined,
+            items,
+            ability: undefined,
+            thumbnailDataUrl: result?.thumbnailDataUrl,
+            formUncertain: result?.formUncertain,
+          });
+        }));
         if (id !== requestId.current) return;
-        setEnemyTeam(next);
-        setScarfSlot(null);
+        if (liveSlots) replaceLivePreview({ slots: liveSlots, deviceKey: videoDeviceKeyRef.current });
+        const newRound = fresh || (recognizedSlots !== null && lineupsDiffer(recognizedSlots, slots));
+        if (newRound || !recognizedSlots || slots.filter(Boolean).length >= recognizedSlots.filter(Boolean).length) {
+          setRecognizedSlots(slots);
+        }
+        if (newRound) {
+          setRound((previous) => previous + 1);
+          setSelectedAllyIndex(null);
+          setAllyTailwind(false);
+          setEnemyTailwind(false);
+          setTrickRoom(false);
+        }
+        const edited = next.map((_, slot) => enemyEdits.current[slot] !== editsAtStart[slot]);
+        setEnemyTeam((prev) => next.map((result, slot) => edited[slot] ? {
+          ...prev[slot],
+          thumbnailDataUrl: result.thumbnailDataUrl ?? prev[slot].thumbnailDataUrl,
+        } : result));
+        setScarfSlot((slot) => {
+          if (slot === null) return null;
+          if (edited[slot]) return slot;
+          const previous = enemyTeam[slot];
+          const result = next[slot];
+          return !newRound && result.identified && previous.speciesKey === result.speciesKey &&
+            (previous.formKey ?? previous.speciesKey) === (result.formKey ?? result.speciesKey) ? slot : null;
+        });
         setPinnedEnemy(null);
         setHoveredEnemy(null);
-        const hit = results.filter(
-          (r) => (r.speciesId || r.species) && r.confidence >= CONFIDENCE_THRESHOLD,
-        ).length;
-        setStatus(
-          hit > 0
-            ? `辨認 ${hit}/6`
-            : '辨認 0/6',
-        );
+        const hit = next.filter((pokemon, slot) => !edited[slot] && pokemon.identified).length;
+        const manual = edited.filter(Boolean).length;
+        const recognition = `辨認 ${hit}/${next.length}`;
+        const preserved = manual ? ` · 保留 ${manual} 個手動欄位` : '';
+        setStatus(`${recognition}${preserved}${newRound && !fresh ? ' · 新一局' : ''}`);
       } catch {
         if (id === requestId.current) setStatus('辨認失敗');
       } finally {
-        if (id === requestId.current) setBusy(false);
+        if (id === requestId.current) {
+          recognitionRequest.current = null;
+          setBusy(false);
+        }
       }
     },
-    [fineTune, nextRound],
+    [enemyTeam, recognizedSlots, fineTune, invalidateRecognition, replaceLivePreview],
   );
 
   return (
@@ -531,18 +702,29 @@ export default function App() {
         <div className="app-header__left">
           <button
             type="button"
-            className={`icon-btn team-dock-toggle ${teamOpen ? 'is-active' : ''}`}
-            aria-pressed={teamOpen}
-            aria-label={teamOpen ? '隱藏我方隊伍' : '顯示我方隊伍'}
-            title={teamOpen ? '隱藏我方隊伍' : '顯示我方隊伍'}
+            className={`btn btn--ghost team-dock-toggle ${teamOpen ? 'is-active' : ''}`}
+            aria-expanded={teamOpen}
+            aria-controls={teamOpen ? 'ally-team-panel' : undefined}
             onClick={toggleTeamPanel}
           >
             <TeamPanelIcon />
+            我方隊伍
           </button>
           <div className="app-header__brand">
             <strong>{APP_NAME}</strong>
           </div>
         </div>
+        {rosterState !== 'ready' && (
+          <div className={`data-notice${rosterState === 'loading' || retryingRoster ? ' muted' : ''}`}>
+            <span role="status">{rosterState === 'loading' ? '正在載入對戰資料…' :
+              retryingRoster ? '正在重試載入寶可夢資料…' : '寶可夢資料未載入，合法名單暫不可用。'}</span>
+            {rosterState === 'offline' && (
+              <button type="button" className="btn btn--ghost" disabled={retryingRoster} onClick={() => void retryRoster()}>
+                重試寶可夢資料
+              </button>
+            )}
+          </div>
+        )}
         <nav className="app-header__nav">
           <a
             className="app-header__link"
@@ -627,6 +809,9 @@ export default function App() {
       {teamOpen ? (
         <TeamPanel
           team={myTeam}
+          saveError={saveError}
+          onRetrySave={retrySave}
+          rosterLoading={rosterState === 'loading'}
           onTeamChange={onMyTeamChange}
           onSpeedChange={onSpeedChange}
           onFormChange={onAllyFormChange}
@@ -642,8 +827,12 @@ export default function App() {
           <CapturePanel
             ref={captureRef}
             busy={busy}
+            rosterLoading={rosterState === 'loading'}
             onRecognize={onRecognize}
-            onSourceChange={nextRound}
+            onSourceChange={onCaptureSourceChange}
+            onVideoUnavailable={onVideoUnavailable}
+            onLivePreviewEnded={onLivePreviewEnded}
+            onLivePreviewObscured={onLivePreviewObscured}
             statusText={status}
             fineTune={fineTune}
             debugOverlay={debugOverlay}
@@ -658,6 +847,12 @@ export default function App() {
             enemyTeam={enemyTeam}
             selectedAllyIndex={selectedAllyIndex}
             onSelectAlly={onSelectAlly}
+            allyTailwind={allyTailwind}
+            enemyTailwind={enemyTailwind}
+            trickRoom={trickRoom}
+            onAllyTailwindChange={setAllyTailwind}
+            onEnemyTailwindChange={setEnemyTailwind}
+            onTrickRoomChange={setTrickRoom}
           />
         </div>
         <EnemyPanel key={round} onNextRound={nextRound}

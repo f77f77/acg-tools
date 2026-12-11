@@ -15,6 +15,7 @@ import {
   openVideoStream,
   openAudioStream,
   stopStream,
+  battleVideoDeviceKey,
   pickPreferredDeviceId,
   pickPreferredAudioDeviceId,
   loadSavedDeviceId,
@@ -27,7 +28,6 @@ import {
   downloadRecognizeFrame,
   classifyGetUserMediaError,
   describeCaptureSignal,
-  waitForVideoDimensions,
   type VideoDevice,
   type AudioDevice,
 } from '../lib/videoSource';
@@ -52,11 +52,18 @@ import {
   type AutoRecognizeState,
 } from '../lib/previewAnchors';
 
+export type CaptureSource = 'video' | 'still';
+type FrameStatus = 'waiting' | 'ready' | 'interrupted';
+
 interface Props {
-  onSourceChange: () => void;
+  onSourceChange: (videoDeviceKey?: string) => void;
+  onVideoUnavailable: () => void;
+  onLivePreviewEnded: () => void;
+  onLivePreviewObscured: () => void;
   busy: boolean;
+  rosterLoading: boolean;
   /** 單幀 canvas（鏡頭或靜態選隊圖），走同一套 ROI → thumb → recognize */
-  onRecognize: (canvas: HTMLCanvasElement, fresh?: boolean) => void;
+  onRecognize: (canvas: HTMLCanvasElement, source: CaptureSource, fresh?: boolean) => void;
   statusText: string;
   fineTune: RoiFineTune;
   debugOverlay: boolean;
@@ -71,11 +78,18 @@ export interface CapturePanelHandle {
   recognizeNow: () => void;
 }
 
+const VIDEO_STALL_MS = 2000;
+const CAMERA_DISCONNECTED = '鏡頭已中斷，請重新連接並從「來源」開啟鏡頭';
+
 export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function CapturePanel(
   {
     busy,
+    rosterLoading,
     onRecognize,
     onSourceChange,
+    onVideoUnavailable,
+    onLivePreviewEnded,
+    onLivePreviewObscured,
     statusText,
     fineTune,
     debugOverlay,
@@ -87,7 +101,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   ref,
 ) {
   const sourceMenu = useRef<HTMLDetailsElement>(null);
-  const closeSources = () => { if (sourceMenu.current) sourceMenu.current.open = false; };
+  const closeSources = useCallback(() => { if (sourceMenu.current) sourceMenu.current.open = false; }, []);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -96,16 +110,23 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   const fileInputRef = useRef<HTMLInputElement>(null);
   const autoStateRef = useRef<AutoRecognizeState>(initialAutoRecognizeState());
   const streamRef = useRef<MediaStream | null>(null);
+  const videoReadyRef = useRef(false);
+  const videoRequestRef = useRef<AbortController | null>(null);
+  const deviceRefresh = useRef(0);
+  const audioRequestRef = useRef<AbortController | null>(null);
   const audioStreamRef = useRef<MediaStream | null>(null);
   const stillUrlRef = useRef<string | null>(null);
+  const presentedStreamRef = useRef<MediaStream | null>(null);
+  const videoDeviceKeyRef = useRef<string | undefined>(undefined);
   const [devices, setDevices] = useState<VideoDevice[]>([]);
   const [audioDevices, setAudioDevices] = useState<AudioDevice[]>([]);
-  const [deviceId, setDeviceId] = useState('');
+  const [deviceId, setDeviceId] = useState(() => loadSavedDeviceId() || '');
   const [audioDeviceId, setAudioDeviceId] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [audioStatus, setAudioStatus] = useState<string | null>(null);
+  const [connecting, setConnecting] = useState(false);
   const [live, setLive] = useState(false);
-  const [framesOk, setFramesOk] = useState(false);
+  const [frameStatus, setFrameStatus] = useState<FrameStatus>('waiting');
   const [signalMeta, setSignalMeta] = useState('');
   const [listen, setListen] = useState(false);
   const [stillUrl, setStillUrl] = useState<string | null>(null);
@@ -116,85 +137,174 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
 
   const panel = useMemo(() => resolveEnemyPanel(fineTune), [fineTune]);
   const panelPct = useMemo(() => panelCssPercent(panel), [panel]);
+  const framesOk = frameStatus === 'ready';
   const hasValidFrames = framesOk || (!!stillUrl && stillReady);
+  const canRecognize = hasValidFrames && !rosterLoading && !busy;
   const trackLive = live;
 
-  const selectedVideo = devices.find((d) => d.deviceId === deviceId);
+  const selectedVideo = devices.find((d) => d.deviceId === (deviceId || devices[0]?.deviceId));
 
-  useEffect(() => {
-    if (!live) return;
-    const video = videoRef.current;
-    const stream = streamRef.current;
-    if (!video || !stream) return;
-    const update = () => {
-      if (video.videoWidth > 0 && video.videoHeight > 0) {
-        setFramesOk(true);
-        setSignalMeta(describeCaptureSignal(video, stream.getVideoTracks()[0]));
-      }
-    };
-    video.addEventListener('loadedmetadata', update);
-    video.addEventListener('loadeddata', update);
-    const id = window.setInterval(update, 400);
-    update();
-    return () => {
-      video.removeEventListener('loadedmetadata', update);
-      video.removeEventListener('loadeddata', update);
-      window.clearInterval(id);
-    };
-  }, [live]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function refreshDevices(probeVideo: boolean) {
-      try {
-        const videoList = await listVideoDevices({ probe: probeVideo });
-        if (cancelled) return;
-        setDevices(videoList);
-        setDeviceId((prev) => pickPreferredDeviceId(videoList, prev || loadSavedDeviceId()));
-        const audioList = await listAudioDevicesSilent();
-        if (cancelled) return;
-        setAudioDevices(audioList);
-        const videoGroup =
-          videoList.find((d) => d.deviceId === pickPreferredDeviceId(videoList, loadSavedDeviceId()))
-            ?.groupId;
-        setAudioDeviceId((audioPrev) =>
-          pickPreferredAudioDeviceId(audioList, audioPrev || loadSavedAudioDeviceId(), videoGroup),
-        );
-      } catch {
-        if (!cancelled) {
-          setDevices([]);
-          setAudioDevices([]);
-        }
-      }
-    }
-
-    void refreshDevices(true);
-    const onDeviceChange = () => {
-      void refreshDevices(false);
-    };
-    navigator.mediaDevices?.addEventListener?.('devicechange', onDeviceChange);
-
-    return () => {
-      cancelled = true;
-      navigator.mediaDevices?.removeEventListener?.('devicechange', onDeviceChange);
-      stopStream(streamRef.current);
-      stopStream(audioStreamRef.current);
-      if (stillUrlRef.current) {
-        URL.revokeObjectURL(stillUrlRef.current);
-        stillUrlRef.current = null;
-      }
-    };
-  }, []);
-
-  function revokeStill() {
+  const revokeStill = useCallback(() => {
     if (stillUrlRef.current) {
       URL.revokeObjectURL(stillUrlRef.current);
       stillUrlRef.current = null;
     }
     setStillUrl(null);
     setStillReady(false);
-  }
+  }, []);
+
+  const stopListen = useCallback(() => {
+    audioRequestRef.current?.abort();
+    audioRequestRef.current = null;
+    const stream = audioStreamRef.current;
+    audioStreamRef.current = null;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.srcObject = null;
+    }
+    stopStream(stream);
+  }, []);
+
+  const disconnect = useCallback(() => {
+    videoRequestRef.current?.abort();
+    videoRequestRef.current = null;
+    const stream = streamRef.current;
+    streamRef.current = null;
+    presentedStreamRef.current = null;
+    videoDeviceKeyRef.current = undefined;
+    videoReadyRef.current = false;
+    if (stream) onVideoUnavailable();
+    if (videoRef.current) videoRef.current.srcObject = null;
+    stopStream(stream);
+    setConnecting(false);
+    setLive(false);
+    setFrameStatus('waiting');
+    setSignalMeta('');
+  }, [onVideoUnavailable]);
+
+  useEffect(() => {
+    if (!live) return;
+    const video = videoRef.current;
+    const stream = streamRef.current;
+    const track = stream?.getVideoTracks()[0];
+    if (!video || !stream || !track) return;
+    let previousFrames: number | undefined;
+    let lastFrameAt = performance.now();
+    let needsFreshFrame = false;
+
+    const reportStatus = (status: FrameStatus) => {
+      const wasReady = videoReadyRef.current;
+      videoReadyRef.current = status === 'ready';
+      if (wasReady && !videoReadyRef.current) onVideoUnavailable();
+      setFrameStatus(status);
+    };
+    const onEnded = () => {
+      if (streamRef.current !== stream) return;
+      disconnect();
+      setError(CAMERA_DISCONNECTED);
+    };
+    const update = (event?: Event) => {
+      if (streamRef.current !== stream) return;
+      if (track.readyState === 'ended') {
+        onEnded();
+        return;
+      }
+      const quality = video.getVideoPlaybackQuality?.();
+      const frames = quality && quality.totalVideoFrames > 0
+        ? quality.totalVideoFrames - quality.droppedVideoFrames
+        : undefined;
+      if (previousFrames !== frames) {
+        previousFrames = frames;
+        lastFrameAt = performance.now();
+        needsFreshFrame = false;
+      }
+      if (track.muted) {
+        needsFreshFrame = frames !== undefined;
+        reportStatus('interrupted');
+        return;
+      }
+      // Frames counted before the unmute event may still belong to the interruption.
+      if (event?.type === 'unmute' && frames !== undefined) needsFreshFrame = true;
+      if (document.hidden) return;
+      if (frames !== undefined && performance.now() - lastFrameAt >= VIDEO_STALL_MS) {
+        needsFreshFrame = true;
+      }
+      const ready = !video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+        video.videoWidth > 0 && video.videoHeight > 0;
+      const noInitialFrame = !ready && performance.now() - lastFrameAt >= VIDEO_STALL_MS;
+      reportStatus(needsFreshFrame || noInitialFrame ? 'interrupted' : ready ? 'ready' : 'waiting');
+      if (ready && !needsFreshFrame) {
+        if (presentedStreamRef.current !== stream) {
+          presentedStreamRef.current = stream;
+          revokeStill();
+          onSourceChange(videoDeviceKeyRef.current);
+          closeSources();
+        }
+        setSignalMeta(describeCaptureSignal(video, track));
+      }
+    };
+    const onVisibilityChange = () => {
+      lastFrameAt = performance.now();
+      update();
+    };
+    track.addEventListener('ended', onEnded);
+    track.addEventListener('mute', update);
+    track.addEventListener('unmute', update);
+    video.addEventListener('loadeddata', update);
+    video.addEventListener('playing', update);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    const id = window.setInterval(update, 400);
+    update();
+    return () => {
+      track.removeEventListener('ended', onEnded);
+      track.removeEventListener('mute', update);
+      track.removeEventListener('unmute', update);
+      video.removeEventListener('loadeddata', update);
+      video.removeEventListener('playing', update);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.clearInterval(id);
+    };
+  }, [closeSources, disconnect, live, onSourceChange, onVideoUnavailable, revokeStill]);
+
+  const refreshDevices = useCallback(async () => {
+    const revision = ++deviceRefresh.current;
+    const videoList = await listVideoDevices();
+    if (revision !== deviceRefresh.current) return;
+    setDevices(videoList.filter((device) => device.deviceId));
+    const audioList = await listAudioDevicesSilent();
+    if (revision !== deviceRefresh.current) return;
+    setAudioDevices(audioList);
+    const activeId = streamRef.current?.getVideoTracks()[0]?.getSettings().deviceId;
+    const videoId = activeId || pickPreferredDeviceId(videoList, loadSavedDeviceId());
+    const videoGroup = videoList.find((device) => device.deviceId === videoId)?.groupId;
+    setAudioDeviceId((prev) =>
+      pickPreferredAudioDeviceId(audioList, prev || loadSavedAudioDeviceId(), videoGroup),
+    );
+  }, []);
+
+  useEffect(() => {
+    void refreshDevices();
+    const onDevicesChanged = () => {
+      void refreshDevices();
+    };
+    navigator.mediaDevices?.addEventListener?.('devicechange', onDevicesChanged);
+
+    return () => {
+      deviceRefresh.current++;
+      navigator.mediaDevices?.removeEventListener?.('devicechange', onDevicesChanged);
+      videoRequestRef.current?.abort();
+      videoRequestRef.current = null;
+      stopStream(streamRef.current);
+      streamRef.current = null;
+      presentedStreamRef.current = null;
+      stopListen();
+      if (stillUrlRef.current) {
+        URL.revokeObjectURL(stillUrlRef.current);
+        stillUrlRef.current = null;
+      }
+    };
+  }, [refreshDevices, stopListen]);
 
   function onDeviceChange(id: string) {
     setDeviceId(id);
@@ -213,12 +323,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
       return;
     }
     // 靜態圖覆寫預覽，直到使用者重新開啟鏡頭
-    stopStream(streamRef.current);
-    streamRef.current = null;
-    if (videoRef.current) videoRef.current.srcObject = null;
-    setLive(false);
-    setFramesOk(false);
-    setSignalMeta('');
+    disconnect();
 
     revokeStill();
     const url = URL.createObjectURL(file);
@@ -232,12 +337,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
 
   /** 載入內建 Team Preview 測試圖（最新實機畫面） */
   function loadFixtureStill() {
-    stopStream(streamRef.current);
-    streamRef.current = null;
-    if (videoRef.current) videoRef.current.srcObject = null;
-    setLive(false);
-    setFramesOk(false);
-    setSignalMeta('');
+    disconnect();
     revokeStill();
     // 非 blob URL，revokeStill 不會誤撤銷
     const label = currentFixtureLabel();
@@ -249,132 +349,104 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
     console.info('[fixtures] loaded', label);
   }
 
-  function readSignal(video: HTMLVideoElement, stream: MediaStream): string {
-    const track = stream.getVideoTracks()[0];
-    return describeCaptureSignal(video, track);
-  }
-
   async function connect() {
+    if (videoRequestRef.current || streamRef.current) return;
+    const request = new AbortController();
+    videoRequestRef.current = request;
+    setConnecting(true);
     setError(null);
     try {
-      revokeStill();
-      stopStream(streamRef.current);
-      streamRef.current = null;
-      setFramesOk(false);
-      setSignalMeta('');
-      const stream = await openVideoStream(deviceId || undefined);
-      streamRef.current = stream;
+      const stream = await openVideoStream(deviceId || undefined, request.signal);
       const video = videoRef.current;
-      if (video) {
-        video.srcObject = stream;
-        await video.play();
-        const dims = await waitForVideoDimensions(video);
-        const meta = readSignal(video, stream);
-        setSignalMeta(meta);
-        // 有非零畫面＝擷取成功；盒上 Signal Out of Range 唔當無訊號。
-        if (dims.width > 0 && dims.height > 0) {
-          setFramesOk(true);
-        } else {
-          setFramesOk(false);
-        }
-      }
-      if (deviceId) saveDeviceId(deviceId);
-      setLive(true);
-      onSourceChange();
-      closeSources();
-      // 連線後再 enumerate，補齊 label／groupId；probe:false 以免搶走 live track。
-      try {
-        const videoList = await listVideoDevices({ probe: false });
-        setDevices(videoList);
-        const audioList = await listAudioDevicesSilent();
-        setAudioDevices(audioList);
-        setAudioDeviceId((prev) =>
-          pickPreferredAudioDeviceId(
-            audioList,
-            prev || loadSavedAudioDeviceId(),
-            videoList.find((d) => d.deviceId === (deviceId || pickPreferredDeviceId(videoList)))
-              ?.groupId,
-          ),
-        );
-      } catch {
-        /* ignore */
-      }
-    } catch (e) {
-      setLive(false);
-      setFramesOk(false);
-      setSignalMeta('');
-      setError(classifyGetUserMediaError(e, 'video'));
-    }
-  }
-
-  function disconnect() {
-    stopStream(streamRef.current);
-    streamRef.current = null;
-    if (videoRef.current) videoRef.current.srcObject = null;
-    setLive(false);
-    setFramesOk(false);
-    setSignalMeta('');
-  }
-
-  async function startListen(id: string) {
-    try {
-      stopStream(audioStreamRef.current);
-      audioStreamRef.current = null;
-      const stream = await openAudioStream(id || undefined);
-      audioStreamRef.current = stream;
-      const el = audioRef.current;
-      if (el) {
-        el.srcObject = stream;
-        el.muted = false;
-        el.volume = 1;
-        await el.play();
-      }
-      setAudioStatus(null);
-      if (id) saveAudioDeviceId(id);
-    } catch (e) {
-      stopStream(audioStreamRef.current);
-      audioStreamRef.current = null;
-      setListen(false);
-      setAudioStatus(classifyGetUserMediaError(e, 'audio'));
-    }
-  }
-
-  function stopListen() {
-    stopStream(audioStreamRef.current);
-    audioStreamRef.current = null;
-    const el = audioRef.current;
-    if (el) {
-      el.pause();
-      el.srcObject = null;
-    }
-  }
-
-  async function onListenChange(next: boolean) {
-    setListen(next);
-    if (next) {
-      let list = audioDevices;
-      if (list.length === 0 || list.every((d) => d.label.startsWith('音訊輸入'))) {
-        list = await listAudioDevices();
-        setAudioDevices(list);
-        if (!audioDeviceId) {
-          const picked = pickPreferredAudioDeviceId(
-            list,
-            loadSavedAudioDeviceId(),
-            selectedVideo?.groupId,
-          );
-          setAudioDeviceId(picked);
-          await startListen(picked);
-          return;
-        }
-      }
-      if (list.length === 0) {
-        setListen(false);
-        setAudioStatus('擷取卡無音訊裝置或未授權麥克風權限');
+      if (request.signal.aborted || !video) {
+        stopStream(stream);
         return;
       }
-      await startListen(audioDeviceId);
+      streamRef.current = stream;
+      const track = stream.getVideoTracks()[0];
+      const videoDeviceKey = await battleVideoDeviceKey(track?.getSettings().deviceId);
+      if (request.signal.aborted) return;
+      if (track?.readyState !== 'live') {
+        disconnect();
+        setError(CAMERA_DISCONNECTED);
+        return;
+      }
+      videoDeviceKeyRef.current = videoDeviceKey;
+      video.srcObject = stream;
+      setLive(true);
+      setConnecting(false);
+      void refreshDevices();
+      await video.play();
+    } catch (e) {
+      if (!request.signal.aborted) {
+        disconnect();
+        setError(classifyGetUserMediaError(e, 'video'));
+      }
+    } finally {
+      if (videoRequestRef.current === request) {
+        videoRequestRef.current = null;
+        setConnecting(false);
+      }
+    }
+  }
+
+  function failListen(message: string) {
+    stopListen();
+    setListen(false);
+    setAudioStatus(message);
+  }
+
+  async function startListen(id: string, discover = false) {
+    stopListen();
+    const request = new AbortController();
+    audioRequestRef.current = request;
+    setListen(true);
+    setAudioStatus(null);
+    try {
+      if (discover && (audioDevices.length === 0 || audioDevices.every((d) => d.label.startsWith('音訊輸入')))) {
+        const devices = await listAudioDevices();
+        if (request.signal.aborted) return;
+        setAudioDevices(devices);
+        if (devices.length === 0) {
+          failListen(classifyGetUserMediaError(undefined, 'audio'));
+          return;
+        }
+        id = pickPreferredAudioDeviceId(devices, id || loadSavedAudioDeviceId(), selectedVideo?.groupId);
+        setAudioDeviceId(id);
+      }
+
+      const stream = await openAudioStream(id || undefined);
+      const audio = audioRef.current;
+      if (request.signal.aborted || !audio) {
+        stopStream(stream);
+        return;
+      }
+      audioStreamRef.current = stream;
+      const onEnded = () => failListen('音訊來源已中斷，請重新開啟監聽。');
+      const track = stream.getAudioTracks()[0];
+      if (track?.readyState !== 'live') {
+        onEnded();
+        return;
+      }
+      track.addEventListener('ended', onEnded, { signal: request.signal, once: true });
+      audio.srcObject = stream;
+      audio.muted = false;
+      audio.volume = 1;
+      await audio.play();
+      if (request.signal.aborted) return;
+      if (id) saveAudioDeviceId(id);
+    } catch (e) {
+      if (!request.signal.aborted) failListen(classifyGetUserMediaError(e, 'audio'));
+    }
+  }
+
+  function onListenChange(next: boolean) {
+    if (next) {
+      void startListen(audioDeviceId, true);
     } else {
       stopListen();
+      setListen(false);
+      setAudioStatus(null);
     }
   }
 
@@ -385,45 +457,72 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
     }
   }
 
+  const getLiveFrameSource = useCallback(() => {
+    const video = videoRef.current;
+    const stream = streamRef.current;
+    const track = stream?.getVideoTracks()[0];
+    if (!videoReadyRef.current || !video || video.srcObject !== stream ||
+        track?.readyState !== 'live' || track.muted ||
+        video.paused || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !video.videoWidth || !video.videoHeight) {
+      return null;
+    }
+    return video;
+  }, []);
+
   const handleRecognize = useCallback((fresh = false) => {
-    let canvas: HTMLCanvasElement | null = null;
+    if (!canRecognize) return;
+    let source: CaptureSource;
+    let canvas: HTMLCanvasElement;
     if (stillUrl && stillImgRef.current?.naturalWidth) {
       const img = stillImgRef.current;
       canvas = grabImageSource(img, img.naturalWidth, img.naturalHeight);
-    } else if (videoRef.current?.videoWidth) {
-      canvas = grabFrame(videoRef.current);
+      source = 'still';
+    } else {
+      const video = getLiveFrameSource();
+      if (!video) return;
+      canvas = grabFrame(video);
+      source = 'video';
     }
-    if (!canvas) return;
     if (saveRecognizeFrames) downloadRecognizeFrame(canvas);
-    onRecognize(canvas, fresh);
-  }, [onRecognize, saveRecognizeFrames, stillUrl]);
+    onRecognize(canvas, source, fresh);
+  }, [canRecognize, getLiveFrameSource, onRecognize, saveRecognizeFrames, stillUrl]);
 
   useImperativeHandle(ref, () => ({ recognizeNow: handleRecognize }), [handleRecognize]);
 
   useEffect(() => {
     autoStateRef.current = initialAutoRecognizeState();
     setAutoPhase('idle');
-  }, [stillUrl, live, autoRecognize]);
+  }, [stillUrl, hasValidFrames, autoRecognize]);
 
   useEffect(() => {
-    if (!autoRecognize || !hasValidFrames) return;
+    if (!autoRecognize || !hasValidFrames || rosterLoading) return;
     const id = window.setInterval(() => {
       if (!autoRecognize) return;
-      let previewVisible = false;
+      let previewVisible: boolean | null;
       if (stillUrl && stillImgRef.current?.naturalWidth) {
         const img = stillImgRef.current;
         previewVisible = detectTeamPreviewAnchors(img, img.naturalWidth, img.naturalHeight);
-      } else if (videoRef.current?.videoWidth) {
-        const video = videoRef.current;
+      } else {
+        const video = getLiveFrameSource();
+        if (!video) return;
         previewVisible = detectTeamPreviewAnchors(video, video.videoWidth, video.videoHeight);
       }
-      const { next, fire } = stepAutoRecognize(autoStateRef.current, previewVisible, busy);
+      if (previewVisible === null) {
+        if (!stillUrl) onLivePreviewObscured();
+        if (!busy) {
+          autoStateRef.current = initialAutoRecognizeState();
+          setAutoPhase('idle');
+        }
+        return;
+      }
+      const { next, fire, previewEnded } = stepAutoRecognize(autoStateRef.current, previewVisible, busy);
       autoStateRef.current = next;
       setAutoPhase(next.phase);
+      if (previewEnded && !stillUrl) onLivePreviewEnded();
       if (fire) handleRecognize(true);
     }, AUTO_RECOGNIZE_TICK_MS);
     return () => window.clearInterval(id);
-  }, [autoRecognize, busy, handleRecognize, hasValidFrames, stillUrl, live]);
+  }, [autoRecognize, busy, getLiveFrameSource, handleRecognize, hasValidFrames, stillUrl, onLivePreviewEnded, onLivePreviewObscured, rosterLoading]);
 
   useEffect(() => {
     const onFs = () => {
@@ -467,17 +566,18 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
 
   const statusLabel = stillUrl && stillReady
     ? '靜態圖'
-    : trackLive && framesOk
+    : framesOk
       ? '擷取中'
-      : trackLive
-        ? '連接中'
-        : '未連接';
-  const statusOn = hasValidFrames || trackLive;
+      : frameStatus === 'interrupted'
+        ? '畫面中斷'
+        : trackLive || connecting
+          ? '連接中'
+          : '未連接';
 
   return (
     <section className="panel panel--capture">
       <header className="capture-bar">
-        <span className={`status-pill ${statusOn ? 'is-on' : ''}`} title={signalMeta || statusLabel}>{statusLabel}</span>
+        <span className={`status-pill ${hasValidFrames ? 'is-on' : ''}`} title={signalMeta || statusLabel}>{statusLabel}</span>
         <span className="capture-result" role="status" title={autoRecognize ? autoRecognizePhaseLabel(autoPhase) : undefined}>
           {busy ? '辨認中…' : statusText}
         </span>
@@ -495,17 +595,23 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
             <div className="capture-toolbar">
               <select
                 value={deviceId}
+                disabled={connecting}
                 onChange={(e) => onDeviceChange(e.target.value)}
                 aria-label="選擇攝影機（優先 GC551／AVerMedia）"
               >
                 <option value="">自動（GC551 → OBS → 預設）</option>
+                {deviceId && !selectedVideo && (
+                  <option value={deviceId}>已選攝影機（目前未列出）</option>
+                )}
                 {devices.map((d) => (
                   <option key={d.deviceId} value={d.deviceId}>
                     {isPreferredCaptureDevice(d.label) ? `★ ${d.label}` : d.label}
                   </option>
                 ))}
               </select>
-              {!live ? (
+              {connecting ? (
+                <button type="button" className="btn btn--ghost" onClick={disconnect}>取消連接</button>
+              ) : !live ? (
                 <button type="button" className="btn btn--ghost" onClick={() => void connect()}>
                   開啟鏡頭
                 </button>
@@ -517,7 +623,6 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
               <button
                 type="button"
                 className="btn btn--ghost"
-                disabled={busy}
                 onClick={() => fileInputRef.current?.click()}
               >
                 載入靜態選隊圖
@@ -525,13 +630,16 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
               <button
                 type="button"
                 className="btn btn--ghost"
-                disabled={busy}
                 onClick={loadFixtureStill}
                 title="循環載入 public/fixtures/team-preview-test-1.jpg～test-4.jpg"
               >
                 載入測試圖
               </button>
             </div>
+
+            {devices.length === 0 && !live && (
+              <p className="capture-signal">按「開啟鏡頭」後，瀏覽器可能要求權限以顯示擷取裝置。</p>
+            )}
 
             {audioDevices.length > 0 ? (
               <div className="capture-toolbar capture-toolbar--audio">
@@ -563,7 +671,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
             {signalMeta && <p className="capture-signal">{signalMeta}</p>}
           </div>
         </details>
-        <button type="button" className="btn btn--primary" disabled={busy || !hasValidFrames} onClick={() => handleRecognize()}>
+        <button type="button" className="btn btn--primary" aria-label="辨認敵方隊伍" disabled={!canRecognize} onClick={() => handleRecognize()}>
           辨認
         </button>
       </header>
@@ -616,7 +724,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
           )}
           {trackLive && !framesOk && !stillUrl && (
             <div className="capture-preview__placeholder">
-              <p>已連接 · 等待畫面…</p>
+              <p>{frameStatus === 'interrupted' ? '擷取畫面中斷，等待恢復…' : '已連接 · 等待畫面…'}</p>
             </div>
           )}
           {hasValidFrames && enemyTeam.map((pokemon, slot) => {
@@ -695,8 +803,15 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
           {fullscreen ? '退出' : '全螢幕'}
         </button>
       </div>
-      {error && <p className="error-text">{error}</p>}
-      {audioStatus && <p className="error-text">{audioStatus}</p>}
+      <div role="status">
+        {error && <p className="error-text">{error}</p>}
+        {frameStatus === 'interrupted' && (
+          <p className="error-text">
+            {stillUrl && stillReady ? '鏡頭暫無畫面，仍可使用目前的靜態圖。' : '擷取畫面中斷，恢復後可再次辨認。'}
+          </p>
+        )}
+        {audioStatus && <p className="error-text">{audioStatus}</p>}
+      </div>
     </section>
   );
 });

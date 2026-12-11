@@ -6,29 +6,46 @@ on:
     # Daily 16:00 UTC = 00:00 HKT (Asia/Hong_Kong)
     - cron: "0 16 * * *"
 
-permissions:
-  contents: write
-  actions: write
+permissions: {}
 
 concurrency:
-  group: build-pokemon-data
-  cancel-in-progress: true
+  group: build-pokemon-data-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
+      - name: Reuse PokéAPI species metadata
+        uses: actions/cache@v5
+        continue-on-error: true
+        with:
+          path: apps/champions/cache/pokeapi-species-v1.json
+          key: champions-pokeapi-species-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: champions-pokeapi-species-v1-
+
       - name: Generate Champions pokemon/moves/meta JSON
         working-directory: apps/champions
         run: node scripts/build-pokemon-data.mjs --usage-only
+
+      - name: Validate Champions release data
+        working-directory: apps/champions
+        run: node scripts/check-data-release.mjs
 
       - name: Refresh hub names index from Champions tables
         run: node scripts/build_names_index.mjs
@@ -37,6 +54,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pokemon-data
+          overwrite: true
           path: |
             apps/champions/data/pokemon.json
             apps/champions/data/moves.json
@@ -46,30 +64,21 @@ jobs:
             apps/champions/public/data/meta.json
             data/names.json
 
-      - name: Commit updated JSON to main
-        id: commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/champions/data/pokemon.json apps/champions/data/moves.json apps/champions/data/meta.json \
-                  apps/champions/public/data/pokemon.json apps/champions/public/data/moves.json apps/champions/public/data/meta.json \
-                  data/names.json
-          if git diff --staged --quiet; then
-            echo "No data changes to commit."
-            echo "committed=false" >> "$GITHUB_OUTPUT"
-          else
-            git commit -m "chore: daily CBD Doubles usage refresh (legal Champions allowlist)"
-            git push origin HEAD:main
-            echo "committed=true" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Publish validated data to main
+        id: publish
+        run: node apps/champions/scripts/publish-usage-data.mjs
 
-      # github-actions[bot] + default GITHUB_TOKEN cannot start `on: push`
-      # workflows. Dispatch Pages so usageUpdatedAt reaches the live site.
+  # Keep dispatch separate so a failed request can be retried after publication.
+  request-pages:
+    needs: build
+    if: needs.build.outputs.published == 'true'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
       - name: Dispatch Deploy GitHub Pages
-        if: steps.commit.outputs.committed == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             await github.rest.actions.createWorkflowDispatch({
               owner: context.repo.owner,

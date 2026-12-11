@@ -10,8 +10,10 @@
     "build": "vite build && tsc -p tsconfig.electron.json",
     "preview": "vite preview",
     "electron:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.electron.json && electron .\"",
-    "electron:build": "VITE_BASE=./ npm run build && electron-builder",
+    "electron:build": "vite build --base ./ && tsc -p tsconfig.electron.json && electron-builder",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test:unit": "node --test scripts/test-battle-lineup.mjs scripts/test-data-refresh.mjs scripts/test-data-release.mjs scripts/test-data-usage-export.mjs scripts/test-preview-card-bands.mjs scripts/test-usage-publication.mjs",
+    "test:browser": "node scripts/run-browser-tests.mjs",
     "build:pokemon-data": "node scripts/build-pokemon-data.mjs",
     "build:pokemon-data:usage": "node scripts/build-pokemon-data.mjs --usage-only",
     "build:pokemon-data:flavor": "node scripts/build-pokemon-data.mjs --flavor-only",
@@ -22,6 +24,15 @@
     "sprites:atlas": "python3 scripts/build-sprite-atlas.py",
     "fetch:cbd": "node scripts/fetch-cbd-templates.mjs --allowlist"
   },
+  "build": {
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ]
+  },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
@@ -31,8 +42,9 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.0",
-    "electron": "^33.2.0",
+    "electron": "45.7.0",
     "electron-builder": "^25.1.8",
+    "puppeteer-core": "24.43.1",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
     "wait-on": "^8.0.1"

@@ -16,6 +16,7 @@
 
 import type { RecognizeResult } from '../types';
 import { grabFrame } from './videoSource';
+import { detectTeamPreviewCards } from './previewAnchors';
 import { findSpecies } from './species';
 import { typeToId, type TypeIconId } from './typeIcons';
 import {
@@ -31,8 +32,7 @@ import {
 } from './roi';
 import {
   cropSheetCell,
-  loadSpriteAtlas,
-  loadSpriteSheetBitmap,
+  loadSpriteAssets,
   type SpriteAtlasEntry,
 } from './spriteSheet';
 
@@ -86,6 +86,21 @@ export const TYPE_MATCH_SECOND_THR = 0.66;
 /** aHash rescue: 已偵測到主屬性時，允許 ham 比 TOP_K 再寬一點把同屬性模板拉回 */
 export const AHASH_TYPE_RESCUE_EXTRA_HAM = 8;
 export const TYPE_ICON_FRACS = [0.36, 0.42, 0.48] as const;
+const RECOGNITION_SLICE_MS = 28;
+
+function recognitionSlice(signal?: AbortSignal): () => Promise<void> | undefined {
+  const scheduler = (globalThis as typeof globalThis & { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  let deadline = performance.now() + RECOGNITION_SLICE_MS;
+  return () => {
+    if (performance.now() < deadline) return undefined;
+    const pause = scheduler?.yield?.() ?? new Promise<void>((resolve) => setTimeout(resolve, 0));
+    return pause.then(() => {
+      signal?.throwIfAborted();
+      deadline = performance.now() + RECOGNITION_SLICE_MS;
+    });
+  };
+}
+
 /** Zero right edge of yellow match crop (type bleed). Yellow ROI geometry unchanged. */
 export const MATCH_CROP_RIGHT_EXCLUDE_FRAC = 0.05;
 
@@ -135,12 +150,13 @@ export interface ThumbTemplate {
   nationalDex: number;
   form?: number;
   formKey?: string;
+  formUncertain?: boolean;
   /** 64×64 aHash 位元字串（僅不透明像素） */
   aHash: string;
-  /** 灰階 float（長度 TEMPLATE_SIZE²），用於 NCC */
-  gray: Float32Array;
-  /** Alpha mask 0/1（sheet 透明／裁切後忽略黑底）；缺省視為全 1 */
-  mask?: Float32Array;
+  /** Offsets of visible pixels in the 64×64 template, in row-major order. */
+  visiblePixels: Uint16Array;
+  /** Grayscale values at those offsets, in the same order. */
+  visibleGray: Float32Array;
   /** 粗 hue hist（HUE_BINS）；透明→黑後計算 */
   hue: Float32Array;
   /** English type ids from pokemon.json / SPECIES_DB（type veto） */
@@ -149,12 +165,16 @@ export interface ThumbTemplate {
   dataUrl?: string;
 }
 
+interface TypeIconRaster {
+  gray: Float32Array;
+  rgb: Float32Array;
+  mask: Float32Array;
+}
+
 interface TypeIconTemplate {
   id: TypeIconId;
-  /** Native PNG (not the 32px warmup) — resize from this like Python LANCZOS. */
   source: HTMLCanvasElement | null;
-  /** Pre-rasterized at multiple sizes lazily */
-  cache: Map<number, { gray: Float32Array; rgb: Float32Array; mask: Float32Array; size: number }>;
+  cache: Map<number, TypeIconRaster>;
 }
 
 /**
@@ -423,20 +443,42 @@ function ncc(a: Float32Array, b: Float32Array, mask?: Float32Array): number {
   return num / den;
 }
 
-/** 正規化 SSD 相似度 ∈ [0,1]（1 = 相同）；可選 mask */
-function ssdSimilarity(a: Float32Array, b: Float32Array, mask?: Float32Array): number {
-  const n = Math.min(a.length, b.length);
-  if (n === 0) return 0;
-  let sum = 0;
+/** Compute NCC and SSD over the same visible pixels without allocating a mask per comparison. */
+function grayscaleScore(query: Float32Array, template: ThumbTemplate): number {
+  const { visiblePixels, visibleGray } = template;
+  let squaredError = 0;
+  let sumQuery = 0;
+  let sumTemplate = 0;
   let count = 0;
-  for (let i = 0; i < n; i++) {
-    if (mask && mask[i] <= 0) continue;
-    const d = (a[i] - b[i]) / 255;
-    sum += d * d;
+  for (let i = 0; i < visiblePixels.length; i++) {
+    const value = query[visiblePixels[i]];
+    if (value <= 12) continue;
+    const gray = visibleGray[i];
+    const difference = (value - gray) / 255;
+    squaredError += difference * difference;
+    sumQuery += value;
+    sumTemplate += gray;
     count++;
   }
-  if (count < 8) return 0;
-  return Math.max(0, 1 - Math.sqrt(sum / count) * 2);
+  if (count < 8) return 0.275; // NCC = 0 (neutral), SSD = 0 for insufficient overlap.
+  const meanQuery = sumQuery / count;
+  const meanTemplate = sumTemplate / count;
+  let covariance = 0;
+  let varianceQuery = 0;
+  let varianceTemplate = 0;
+  for (let i = 0; i < visiblePixels.length; i++) {
+    const value = query[visiblePixels[i]];
+    if (value <= 12) continue;
+    const a = value - meanQuery;
+    const b = visibleGray[i] - meanTemplate;
+    covariance += a * b;
+    varianceQuery += a * a;
+    varianceTemplate += b * b;
+  }
+  const denominator = Math.sqrt(varianceQuery * varianceTemplate);
+  const correlation = denominator < 1e-6 ? 0 : covariance / denominator;
+  const ssd = Math.max(0, 1 - Math.sqrt(squaredError / count) * 2);
+  return ((correlation + 1) / 2) * 0.55 + ssd * 0.25;
 }
 
 function alphaMaskFromImageData(data: ImageData, threshold = 12): Float32Array {
@@ -507,6 +549,7 @@ function thumbFromImageData(
     nationalDex: number;
     form?: number;
     formKey?: string;
+    types?: string[];
   },
 ): ThumbTemplate {
   const resolvedId = canonicalSpeciesId(entry.speciesId, entry.formKey, entry.dexKey) || entry.speciesId;
@@ -516,6 +559,20 @@ function thumbFromImageData(
     SEED_META[entry.speciesId] ??
     entry.speciesId;
   const gray = toGray(imageData);
+  const mask = alphaMaskFromImageData(imageData);
+  let count = 0;
+  for (let pixel = 0; pixel < mask.length; pixel++) {
+    if (mask[pixel] > 0) count++;
+  }
+  const visiblePixels = new Uint16Array(count);
+  const visibleGray = new Float32Array(count);
+  let offset = 0;
+  for (let pixel = 0; pixel < mask.length; pixel++) {
+    if (mask[pixel] <= 0) continue;
+    visiblePixels[offset] = pixel;
+    visibleGray[offset] = gray[pixel];
+    offset++;
+  }
   return {
     speciesId: resolvedId,
     speciesNameZh: zh,
@@ -523,13 +580,13 @@ function thumbFromImageData(
     nationalDex: entry.nationalDex,
     form: entry.form ?? 0,
     formKey: entry.formKey,
-    gray,
+    visiblePixels,
+    visibleGray,
     aHash: averageHashGray(gray),
-    mask: alphaMaskFromImageData(imageData),
     hue: hueHistFromImageData(imageData),
     types: (() => {
       const t = speciesTypeIds(resolvedId);
-      return t.length ? t : speciesTypeIds(entry.speciesId);
+      return t.length ? t : entry.types ?? speciesTypeIds(entry.speciesId);
     })(),
   };
 }
@@ -606,25 +663,32 @@ async function fetchLegacyTemplateFile(file: string): Promise<ImageData | null> 
 }
 
 async function loadTemplatesFromSheet(): Promise<ThumbTemplate[]> {
-  const [atlas, sheet] = await Promise.all([loadSpriteAtlas(), loadSpriteSheetBitmap()]);
-  if (!atlas || !sheet) return [];
+  const assets = await loadSpriteAssets();
+  if (!assets) return [];
+  const { atlas, sheet } = assets;
   const loaded: ThumbTemplate[] = [];
   const seenDex = new Set<string>();
+  const sharedSprites = new Set(atlas.entries.map((entry) => entry.sameSpriteAs).filter(Boolean));
+  const pauseIfNeeded = recognitionSlice();
   for (const entry of atlas.entries) {
-    if (!entry?.speciesId || !entry.dexKey) continue;
+    if (!entry?.speciesId || !entry.dexKey || entry.sameSpriteAs) continue;
     if (seenDex.has(entry.dexKey)) continue;
     seenDex.add(entry.dexKey);
+    const pause = pauseIfNeeded();
+    if (pause) await pause;
     const imageData = imageDataFromSheetCell(sheet, entry);
-    loaded.push(
-      thumbFromImageData(imageData, {
+    loaded.push({
+      ...thumbFromImageData(imageData, {
         speciesId: entry.speciesId,
         speciesNameZh: entry.speciesNameZh,
         dexKey: entry.dexKey,
         nationalDex: entry.nationalDex,
         form: entry.form,
         formKey: entry.formKey,
+        types: entry.types,
       }),
-    );
+      formUncertain: sharedSprites.has(entry.dexKey),
+    });
   }
   // Keep the sheet bitmap cached for card / ally-strip avatars (do not close).
   return loaded;
@@ -654,7 +718,7 @@ export async function loadPreviewThumbTemplates(
   if (!force && PREVIEW_THUMB_TEMPLATES.length > 0) return PREVIEW_THUMB_TEMPLATES;
   if (!force && loadPromise) return loadPromise;
 
-  loadPromise = (async () => {
+  const pending = (async () => {
     let loaded = await loadTemplatesFromSheet();
     if (loaded.length === 0) {
       loaded = await loadLegacyNameTemplates();
@@ -662,11 +726,11 @@ export async function loadPreviewThumbTemplates(
     PREVIEW_THUMB_TEMPLATES = loaded;
     return loaded;
   })();
-
+  loadPromise = pending;
   try {
-    return await loadPromise;
+    return await pending;
   } finally {
-    /* keep loadPromise for reuse */
+    if (loadPromise === pending) loadPromise = null;
   }
 }
 
@@ -704,7 +768,6 @@ async function loadTypeIconTemplates(force = false): Promise<TypeIconTemplate[]>
           ctx.drawImage(src, 0, 0, src.width, src.height, 0, 0, 32, 32);
           const imageData = ctx.getImageData(0, 0, 32, 32);
           t.cache.set(32, {
-            size: 32,
             gray: toGray(imageData),
             rgb: toRgbFloat(imageData),
             mask: alphaMaskFromImageData(imageData, 128),
@@ -720,12 +783,18 @@ async function loadTypeIconTemplates(force = false): Promise<TypeIconTemplate[]>
   return typeIconsPromise;
 }
 
-function typeIconAtSize(t: TypeIconTemplate, size: number): {
-  gray: Float32Array;
-  rgb: Float32Array;
-  mask: Float32Array;
-  size: number;
-} | null {
+function loadRecognitionAssets(signal?: AbortSignal): Promise<[ThumbTemplate[], TypeIconTemplate[]]> {
+  const assets = Promise.all([loadPreviewThumbTemplates(), loadTypeIconTemplates()]);
+  if (!signal) return assets;
+  // The pending loads belong to the shared cache. Cancel only this caller's wait.
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener('abort', onAbort, { once: true });
+    void assets.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
+  });
+}
+
+function typeIconAtSize(t: TypeIconTemplate, size: number): TypeIconRaster | null {
   const hit = t.cache.get(size);
   if (hit) return hit;
   const src = t.source;
@@ -736,11 +805,9 @@ function typeIconAtSize(t: TypeIconTemplate, size: number): {
   const octx = out.getContext('2d', { willReadFrequently: true })!;
   octx.imageSmoothingEnabled = true;
   octx.imageSmoothingQuality = 'high';
-  octx.clearRect(0, 0, size, size);
   octx.drawImage(src, 0, 0, src.width, src.height, 0, 0, size, size);
   const imageData = octx.getImageData(0, 0, size, size);
   const entry = {
-    size,
     gray: toGray(imageData),
     rgb: toRgbFloat(imageData),
     mask: alphaMaskFromImageData(imageData, 128),
@@ -793,6 +860,7 @@ export interface DetectedCardTypes {
   hard: string[];
   soft: string[];
   scores: { id: string; score: number }[];
+  pairedType?: string;
 }
 
 /**
@@ -800,13 +868,16 @@ export interface DetectedCardTypes {
  * low-conf detections are omitted → skip hard veto. Soft ids (score ≥ TYPE_SOFT_THR)
  * may break a near-tie toward the matching species.
  */
-function detectCardTypes(
+async function detectCardTypes(
   src: CanvasRenderingContext2D,
   card: { x: number; y: number; width: number; height: number },
-): DetectedCardTypes {
+  pauseIfNeeded: ReturnType<typeof recognitionSlice>,
+): Promise<DetectedCardTypes> {
   if (TYPE_ICON_TEMPLATES.length === 0) return { hard: [], soft: [], scores: [] };
+  const compact = card.height < TEMPLATE_SIZE;
   const x0 = Math.floor(card.x + card.width * 0.55);
-  const x1 = Math.floor(card.x + card.width * 0.98);
+  // At small sizes the rightmost badge can reach the card edge.
+  const x1 = Math.floor(card.x + card.width * (compact ? 1 : 0.98));
   const y0 = Math.floor(card.y + card.height * 0.04);
   const y1 = Math.floor(card.y + card.height * 0.58);
   const rw = Math.max(1, x1 - x0);
@@ -822,50 +893,59 @@ function detectCardTypes(
   for (const frac of TYPE_ICON_FRACS) {
     let isize = Math.max(16, Math.floor(card.height * frac));
     isize = Math.min(isize, rh - 2, Math.max(16, Math.floor(rw / 2)));
-    const step = Math.max(2, Math.floor(isize / 6));
-    for (const t of TYPE_ICON_TEMPLATES) {
-      const tmpl = typeIconAtSize(t, isize);
-      if (!tmpl) continue;
-      for (let y = 0; y <= rh - isize; y += step) {
-        for (let x = 0; x <= rw - isize; x += step) {
-          // extract patch
-          const gray = new Float32Array(isize * isize);
-          const rgb = new Float32Array(isize * isize * 3);
-          let sum = 0;
-          let rgbSum = 0;
-          let rgbSumSq = 0;
-          const nRgb = isize * isize * 3;
-          for (let py = 0; py < isize; py++) {
-            for (let px = 0; px < isize; px++) {
-              const si = ((y + py) * rw + (x + px)) * 4;
-              const r = region.data[si];
-              const g = region.data[si + 1];
-              const b = region.data[si + 2];
-              const gi = py * isize + px;
-              const gv = 0.299 * r + 0.587 * g + 0.114 * b;
-              gray[gi] = gv;
-              rgb[gi * 3] = r;
-              rgb[gi * 3 + 1] = g;
-              rgb[gi * 3 + 2] = b;
-              sum += gv;
-              rgbSum += r + g + b;
-              rgbSumSq += r * r + g * g + b * b;
-            }
+    const step = compact ? 1 : Math.max(2, Math.floor(isize / 6));
+    if (isize < 1) continue;
+    const rasters = TYPE_ICON_TEMPLATES.flatMap((template) => {
+      const raster = typeIconAtSize(template, isize);
+      return raster ? [{ template, raster, hits: [] as Hit[] }] : [];
+    });
+    const nPix = isize * isize;
+    const nRgb = nPix * 3;
+    const gray = new Float32Array(nPix);
+    const rgb = new Float32Array(nRgb);
+    for (let y = 0; y <= rh - isize; y += step) {
+      const pause = pauseIfNeeded();
+      if (pause) await pause;
+      for (let x = 0; x <= rw - isize; x += step) {
+        // Read and screen each patch once before comparing it with the type rasters.
+        let sum = 0;
+        let rgbSum = 0;
+        let rgbSumSq = 0;
+        for (let py = 0; py < isize; py++) {
+          for (let px = 0; px < isize; px++) {
+            const si = ((y + py) * rw + (x + px)) * 4;
+            const r = region.data[si];
+            const g = region.data[si + 1];
+            const b = region.data[si + 2];
+            const gi = py * isize + px;
+            const gv = 0.299 * r + 0.587 * g + 0.114 * b;
+            gray[gi] = gv;
+            rgb[gi * 3] = r;
+            rgb[gi * 3 + 1] = g;
+            rgb[gi * 3 + 2] = b;
+            sum += gv;
+            rgbSum += r + g + b;
+            rgbSumSq += r * r + g * g + b * b;
           }
-          const mean = sum / (isize * isize);
-          if (mean < 50) continue;
-          // Mirror Python patch.std() on RGB (not gray-only variance).
-          const rgbMean = rgbSum / nRgb;
-          const rgbStd = Math.sqrt(Math.max(0, rgbSumSq / nRgb - rgbMean * rgbMean));
-          if (rgbStd < 18) continue;
+        }
+        if (sum / nPix < 50) continue;
+        // Mirror Python patch.std() on RGB (not gray-only variance).
+        const rgbMean = rgbSum / nRgb;
+        const rgbStd = Math.sqrt(Math.max(0, rgbSumSq / nRgb - rgbMean * rgbMean));
+        if (rgbStd < 18) continue;
+        for (const { template, raster: tmpl, hits: typeHits } of rasters) {
           const gN = nccMaskedGray(gray, tmpl.gray, tmpl.mask);
-          const cN = nccMaskedRgb(rgb, tmpl.rgb, tmpl.mask, isize * isize);
+          const cN = nccMaskedRgb(rgb, tmpl.rgb, tmpl.mask, nPix);
           const sc = 0.35 * gN + 0.65 * cN;
           if (sc >= 0.45) {
-            hits.push({ sc, id: t.id, x, y, sz: isize });
+            typeHits.push({ sc, id: template.id, x, y, sz: isize });
           }
         }
       }
+    }
+    // Retain the original template/position order when scores tie.
+    for (const { hits: typeHits } of rasters) {
+      for (const hit of typeHits) hits.push(hit);
     }
   }
   hits.sort((a, b) => b.sc - a.sc);
@@ -888,6 +968,18 @@ function detectCardTypes(
     picked.push(h);
     if (picked.length >= 2) break;
   }
+  let pairedType: string | undefined;
+  if (compact && picked.length === 2) {
+    const [first, second] = picked;
+    const firstCenter = first.y + first.sz / 2;
+    const secondCenter = second.y + second.sz / 2;
+    if (
+      first.sc >= TYPE_MATCH_SECOND_THR && second.sc >= TYPE_MATCH_THR &&
+      Math.abs(firstCenter - secondCenter) <= Math.min(first.sz, second.sz) / 3
+    ) {
+      pairedType = second.id;
+    }
+  }
   // Pink vs purple icons often NCC-collide. Keep the overlapping other family as 2nd soft.
   if (picked.length === 1) {
     const first = picked[0];
@@ -901,7 +993,8 @@ function detectCardTypes(
   }
   // Hard second gate: only confident type hits. 2nd icon needs a higher
   // score — Ghost vs Poison purple sprites otherwise both pass TYPE_MATCH_THR.
-  const confident = picked.filter((p) => p.sc >= TYPE_MATCH_THR);
+  const primaryThreshold = compact ? TYPE_MATCH_SECOND_THR : TYPE_MATCH_THR;
+  const confident = picked.filter((p) => p.sc >= primaryThreshold);
   const hard: string[] = [];
   if (confident.length > 0) {
     hard.push(confident[0].id);
@@ -916,6 +1009,7 @@ function detectCardTypes(
   return {
     hard,
     soft,
+    pairedType,
     scores: picked.map((p) => ({ id: p.id, score: Number(p.sc.toFixed(4)) })),
   };
 }
@@ -971,12 +1065,16 @@ function suppressCardBackground(data: ImageData): ImageData {
       op[i + 3] = 255;
     }
   }
-  // Zero mostly-dark bottom rows (UI bar)
-  for (let y = height - 1; y >= Math.max(0, height - 12); y--) {
+  // At small input sizes the fixed bar mask reaches into the sprite. Check
+  // original darkness in a proportional strip instead of using removed paint.
+  const compact = height < TEMPLATE_SIZE;
+  const bottomBand = compact ? Math.max(1, Math.round(height * 0.1)) : 12;
+  const barPixels = compact ? px : op;
+  for (let y = height - 1; y >= height - bottomBand; y--) {
     let dark = 0;
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      if (op[i] + op[i + 1] + op[i + 2] < 45) dark++;
+      if (barPixels[i] + barPixels[i + 1] + barPixels[i + 2] < 45) dark++;
     }
     if (dark / width > 0.55) {
       for (let x = 0; x < width; x++) {
@@ -1061,24 +1159,9 @@ function averageHashGray(gray: Float32Array, size = 8): string {
   return vals.map((v) => (v >= avg ? '1' : '0')).join('');
 }
 
-function queryNonblackMask(gray: Float32Array, thr = 12): Float32Array {
-  const out = new Float32Array(gray.length);
-  for (let i = 0; i < gray.length; i++) out[i] = gray[i] > thr ? 1 : 0;
-  return out;
-}
-
-function intersectMask(a?: Float32Array, b?: Float32Array): Float32Array | undefined {
-  if (!a) return b;
-  if (!b) return a;
-  const out = new Float32Array(a.length);
-  for (let i = 0; i < a.length; i++) out[i] = a[i] > 0 && b[i] > 0 ? 1 : 0;
-  return out;
-}
-
-/** Scale+shift gray plane onto TEMPLATE_SIZE canvas (black pad / center-crop). */
-function placeScaledGray(gray: Float32Array, scale: number, dx: number, dy: number): Float32Array | null {
-  const nw = Math.max(1, Math.round(TEMPLATE_SIZE * scale));
-  // Draw via canvas for bilinear resize
+/** Resize once per scale, then crop or pad each shift from that pixel plane. */
+function* iterQueryVariants(gray: Float32Array, compact: boolean): Generator<Float32Array> {
+  yield gray;
   const src = document.createElement('canvas');
   src.width = TEMPLATE_SIZE;
   src.height = TEMPLATE_SIZE;
@@ -1090,47 +1173,52 @@ function placeScaledGray(gray: Float32Array, scale: number, dx: number, dy: numb
     img.data[j + 3] = 255;
   }
   sctx.putImageData(img, 0, 0);
-  const scaled = document.createElement('canvas');
-  scaled.width = nw;
-  scaled.height = nw;
-  const xctx = scaled.getContext('2d')!;
-  xctx.imageSmoothingEnabled = true;
-  xctx.drawImage(src, 0, 0, TEMPLATE_SIZE, TEMPLATE_SIZE, 0, 0, nw, nw);
-  const out = new Float32Array(TEMPLATE_SIZE * TEMPLATE_SIZE);
-  if (nw >= TEMPLATE_SIZE) {
-    let x = Math.floor((nw - TEMPLATE_SIZE) / 2) + dx;
-    let y = Math.floor((nw - TEMPLATE_SIZE) / 2) + dy;
-    x = Math.max(0, Math.min(x, nw - TEMPLATE_SIZE));
-    y = Math.max(0, Math.min(y, nw - TEMPLATE_SIZE));
-    const patch = xctx.getImageData(x, y, TEMPLATE_SIZE, TEMPLATE_SIZE);
-    for (let i = 0, j = 0; j < patch.data.length; i++, j += 4) {
-      out[i] = 0.299 * patch.data[j] + 0.587 * patch.data[j + 1] + 0.114 * patch.data[j + 2];
-    }
-  } else {
-    const ox = Math.floor((TEMPLATE_SIZE - nw) / 2) + dx;
-    const oy = Math.floor((TEMPLATE_SIZE - nw) / 2) + dy;
-    if (ox < 0 || oy < 0 || ox + nw > TEMPLATE_SIZE || oy + nw > TEMPLATE_SIZE) return null;
-    const patch = xctx.getImageData(0, 0, nw, nw);
-    out.fill(0);
-    for (let row = 0; row < nw; row++) {
-      for (let col = 0; col < nw; col++) {
-        const j = (row * nw + col) * 4;
-        const v = 0.299 * patch.data[j] + 0.587 * patch.data[j + 1] + 0.114 * patch.data[j + 2];
-        out[(oy + row) * TEMPLATE_SIZE + (ox + col)] = v;
-      }
-    }
-  }
-  return out;
-}
-
-function* iterQueryVariants(gray0: Float32Array): Generator<Float32Array> {
-  yield gray0;
   for (const sc of MATCH_SCALES) {
+    const size = Math.max(1, Math.round(TEMPLATE_SIZE * sc));
+    const scaled = document.createElement('canvas');
+    scaled.width = size;
+    scaled.height = size;
+    const ctx = scaled.getContext('2d')!;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(src, 0, 0, TEMPLATE_SIZE, TEMPLATE_SIZE, 0, 0, size, size);
+    const pixels = ctx.getImageData(0, 0, size, size).data;
+    const plane = new Float32Array(size * size);
+    for (let i = 0, j = 0; j < pixels.length; i++, j += 4) {
+      plane[i] = 0.299 * pixels[j] + 0.587 * pixels[j + 1] + 0.114 * pixels[j + 2];
+    }
+    const difference = Math.abs(size - TEMPLATE_SIZE);
+    const center = Math.floor(difference / 2);
+    const cropped = size >= TEMPLATE_SIZE;
     for (const dy of MATCH_SHIFTS) {
       for (const dx of MATCH_SHIFTS) {
         if (Math.abs(sc - 1) < 1e-6 && dx === 0 && dy === 0) continue;
-        const g = placeScaledGray(gray0, sc, dx, dy);
-        if (g) yield g;
+        let x = center + dx;
+        let y = center + dy;
+        if (!compact) {
+          if (cropped) {
+            x = Math.max(0, Math.min(difference, x));
+            y = Math.max(0, Math.min(difference, y));
+          } else if (x < 0 || y < 0 || x > difference || y > difference) {
+            continue;
+          }
+        }
+        // Small source images can be a few pixels off-center. Allow clipped
+        // translations with black padding, including at the original scale.
+        const offsetX = cropped ? -x : x;
+        const offsetY = cropped ? -y : y;
+        const sourceX = Math.max(0, -offsetX);
+        const sourceY = Math.max(0, -offsetY);
+        const outputX = Math.max(0, offsetX);
+        const outputY = Math.max(0, offsetY);
+        const copyWidth = Math.min(size - sourceX, TEMPLATE_SIZE - outputX);
+        const copyHeight = Math.min(size - sourceY, TEMPLATE_SIZE - outputY);
+        const result = new Float32Array(TEMPLATE_SIZE * TEMPLATE_SIZE);
+        for (let row = 0; row < copyHeight; row++) {
+          const source = (sourceY + row) * size + sourceX;
+          const target = (outputY + row) * TEMPLATE_SIZE + outputX;
+          result.set(plane.subarray(source, source + copyWidth), target);
+        }
+        yield result;
       }
     }
   }
@@ -1247,13 +1335,16 @@ export interface MatchTemplateResult {
  * 本地比對：aHash prefilter → 多尺度 NCC/SSD/aHash → hue 軟懲罰 → type 硬否決（低信心跳過）→ dynamic margin。
  * mask = 模板 alpha ∩ query 非黑。寧可 null 不要錯種。
  */
-function matchTemplate(
+async function matchTemplate(
   hash: string,
   gray: Float32Array,
   queryHue: Float32Array,
+  pauseIfNeeded: ReturnType<typeof recognitionSlice>,
   detectedTypes: string[] = [],
   softTypes: string[] = [],
-): MatchTemplateResult {
+  compact = false,
+  pairedType?: string,
+): Promise<MatchTemplateResult> {
   if (PREVIEW_THUMB_TEMPLATES.length === 0) {
     const confidence = 0.12 + (hash.split('1').length % 7) * 0.01;
     return {
@@ -1267,24 +1358,23 @@ function matchTemplate(
 
   const cands = ahashPrefilter(hash, PREVIEW_THUMB_TEMPLATES, detectedTypes);
   const ahashIds = new Set(cands.map((t) => t.speciesId));
+  const candidates = cands.map((template) => ({
+    template,
+    hueFactor: histDist(queryHue, template.hue) > HUE_DIST_THR ? HUE_PENALTY : 1,
+  }));
   const bestBySpecies = new Map<
     string,
     { speciesId: string; speciesNameZh: string; confidence: number; types: string[] }
   >();
 
-  for (const g of iterQueryVariants(gray)) {
-    const qMask = queryNonblackMask(g);
+  for (const g of iterQueryVariants(gray, compact)) {
+    const pause = pauseIfNeeded();
+    if (pause) await pause;
     const h = averageHashGray(g);
-    for (const t of cands) {
-      const mask = intersectMask(t.mask, qMask);
-      const nccScore = (ncc(g, t.gray, mask) + 1) / 2;
-      const ssdScore = ssdSimilarity(g, t.gray, mask);
+    for (const { template: t, hueFactor } of candidates) {
       const hashBits = Math.max(h.length, t.aHash.length) || 64;
       const hashScore = Math.max(0, 1 - hamming(h, t.aHash) / (hashBits * 0.35));
-      let confidence = Math.min(1, nccScore * 0.55 + ssdScore * 0.25 + hashScore * 0.2);
-      if (histDist(queryHue, t.hue) > HUE_DIST_THR) {
-        confidence *= HUE_PENALTY;
-      }
+      const confidence = Math.min(1, grayscaleScore(g, t) + hashScore * 0.2) * hueFactor;
       const prev = bestBySpecies.get(t.speciesId);
       if (!prev || confidence > prev.confidence) {
         bestBySpecies.set(t.speciesId, {
@@ -1349,6 +1439,21 @@ function matchTemplate(
     soft = soft.filter((id) => id !== dropped);
   }
 
+  // Independent badges can resolve a close visual race in small captures.
+  // Keep the absolute sprite threshold and full margin between same-type rivals.
+  if (primary && pairedType) {
+    const firstType = primary;
+    const paired = ranked.filter((c) => hasType(c, firstType) && hasType(c, pairedType));
+    const candidate = paired[0];
+    if (candidate && candidate.confidence >= CONFIDENCE_THRESHOLD) {
+      const need = requiredMargin(candidate.confidence);
+      const primaryBest = Math.max(...accepted.map((c) => c.confidence));
+      if (primaryBest - candidate.confidence <= need && candidate.confidence - (paired[1]?.confidence ?? 0) >= need) {
+        accepted = paired;
+      }
+    }
+  }
+
   const debug = {
     topCandidates,
     ahashHit: ahashIds.has('basculegion') || ahashIds.has('basculegionf'),
@@ -1382,7 +1487,7 @@ function matchTemplate(
   const typeHint =
     (primary && hintMatchesTop1(primary) ? primary : undefined) ||
     (!primary ? soft.find((id) => hintMatchesTop1(id)) : undefined);
-  if (typeHint && hintMatchesTop1(typeHint) && top1.confidence >= 0.6) {
+  if (!compact && typeHint && hintMatchesTop1(typeHint) && top1.confidence >= 0.6) {
     need = Math.min(need, 0);
   }
   if (top1.confidence >= CONFIDENCE_THRESHOLD && margin >= need) {
@@ -1448,13 +1553,14 @@ function matchTemplate(
   };
 }
 
-function emptyResults(reasonConfidence = 0): RecognizeResult[] {
+function emptyResults(reasonConfidence = 0, rejectReason?: string): RecognizeResult[] {
   return Array.from({ length: SLOT_COUNT }, (_, slot) => ({
     slot,
     confidence: reasonConfidence,
     speciesId: null,
     speciesNameZh: null,
     species: null,
+    rejectReason,
   }));
 }
 
@@ -1464,9 +1570,17 @@ function emptyResults(reasonConfidence = 0): RecognizeResult[] {
 export async function recognizeEnemyTeamFromCanvas(
   canvas: HTMLCanvasElement,
   tune: RoiFineTune = DEFAULT_FINE_TUNE,
+  signal?: AbortSignal,
 ): Promise<RecognizeResult[]> {
   try {
-    await Promise.all([loadPreviewThumbTemplates(), loadTypeIconTemplates()]);
+    signal?.throwIfAborted();
+    if (!detectTeamPreviewCards(canvas, tune) &&
+        (tune === DEFAULT_FINE_TUNE || !detectTeamPreviewCards(canvas))) {
+      return emptyResults(0, 'not-team-preview');
+    }
+    const [templates] = await loadRecognitionAssets(signal);
+    signal?.throwIfAborted();
+    if (!templates.length) return emptyResults(0, 'no-templates');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx || !canvas.width || !canvas.height) return emptyResults();
 
@@ -1475,18 +1589,23 @@ export async function recognizeEnemyTeamFromCanvas(
     const panelPx = panelToFrameRect(content, panel);
 
     const results: RecognizeResult[] = [];
+    const pauseIfNeeded = recognitionSlice(signal);
     for (let slot = 0; slot < SLOT_COUNT; slot++) {
       try {
         // Recognition crop === overlay yellow: card body height (CARD_GAP_FRAC),
         // then square thumb via thumbRectInSlot (same geometry as thumbCssPercent).
         // Type veto uses full red card body (top-right icons) — panel geometry unchanged.
         const card = cardRect(panelPx, slot);
-        const detected = detectCardTypes(ctx, card);
+        const detected = await detectCardTypes(ctx, card, pauseIfNeeded);
+        signal?.throwIfAborted();
         const detectedTypes = detected.hard;
         const tRect = thumbRectInSlot(card);
         const { imageData, dataUrl, gray, hue } = cropResizeToTemplate(ctx, tRect);
         const hash = averageHashGray(gray);
-        const matched = matchTemplate(hash, gray, hue, detectedTypes, detected.soft);
+        const matched = await matchTemplate(
+          hash, gray, hue, pauseIfNeeded, detectedTypes, detected.soft, tRect.height < TEMPLATE_SIZE, detected.pairedType,
+        );
+        signal?.throwIfAborted();
         let speciesId = canonicalSpeciesId(matched.speciesId);
         let speciesNameZh = matched.speciesNameZh;
         if (speciesId) {
@@ -1503,6 +1622,9 @@ export async function recognizeEnemyTeamFromCanvas(
           speciesId,
           speciesNameZh,
           species: speciesId,
+          formUncertain: !!speciesId && PREVIEW_THUMB_TEMPLATES.some(
+            (template) => template.speciesId === speciesId && template.formUncertain,
+          ),
           thumbnailDataUrl: dataUrl || undefined,
           hash,
           altSpeciesId: matched.altSpeciesId,
@@ -1514,6 +1636,7 @@ export async function recognizeEnemyTeamFromCanvas(
           ahashHit: matched.ahashHit,
         });
       } catch {
+        signal?.throwIfAborted();
         results.push({
           slot,
           confidence: 0,
@@ -1525,6 +1648,7 @@ export async function recognizeEnemyTeamFromCanvas(
     }
     return results;
   } catch {
+    signal?.throwIfAborted();
     return emptyResults();
   }
 }
@@ -1535,12 +1659,15 @@ export async function recognizeEnemyTeamFromCanvas(
 export async function recognizeEnemyTeam(
   video: HTMLVideoElement,
   tune: RoiFineTune = DEFAULT_FINE_TUNE,
+  signal?: AbortSignal,
 ): Promise<RecognizeResult[]> {
   try {
+    signal?.throwIfAborted();
     if (!video.videoWidth) return emptyResults();
     const canvas = grabFrame(video);
-    return recognizeEnemyTeamFromCanvas(canvas, tune);
+    return recognizeEnemyTeamFromCanvas(canvas, tune, signal);
   } catch {
+    signal?.throwIfAborted();
     return emptyResults();
   }
 }

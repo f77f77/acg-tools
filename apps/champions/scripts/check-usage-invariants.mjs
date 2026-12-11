@@ -3,13 +3,11 @@
  * Offline checks for CBD usage sort, Mega forms, items, and Basculegion aliases.
  * Run after `node scripts/build-pokemon-data.mjs --usage-only`.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkDataRelease } from './check-data-release.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const pokemon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pokemon.json'), 'utf8'));
-const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/meta.json'), 'utf8'));
 
 function pct(row) {
   const n = Number.parseFloat(String(row?.usage ?? '').replace(/%/g, ''));
@@ -33,7 +31,7 @@ function check(cond, msg) {
   }
 }
 
-const byId = new Map(pokemon.map((p) => [p.showdownId, p]));
+const { pokemon, meta, byId, atlasByKey } = checkDataRelease(ROOT, check);
 const garchomp = byId.get('garchomp');
 const male = byId.get('basculegion');
 const female = byId.get('basculegionf');
@@ -88,7 +86,22 @@ check(
   !/^m5$/i.test(String(meta.usageSeason || '')),
   `usageSeason is not stale M5/M-B (got ${meta.usageSeason})`,
 );
-check(pokemon.length === 262, `pokemon count 262 (got ${pokemon.length})`);
+if (meta.usageSeason === 'M9') {
+  check(meta.usageRegulation === 'Regulation M-D', 'M9 uses the official Regulation M-D label');
+  const megaForms = {
+    latias: 'latias-mega',
+    latios: 'latios-mega',
+    heatran: 'heatran-mega',
+    tatsugiri: 'tatsugiri-curly-mega',
+    tatsugiridroopy: 'tatsugiri-droopy-mega',
+    tatsugiristretchy: 'tatsugiri-stretchy-mega',
+  };
+  for (const [id, formKey] of Object.entries(megaForms)) {
+    check(byId.get(id)?.forms?.some((form) => form.formKey === formKey), `${id} has the M-D Mega form ${formKey}`);
+  }
+  check(byId.get('greninjabond')?.abilities?.includes('battle-bond'), 'Battle Bond Greninja retains its ability');
+  check(atlasByKey.get('658-1')?.sameSpriteAs === '658', 'Greninja forms share one recognition candidate');
+}
 
 function compactIdent(s) {
   return String(s || '')

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T07:59:35.873Z",
+  "generatedAt": "2026-12-11T10:53:59.524Z",
   "updatedAt": "2026-12-11",
   "usageUpdatedAt": "2026-12-11",
-  "usageSourceLabel": "VGC Doubles (2v2 / 6-pick-4) · Regulation M-F · championsbattledata.com · 更新 2026-12-11",
+  "usageSourceLabel": "VGC Doubles (2v2 / 6-pick-4) · Regulation M-D · championsbattledata.com · 更新 2026-12-11",
   "usageSeason": "M9",
-  "usageRegulation": "Regulation M-F",
+  "usageRegulation": "Regulation M-D",
   "sources": {
     "pokeapi": "https://pokeapi.co/api/v2",
     "cbd": "https://championsbattledata.com/api/pokemon/{showdownId}",
@@ -14,10 +14,10 @@
     "cbdIndex": "https://championsbattledata.com/api/index",
     "allowlist": "data/allowlist.json",
     "legalAllowlist": "data/legal-allowlist.json",
-    "notes": "Classic PokéAPI base stats + nationalDex + forms[] including Mega (not CBD screen-scaled). Move/item usage % from CBD VGC Doubles (2v2 / 6-pick-4) for the latest regulation folder from /api/index (battleDataFolders[0] / dailyDataFolders[0], currently M6 = Regulation M-C). Explicit ?season= on battle URLs (Current matches that folder today; M5 is Regulation M-B). Sorted highest-first; rank-1 gaps filled from newest complete daily snapshot. Locale keys: en / zh-Hant / ja. See assets/CREDITS.md."
+    "notes": "Classic PokéAPI base stats + nationalDex + forms[] including Mega. Move/item names from PokéAPI; VGC Doubles usage from the latest numbered CBD season folder. Rank-1 gaps use the latest complete daily snapshot from the same season. Legal Champions forms via map-legal-allowlist.mjs. See assets/CREDITS.md."
   },
-  "pokemonCount": 262,
-  "movesCount": 626,
-  "allowlistCount": 262,
+  "pokemonCount": 288,
+  "movesCount": 636,
+  "allowlistCount": 288,
   "usageMode": "usage-only"
 }

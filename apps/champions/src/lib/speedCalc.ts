@@ -179,9 +179,15 @@ export function mySpeedPoint(baseSpe: number, enteredSpeed?: number, ev = 0, nat
   return calcStat(baseSpe, 31, ev, 50, natureMult);
 }
 
-/** Tailwind (順風) doubles Speed while the field is up. */
-export function applyTailwind(spe: number, tailwind: boolean): number {
-  return tailwind ? spe * 2 : spe;
+export function isChoiceScarf(item?: string): boolean {
+  const id = item?.toLowerCase().replace(/[\s_-]+/g, '');
+  return id === 'choicescarf' || id === '講究圍巾' || id === '讲究围巾';
+}
+
+/** Combine field and item modifiers before rounding a half point down. */
+export function applySpeedModifiers(spe: number, tailwind: boolean, scarf: boolean): number {
+  const fieldSpeed = tailwind ? spe * 2 : spe;
+  return scarf ? Math.floor(fieldSpeed * 1.5) : fieldSpeed;
 }
 
 export const SPEED_AXIS_MIN = 20;

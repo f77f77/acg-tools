@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PokemonSet } from '../types';
-import { formatSpeciesLabel } from '../lib/species';
+import { formatSpeciesLabel, megaShortLabel } from '../lib/species';
 import {
   SPEED_AXIS_MAX,
   SPEED_AXIS_MAX_TAILWIND,
   SPEED_AXIS_MIN,
-  applyTailwind,
+  applySpeedModifiers,
   enemySpeedBands,
+  isChoiceScarf,
 } from '../lib/speedCalc';
 import { placeSpeedMarkers, speedTickValues } from '../lib/speedAxisLayout';
 import { sheetSpriteDataUrl } from '../lib/spriteSheet';
@@ -20,6 +21,12 @@ interface Props {
   enemyTeam: PokemonSet[];
   selectedAllyIndex: number | null;
   onSelectAlly: (index: number) => void;
+  allyTailwind: boolean;
+  enemyTailwind: boolean;
+  trickRoom: boolean;
+  onAllyTailwindChange: (enabled: boolean) => void;
+  onEnemyTailwindChange: (enabled: boolean) => void;
+  onTrickRoomChange: (enabled: boolean) => void;
 }
 
 function SpeedSprite({ pokemon }: { pokemon: PokemonSet }) {
@@ -41,9 +48,10 @@ function SpeedSprite({ pokemon }: { pokemon: PokemonSet }) {
     : <span aria-hidden="true">{species.slice(0, 2)}</span>;
 }
 
-export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, onSelectAlly }: Props) {
-  const [allyTailwind, setAllyTailwind] = useState(false);
-  const [enemyTailwind, setEnemyTailwind] = useState(false);
+export function SpeedAxis({
+  enemyFocus, myTeam, enemyTeam, selectedAllyIndex, onSelectAlly,
+  allyTailwind, enemyTailwind, trickRoom, onAllyTailwindChange, onEnemyTailwindChange, onTrickRoomChange,
+}: Props) {
   const plot = useRef<HTMLDivElement>(null);
   const [plotWidth, setPlotWidth] = useState(0);
 
@@ -60,18 +68,19 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
   const allies = myTeam.slice(0, 6).flatMap((pokemon, index) => {
     const speed = pokemon.speed ?? 0;
     if (!pokemon.identified || !Number.isFinite(speed) || speed <= 0) return [];
-    return [{ pokemon, index, speed: applyTailwind(speed, allyTailwind) }];
+    const scarf = isChoiceScarf(pokemon.item) && !megaShortLabel(pokemon.formKey ?? '');
+    return [{ pokemon, index, scarf, speed: applySpeedModifiers(speed, allyTailwind, scarf) }];
   });
-  const enemies = enemyTeam.slice(0, 6).map((pokemon, slot) => ({
-    pokemon,
-    slot,
-    bands: pokemon.identified && pokemon.baseStats.spe > 0
+  const enemies = enemyTeam.slice(0, 6).map((pokemon, slot) => {
+    const scarf = enemyFocus.scarfSlot === slot && !megaShortLabel(pokemon.formKey ?? '');
+    const bands = pokemon.identified && pokemon.baseStats.spe > 0
       ? enemySpeedBands(pokemon.baseStats.spe).map((band) => ({
           ...band,
-          value: Math.floor(applyTailwind(band.value, enemyTailwind) * (enemyFocus.scarfSlot === slot ? 1.5 : 1)),
+          value: applySpeedModifiers(band.value, enemyTailwind, scarf),
         }))
-      : [],
-  }));
+      : [];
+    return { pokemon, slot, scarf, bands };
+  });
   const speeds = [...allies.map(({ speed }) => speed), ...enemies.flatMap(({ bands }) => bands.map(({ value }) => value))];
   const min = Math.min(SPEED_AXIS_MIN, ...speeds);
   const defaultMax = allyTailwind || enemyTailwind ? SPEED_AXIS_MAX_TAILWIND : SPEED_AXIS_MAX;
@@ -82,7 +91,7 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
   const selected = allies.find(({ index }) => index === selectedAllyIndex);
 
   function enemyRows(rows: typeof enemies) {
-    return rows.map(({ pokemon, bands, slot }) => {
+    return rows.map(({ pokemon, bands, slot, scarf }) => {
       const label = formatSpeciesLabel(pokemon);
       if (!bands.length) {
         return null;
@@ -91,8 +100,8 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
       const [slow, neutralMin, neutralMax, fast] = bands;
       let comparison = '';
       if (selected) {
-        if (selected.speed < slow.value) comparison = '敵方全段較快';
-        else if (selected.speed > fast.value) comparison = '敵方全段較慢';
+        if (selected.speed < slow.value) comparison = trickRoom ? '敵方全段後手' : '敵方全段較快';
+        else if (selected.speed > fast.value) comparison = trickRoom ? '敵方全段先手' : '敵方全段較慢';
         else if (selected.speed === slow.value || selected.speed === fast.value) comparison = '端點可同速';
         else comparison = '範圍重疊';
       }
@@ -113,7 +122,7 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
             aria-pressed={enemyFocus.pinned === slot}
             onClick={() => enemyFocus.pin(slot)}
             aria-label={`${label}，${details} ${comparison}`}
-            title={`${label} · ${details}`}
+            title={`${label} · ${details}${trickRoom && comparison ? ' · 同優先度招式' : ''}`}
             style={{ left: `${left}%`, width: `${right - left}%` }}
           >
             <span className="speed-chart__endpoint is-min" aria-hidden="true">{slow.value}</span>
@@ -128,7 +137,7 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
             ))}
             <span className="speed-chart__enemy-sprite" aria-hidden="true">
               <SpeedSprite pokemon={pokemon} />
-              {enemyFocus.scarfSlot === slot && <small className="scarf-mark">圍巾</small>}
+              {scarf && <small className="scarf-mark">圍巾</small>}
             </span>
           </button>
         </div>
@@ -139,20 +148,24 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
   return (
     <section className="panel panel--speed">
       <header className="panel__header panel__header--row panel__header--speed">
-        <h2 title="我方實速 · 敵方減速 0 至加速 32">速度軸</h2>
+        <h2 title="同優先度招式比較 · 計入講究圍巾及順風 · 敵方減速 0 至加速 32">速度軸</h2>
         <div className="speed-team">
           <span>我方</span>
           <AllyIconStrip team={myTeam} selectedIndex={selectedAllyIndex} onSelect={onSelectAlly} />
         </div>
-        {selected && <span className="speed-context">{selected.pokemon.species} · {selected.speed}</span>}
+        {selected && <span className="speed-context">{selected.pokemon.species} · {selected.speed}{selected.scarf && '（圍巾）'}</span>}
         <div className="speed-axis__toggles">
-          <label className="speed-axis__tw">
-            <input type="checkbox" checked={allyTailwind} onChange={(e) => setAllyTailwind(e.target.checked)} />
+          <label className="speed-axis__toggle speed-axis__tw">
+            <input type="checkbox" checked={allyTailwind} onChange={(e) => onAllyTailwindChange(e.target.checked)} />
             我方順風{allyTailwind && ' ×2'}
           </label>
-          <label className="speed-axis__tw">
-            <input type="checkbox" checked={enemyTailwind} onChange={(e) => setEnemyTailwind(e.target.checked)} />
+          <label className="speed-axis__toggle speed-axis__tw">
+            <input type="checkbox" checked={enemyTailwind} onChange={(e) => onEnemyTailwindChange(e.target.checked)} />
             敵方順風{enemyTailwind && ' ×2'}
+          </label>
+          <label className="speed-axis__toggle speed-axis__room" title="同優先度招式，速度較低者先手">
+            <input type="checkbox" checked={trickRoom} onChange={(e) => onTrickRoomChange(e.target.checked)} />
+            戲法空間
           </label>
         </div>
       </header>
@@ -165,8 +178,8 @@ export function SpeedAxis({ enemyFocus, myTeam, enemyTeam, selectedAllyIndex, on
           <div className="speed-chart__scale">
             <div className="speed-chart__allies" style={{ height: laneCount * 28 }}>
               {markers.map(({ index: markerIndex, lane }) => {
-                const { pokemon, index, speed } = allies[markerIndex];
-                const label = `${formatSpeciesLabel(pokemon)} · Spe ${speed}`;
+                const { pokemon, index, speed, scarf } = allies[markerIndex];
+                const label = `${formatSpeciesLabel(pokemon)} · Spe ${speed}${scarf ? ' · 講究圍巾' : ''}`;
                 return (
                   <button
                     className="speed-chart__ally"
