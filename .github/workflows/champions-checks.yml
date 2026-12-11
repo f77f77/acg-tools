@@ -45,10 +45,13 @@ jobs:
         env:
           NPM_CI: '1'
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+          npm_config_engine_strict: 'true'
         run: |
           bash scripts/build-pages.sh
           grep -Fq 'src="/acg-tools/champions/assets/' dist/champions/index.html
           grep -Fq 'href="/acg-tools/champions/assets/' dist/champions/index.html
+      - name: Audit build dependencies
+        run: npm audit --audit-level=high
       - name: Validate types, data and logic
         run: |
           npm run typecheck

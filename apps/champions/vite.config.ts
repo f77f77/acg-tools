@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 
-const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8")) as {
+const pkg = JSON.parse(readFileSync(path.resolve(import.meta.dirname, "package.json"), "utf-8")) as {
   version: string;
 };
 
@@ -26,7 +26,7 @@ export default defineConfig(({ command, isPreview }) => {
     },
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "src"),
+        "@": path.resolve(import.meta.dirname, "src"),
       },
     },
     base,
@@ -35,6 +35,8 @@ export default defineConfig(({ command, isPreview }) => {
       strictPort: true,
     },
     build: {
+      // Keep the browser targets used by the original Pages build.
+      target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
       outDir: "dist",
       emptyOutDir: true,
     },

@@ -24,7 +24,7 @@ v0.6: Showdown import applies EVs/natures and `Species-Mega` / mega-stone forms;
 
 ## Quick start
 
-Use Node.js 24 for the desktop and web builds. The Windows package uses Electron 45.7.0. [Electron release schedule](https://releases.electronjs.org/schedule)
+Use Node.js 24.15 or newer within the Node 24 LTS line for desktop and web builds. The Windows package uses Electron 45.7.0. [Electron release schedule](https://releases.electronjs.org/schedule)
 
 ```bash
 npm install
@@ -37,7 +37,7 @@ Build the Windows installer with `npm run electron:build -- --win`. It writes th
 
 ## Verification
 
-Use Node.js 22.18 or newer for the test suites. From this directory, run `npm ci` and set `CHROME_PATH` to the executable for an installed Chrome or Chromium. The commands below show the Windows PowerShell setup.
+Use Node.js 24.15+ or Node.js 22.22.2+ within those LTS lines for the test suites. From this directory, run `npm ci` and set `CHROME_PATH` to the executable for an installed Chrome or Chromium. The commands below show the Windows PowerShell setup.
 
 ```powershell
 $env:CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
