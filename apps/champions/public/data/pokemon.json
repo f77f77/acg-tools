@@ -88674,10 +88674,248 @@
           "cheek-pouch",
           "technician"
         ],
-        "isDefault": true
+        "isDefault": true,
+        "vgcDoublesMoves": [
+          {
+            "id": "followme",
+            "nameEn": "Follow Me",
+            "usage": "84.4%",
+            "rank": 1
+          },
+          {
+            "id": "protect",
+            "nameEn": "Protect",
+            "usage": "78.7%",
+            "rank": 2
+          },
+          {
+            "id": "populationbomb",
+            "nameEn": "Population Bomb",
+            "usage": "58.4%",
+            "rank": 3
+          },
+          {
+            "id": "encore",
+            "nameEn": "Encore",
+            "usage": "29.2%",
+            "rank": 4
+          },
+          {
+            "id": "beatup",
+            "nameEn": "Beat Up",
+            "usage": "28%",
+            "rank": 5
+          },
+          {
+            "id": "superfang",
+            "nameEn": "Super Fang",
+            "usage": "26.6%",
+            "rank": 6
+          }
+        ],
+        "vgcDoublesItems": [
+          {
+            "id": "wide-lens",
+            "nameEn": "Wide Lens",
+            "usage": "48.3%",
+            "rank": 1,
+            "nameZh": "廣角鏡"
+          },
+          {
+            "id": "chople-berry",
+            "nameEn": "Chople Berry",
+            "usage": "19.3%",
+            "rank": 2,
+            "nameZh": "蓮蒲果"
+          },
+          {
+            "id": "focus-sash",
+            "nameEn": "Focus Sash",
+            "usage": "16%",
+            "rank": 3,
+            "nameZh": "氣勢披帶"
+          },
+          {
+            "id": "sitrus-berry",
+            "nameEn": "Sitrus Berry",
+            "usage": "6.5%",
+            "rank": 4,
+            "nameZh": "文柚果"
+          },
+          {
+            "id": "rocky-helmet",
+            "nameEn": "Rocky Helmet",
+            "usage": "2.2%",
+            "rank": 5,
+            "nameZh": "凸凸頭盔"
+          },
+          {
+            "id": "kings-rock",
+            "nameEn": "King's Rock",
+            "usage": "2.1%",
+            "rank": 6,
+            "nameZh": "王者之證"
+          },
+          {
+            "id": "bright-powder",
+            "nameEn": "Bright Powder",
+            "usage": "0.9%",
+            "rank": 7,
+            "nameZh": "光粉"
+          },
+          {
+            "id": "silk-scarf",
+            "nameEn": "Silk Scarf",
+            "usage": "0.7%",
+            "rank": 8,
+            "nameZh": "絲綢圍巾"
+          },
+          {
+            "id": "choice-scarf",
+            "nameEn": "Choice Scarf",
+            "usage": "0.7%",
+            "rank": 9,
+            "nameZh": "講究圍巾"
+          },
+          {
+            "id": "leftovers",
+            "nameEn": "Leftovers",
+            "usage": "0.5%",
+            "rank": 10,
+            "nameZh": "吃剩的東西"
+          }
+        ],
+        "vgcDoublesMeta": {
+          "source": "championsbattledata.com",
+          "format": "Doubles",
+          "season": "M9",
+          "regulation": "Regulation M-D",
+          "battleSource": "pokemon_champions_assets/battle_data/M9/11_12_2026/Doubles/Maushold-Four.csv",
+          "usageSnapshot": "11_12_2026",
+          "label": "VGC Doubles (2v2 / 6-pick-4) · Regulation M-D · championsbattledata.com · 更新 2026-12-11"
+        }
       }
     ],
-    "championsId": "0925-001"
+    "championsId": "0925-001",
+    "vgcDoublesMoves": [
+      {
+        "id": "followme",
+        "nameEn": "Follow Me",
+        "usage": "84.4%",
+        "rank": 1
+      },
+      {
+        "id": "protect",
+        "nameEn": "Protect",
+        "usage": "78.7%",
+        "rank": 2
+      },
+      {
+        "id": "populationbomb",
+        "nameEn": "Population Bomb",
+        "usage": "58.4%",
+        "rank": 3
+      },
+      {
+        "id": "encore",
+        "nameEn": "Encore",
+        "usage": "29.2%",
+        "rank": 4
+      },
+      {
+        "id": "beatup",
+        "nameEn": "Beat Up",
+        "usage": "28%",
+        "rank": 5
+      },
+      {
+        "id": "superfang",
+        "nameEn": "Super Fang",
+        "usage": "26.6%",
+        "rank": 6
+      }
+    ],
+    "vgcDoublesItems": [
+      {
+        "id": "wide-lens",
+        "nameEn": "Wide Lens",
+        "usage": "48.3%",
+        "rank": 1,
+        "nameZh": "廣角鏡"
+      },
+      {
+        "id": "chople-berry",
+        "nameEn": "Chople Berry",
+        "usage": "19.3%",
+        "rank": 2,
+        "nameZh": "蓮蒲果"
+      },
+      {
+        "id": "focus-sash",
+        "nameEn": "Focus Sash",
+        "usage": "16%",
+        "rank": 3,
+        "nameZh": "氣勢披帶"
+      },
+      {
+        "id": "sitrus-berry",
+        "nameEn": "Sitrus Berry",
+        "usage": "6.5%",
+        "rank": 4,
+        "nameZh": "文柚果"
+      },
+      {
+        "id": "rocky-helmet",
+        "nameEn": "Rocky Helmet",
+        "usage": "2.2%",
+        "rank": 5,
+        "nameZh": "凸凸頭盔"
+      },
+      {
+        "id": "kings-rock",
+        "nameEn": "King's Rock",
+        "usage": "2.1%",
+        "rank": 6,
+        "nameZh": "王者之證"
+      },
+      {
+        "id": "bright-powder",
+        "nameEn": "Bright Powder",
+        "usage": "0.9%",
+        "rank": 7,
+        "nameZh": "光粉"
+      },
+      {
+        "id": "silk-scarf",
+        "nameEn": "Silk Scarf",
+        "usage": "0.7%",
+        "rank": 8,
+        "nameZh": "絲綢圍巾"
+      },
+      {
+        "id": "choice-scarf",
+        "nameEn": "Choice Scarf",
+        "usage": "0.7%",
+        "rank": 9,
+        "nameZh": "講究圍巾"
+      },
+      {
+        "id": "leftovers",
+        "nameEn": "Leftovers",
+        "usage": "0.5%",
+        "rank": 10,
+        "nameZh": "吃剩的東西"
+      }
+    ],
+    "vgcDoublesMeta": {
+      "source": "championsbattledata.com",
+      "format": "Doubles",
+      "season": "M9",
+      "regulation": "Regulation M-D",
+      "battleSource": "pokemon_champions_assets/battle_data/M9/11_12_2026/Doubles/Maushold-Four.csv",
+      "usageSnapshot": "11_12_2026",
+      "label": "VGC Doubles (2v2 / 6-pick-4) · Regulation M-D · championsbattledata.com · 更新 2026-12-11"
+    }
   },
   {
     "showdownId": "arboliva",
