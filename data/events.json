@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -220,50 +220,6 @@
       "sample": false
     },
     {
-      "id": "57b3856797bc8dc2",
-      "title": "劇場版 來自深淵：覺醒的神秘",
-      "status": "已完結",
-      "notionStatus": "進行中",
-      "category": "電影",
-      "ips": [
-        "來自深淵"
-      ],
-      "date": "2026-12-03",
-      "endDate": "2026-12-03",
-      "timeNote": "2026-12-07 核實（KinoHK）：今日仍多院有場（約 $60–$110）。特典場 A 已完並改封存；特典場 B（12/12–13，今日 12:00 預售）已另開獨立列，上午核實時尚未開售，KinoHK 12/12–13 仍未見 B 場。",
-      "place": "今日場次見 MCL、百老匯、英皇、YOHO 等。發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BB%8A%E6%97%A5%E5%A0%B4%E6%AC%A1%E8%A6%8B%20MCL%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%E3%80%81%E8%8B%B1%E7%9A%87%E3%80%81YOHO%20%E7%AD%89%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
-      "price": "公映場約 $60–$110；特典場 A 劃一 $115；特典場 B（MCL）劃一 $125",
-      "ticketUrl": "https://m.wmoov.com/movie/showtimes/74350",
-      "ticketNote": "院線／wmoov。特典場 A 已開售、特典場 B 12/7 12:00 預售，見獨立列。",
-      "source": "https://acgevent.com/archives/40059",
-      "notes": "2026-11-12 核實：Muse HK shop 已開售前賣券套票組 HK$110（換票證 1 張＋特製主視覺 PVC 小卡；每人限 4 套；11 月中下旬起配送；不適用特典場）。wmoov 現時未見專頁／場次。特典場資訊仍待公布。…",
-      "featured": false,
-      "verifiedAt": "2026-12-07",
-      "sample": false
-    },
-    {
-      "id": "15332904557f04a9",
-      "title": "少女與戰車 最終章 ～第5話～（香港上映）",
-      "status": "已完結",
-      "notionStatus": "進行中",
-      "category": "電影",
-      "ips": [],
-      "date": "2026-12-03",
-      "endDate": "2026-12-03",
-      "timeNote": "2026-12-07 核實（KinoHK）：今日續大場（約 14 院），含 CGV D2 Place 20:15 $50 InStock，以及 4DX／MX4D。場次見 12/8 同樣多院。入場特典維持 2D「決戰開始」／MX4D「跨越雙壁」／4DX「關鍵一勝」香港版 A3 海報。另有影藝 MegaBox／青衣城以「短片」面目另列之 $40 場。",
-      "place": "今日場次見百老匯、MCL、影藝、Candy Park、CGV D2 Place 等。發行：新映影片",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BB%8A%E6%97%A5%E5%A0%B4%E6%AC%A1%E8%A6%8B%E7%99%BE%E8%80%81%E5%8C%AF%E3%80%81MCL%E3%80%81%E5%BD%B1%E8%97%9D%E3%80%81Candy%20Park%E3%80%81CGV%20D2%20Place%20%E7%AD%89%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
-      "price": "2D 約 $40–$110；4DX 約 $150–$170；MX4D 約 $145–$155。入場特典：2D「決戰開始」／MX4D「跨越雙壁」／4DX「關鍵一勝」香港版 A3 海報（限量、先到先得；只限正場，不適用優惠／換票證）",
-      "ticketUrl": "https://m.wmoov.com/movie/showtimes/74196",
-      "ticketNote": "已開售；今日為公映日",
-      "source": "https://wmoov.com/movie/details/74196",
-      "notes": "2026-11-04 新建；發行新映影片；日語；約55分鐘；2D／4DX／MX4D。日本 2026-10-09 上映。2026-11-12 核實：wmoov showtimes/74196 仍無場次；片長／級別仍待定。 2026-11-1…",
-      "featured": false,
-      "verifiedAt": "2026-12-07",
-      "sample": false
-    },
-    {
       "id": "ec68e150b176d797",
       "title": "SUNRISEPOP《藥師少女的獨語》期間限定店 @ C.T.A by GOK SIK",
       "status": "進行中",
@@ -335,7 +291,7 @@
       "ips": [],
       "date": "2026-12-06",
       "endDate": "2026-12-13",
-      "timeNote": "Set A（12/6）已過。Set B 12/13 於 2026-12-07 核實（KinoHK 角色海報 B 頁）：百老匯 B+ MOKO 12:00 $120 少量（昨日曾標滿座，座位或有釋出）；MOViE MOViE 太古城 20:15 $120 有飛。MCL AIRSIDE／德福、星達 the sky、影藝 MegaBox 本輪該頁未列出（昨日 AIRSIDE／the sky 滿座、MegaBox 極小），以院線為準。\n2026-12-08 核實：Set B 12/13 MCL 官網 AIRSIDE 14:55、德福 16:00 均 $120、剩餘 0%（滿座）。KinoHK 角色海報 B 頁：百老匯 B+ MOKO 12:00 $120 少量；MOViE MOViE 太古城 20:15 $120 未標少量。星達 the sky 13:00、影藝 MegaBox 13:00 本輪未列出，未能確認餘位。",
+      "timeNote": "Set A（12/6）已過。Set B 12/13 於 2026-12-07 核實（KinoHK 角色海報 B 頁）：百老匯 B+ MOKO 12:00 $120 少量（昨日曾標滿座，座位或有釋出）；MOViE MOViE 太古城 20:15 $120 有飛。MCL AIRSIDE／德福、星達 the sky、影藝 MegaBox 本輪該頁未列出（昨日 AIRSIDE／the sky 滿座、MegaBox 極小），以院線為準。\n2026-12-08 核實：Set B 12/13 MCL 官網 AIRSIDE 14:55、德福 16:00 均 $120、剩餘 0%（滿座）。KinoHK 角色海報 B 頁：百老匯 B+ MOKO 12:00 $120 少量；MOViE MOViE 太古城 20:15 $120 未標少量。星達 the sky 13:00、影藝 MegaBox 13:00 本輪未列出，未能確認餘位。\n2026-12-11 核實：百老匯官頁（movie/1651）Set B 12/13 B+ MOKO 12:00 餘 10/140、太古城 20:15 餘 23/119。KinoHK：MCL AIRSIDE 14:55、德福 16:00 仍標滿座。星達 the sky、影藝 MegaBox 本輪 KinoHK 仍未列出。",
       "place": "Set A 12/6：MCL 德福、K11 Art House、星達 StagE、百老匯 GALA、百老匯 B+ apm、影藝 MegaBox。Set B 12/13：MCL AIRSIDE、MCL 德福、星達 the sky、百老匯 B+ MOKO、百老匯 MOViE MOViE 太古城、影藝 MegaBox。發行：新映影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Set%20A%2012%2F6%EF%BC%9AMCL%20%E5%BE%B7%E7%A6%8F%E3%80%81K11%20Art%20House%E3%80%81%E6%98%9F%E9%81%94%20StagE%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20B%2B%20apm%E3%80%81%E5%BD%B1%E8%97%9D%20MegaBox%E3%80%82Set%20B%2012%2F13%EF%BC%9AMCL%20AIRSIDE%E3%80%81MCL%20%E5%BE%B7%E7%A6%8F%E3%80%81%E6%98%9F%E9%81%94%20the%20sky%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20B%2B%20MOKO%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20MOViE%20MOViE%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81%E5%BD%B1%E8%97%9D%20MegaBox%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
       "price": "多數場次劃一 $120；wmoov 現列星達 StagE（12/6）$75、the sky（12/13）$90，以院線為準",
@@ -344,7 +300,7 @@
       "source": "https://acgevent.com/archives/40519",
       "notes": "2026-12-01 補建（特典場另開獨立列）。新映約 11/25 公布，ACGEvent 11/25 轉載，MCL Instagram 亦有場次詳情。特典為特殊印刷 A3 角色海報一套 3 張。 Set A（12/6 日）：MCL 德福…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -373,7 +329,7 @@
     {
       "id": "085a4a9936a46c7e",
       "title": "劇場版 百變小櫻之再見MAGIC咭（首次香港戲院上映）",
-      "status": "進行中",
+      "status": "已完結",
       "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
@@ -399,17 +355,17 @@
       "category": "電影",
       "ips": [],
       "date": "2026-12-10",
-      "endDate": "2026-12-11",
-      "timeNote": "2026-12-10 核實（amccinemas 獨立片名「完美解決特典場」）：12/10（四）太古城 14:20 $100、元朗 YOHO 18:45 $100、apm 4DX 14:40 $170；12/11（五）太古城 14:25 $100、元朗 YOHO 18:50 $100、apm 4DX 14:40 $170。共 6 場、3 間戲院。",
-      "place": "MOViE MOViE Cityplaza 太古城、MY CINEMA YOHO MALL 元朗、B+ cinema apm 觀塘 4DX。發行：新映影片",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81MY%20CINEMA%20YOHO%20MALL%20%E5%85%83%E6%9C%97%E3%80%81B%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%204DX%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
+      "endDate": "2026-12-13",
+      "timeNote": "2026-12-10 核實（amccinemas 獨立片名「完美解決特典場」）：12/10（四）太古城 14:20 $100、元朗 YOHO 18:45 $100、apm 4DX 14:40 $170；12/11（五）太古城 14:25 $100、元朗 YOHO 18:50 $100、apm 4DX 14:40 $170。共 6 場、3 間戲院。\n2026-12-11 核實（amccinemas）：今日 12/11 太古城 14:25、YOHO 18:50、apm 4DX 14:40 仍列出；另新增 12/13（日）元朗 YOHO 18:30 $100、B+ cinema MOKO 19:00 $100。檔期延至 12/13，維持進行中。",
+      "place": "MOViE MOViE Cityplaza 太古城、MY CINEMA YOHO MALL 元朗、B+ cinema apm 觀塘 4DX、12/13 加場：MY CINEMA YOHO MALL、B+ cinema MOKO。發行：新映影片",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81MY%20CINEMA%20YOHO%20MALL%20%E5%85%83%E6%9C%97%E3%80%81B%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%204DX%E3%80%8112%2F13%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMY%20CINEMA%20YOHO%20MALL%E3%80%81B%2B%20cinema%20MOKO%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
       "price": "HK$100（太古城、YOHO）；apm 4DX HK$170",
       "ticketUrl": "",
       "ticketNote": "",
       "source": "https://amccinemas.com.hk/zh/電影/電影-名偵探光之美少女-不可思議庭園與2人的秘密-完美解決特典場/",
       "notes": "2026-12-10 新建（特典場另開獨立列）。amccinemas 有獨立片名《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場，列出 12/10–12/11 共 6 場。ACGEvent 2026-11-12（更新 1…",
       "featured": false,
-      "verifiedAt": "2026-12-10",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -424,16 +380,16 @@
       ],
       "date": "2026-12-10",
       "endDate": "2026-12-14",
-      "timeNote": "IMAX 最後決戰特典場，劃一 $170。2026-12-08 核實（MCL 官網）：12/10 19:10 剩約 4%、12/11 19:10 剩約 4%、12/12 16:00 剩約 2%、12/13 16:00 剩約 10%、12/14 19:10 剩約 21%。",
+      "timeNote": "IMAX 最後決戰特典場，劃一 $170。2026-12-08 核實（MCL 官網）：12/10 19:10 剩約 4%、12/11 19:10 剩約 4%、12/12 16:00 剩約 2%、12/13 16:00 剩約 10%、12/14 19:10 剩約 21%。\n2026-12-11 核實（KinoHK K11 Art House）：12/11 19:10、12/12 16:00、12/13 16:00 均標滿座。12/14 19:10 本輪未見分頁，未再核實。",
       "place": "K11 Art House IMAX：12/10 19:10、12/11 19:10、12/12 16:00、12/13 16:00、12/14 19:10。發行：洲立影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=K11%20Art%20House%20IMAX%EF%BC%9A12%2F10%2019%3A10%E3%80%8112%2F11%2019%3A10%E3%80%8112%2F12%2016%3A00%E3%80%8112%2F13%2016%3A00%E3%80%8112%2F14%2019%3A10%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%B4%B2%E7%AB%8B%E5%BD%B1%E7%89%87",
-      "price": "劃一 $170。特典內容未能在官方頁直接核實",
+      "price": "劃一 $170。特典：王者基多拉 A3 幻彩特殊印刷海報 × 1、「熱射線」A4 幻彩卡 × 1（洲立影片 FB 公布；入場憑票領取全套）",
       "ticketUrl": "",
       "ticketNote": "",
       "source": "",
       "notes": "2026-12-08 新建（特典場另開獨立列）。MCL 即日上映列表有獨立片名「《哥斯拉-0.0》IMAX最後決戰特典場」，全部在 K11 Art House IMAX。特典內容未能在官方頁直接核實。正片見原列：哥斯拉-0.0。 2026…",
       "featured": false,
-      "verifiedAt": "2026-12-10",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -460,8 +416,8 @@
     {
       "id": "49a5534eab3a3838",
       "title": "特典場｜《哥斯拉-0.0／C》黑白版特典場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [
         "哥斯拉",
@@ -469,7 +425,7 @@
       ],
       "date": "2026-12-11",
       "endDate": "2026-12-15",
-      "timeNote": "黑白版特典場，劃一 $120。2026-12-08 核實（MCL 官網）：12/11 K11 21:45 剩約 31%、12/12 MOVIE TOWN 14:00 剩約 67%、12/13 AIRSIDE LUXE 17:00 剩約 77%、12/14 德福 19:30 剩約 65%、12/15 THE ONE 20:45 剩約 76%。",
+      "timeNote": "黑白版特典場，劃一 $120。2026-12-08 核實（MCL 官網）：12/11 K11 21:45 剩約 31%、12/12 MOVIE TOWN 14:00 剩約 67%、12/13 AIRSIDE LUXE 17:00 剩約 77%、12/14 德福 19:30 剩約 65%、12/15 THE ONE 20:45 剩約 76%。\n2026-12-11 核實（KinoHK）：今日首場 12/11 K11 Art House 21:45 $120 特典場，未標少量／滿座；12/12 MOVIE TOWN 14:00、12/13 AIRSIDE 17:00 仍列出，未標少量／滿座。MCL 選座頁獨立片名「《哥斯拉-0.0／C》黑白版特典場」。今日開始，即將開始改進行中。",
       "place": "MCL：12/11 K11 Art House 21:45、12/12 MOVIE TOWN 14:00、12/13 AIRSIDE LUXE 17:00、12/14 德福 19:30、12/15 THE ONE 20:45。發行：洲立影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%EF%BC%9A12%2F11%20K11%20Art%20House%2021%3A45%E3%80%8112%2F12%20MOVIE%20TOWN%2014%3A00%E3%80%8112%2F13%20AIRSIDE%20LUXE%2017%3A00%E3%80%8112%2F14%20%E5%BE%B7%E7%A6%8F%2019%3A30%E3%80%8112%2F15%20THE%20ONE%2020%3A45%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%B4%B2%E7%AB%8B%E5%BD%B1%E7%89%87",
       "price": "劃一 $120。特典：「黑暗巨獸」A4 閃鑽卡 1 張（哥斯拉款／王者基多拉款，隨機派發），入場憑票領取，數量有限",
@@ -478,7 +434,7 @@
       "source": "https://www.telford-plaza.com/tch/cinema/16547",
       "notes": "2026-12-08 新建（特典場另開獨立列）。MCL 即日上映列表有獨立片名「《哥斯拉-0.0／C》黑白版特典場」；德福廣場戲院頁寫明購票 1 張入場憑票獲贈「黑暗巨獸」A4 閃鑽卡（洲立影片發行及 MCL）。正片見原列：哥斯拉-0.0…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -563,7 +519,7 @@
       ],
       "date": "2026-12-12",
       "endDate": "2026-12-13",
-      "timeNote": "特典場 B。12/7（一）12:00 起預售。2026-12-08 核實：已開售。MCL 12/12 德福 17:40 $125（剩約 60%）、12/13 K11 Art House 13:45 $125（剩約 67%）；百老匯 12/12 GALA 14:05 $125（餘 188/202）；英皇 12/12 荃新天地 20:10、12/13 圍方 20:10，$135，均標少量。",
+      "timeNote": "特典場 B。12/7（一）12:00 起預售。2026-12-08 核實：已開售。MCL 12/12 德福 17:40 $125（剩約 60%）、12/13 K11 Art House 13:45 $125（剩約 67%）；百老匯 12/12 GALA 14:05 $125（餘 188/202）；英皇 12/12 荃新天地 20:10、12/13 圍方 20:10，$135，均標少量。\n2026-12-11 核實：百老匯官頁（movie/1653）12/12 GALA 14:05 $125 餘 42/202（12/08 為 188/202，明顯減少）。KinoHK：12/12 MCL 德福 17:40、12/13 K11 13:45 仍列出，未標少量／滿座；英皇 12/12 荃新天地 20:10、12/13 圍方 20:10 仍列出。",
       "place": "12/12：MCL 德福 17:40、百老匯 GALA 14:05、英皇荃灣荃新天地 20:10。12/13：MCL K11 Art House 13:45、英皇圍方 20:10。澳門場不入表。發行：木棉花香港",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F12%EF%BC%9AMCL%20%E5%BE%B7%E7%A6%8F%2017%3A40%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%2014%3A05%E3%80%81%E8%8B%B1%E7%9A%87%E8%8D%83%E7%81%A3%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%2020%3A10%E3%80%8212%2F13%EF%BC%9AMCL%20K11%20Art%20House%2013%3A45%E3%80%81%E8%8B%B1%E7%9A%87%E5%9C%8D%E6%96%B9%2020%3A10%E3%80%82%E6%BE%B3%E9%96%80%E5%A0%B4%E4%B8%8D%E5%85%A5%E8%A1%A8%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "MCL／百老匯 $125；英皇 $135（KinoHK）。特典：複製原畫明信片一套（5 款，約 14.8×10 cm）。",
@@ -572,7 +528,31 @@
       "source": "https://anihk.com/news/made-in-abyss-awakening-mystery-taiwan-hong-kong-replica-art-screenings",
       "notes": "2026-12-02 新建（特典場另開獨立列）。ANIHK（12/1）據 MCL 公布特典場 B：12/12 德福 17:40、12/13 K11 13:45，劃一 $125，特典為香港場「複製原畫明信片」一套 5 款。英皇戲院（@emp…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-11",
+      "sample": false
+    },
+    {
+      "id": "058bdb9cfec84017",
+      "title": "特典場｜《哥斯拉-0.0》豪華特典場",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [
+        "哥斯拉",
+        "特攝"
+      ],
+      "date": "2026-12-12",
+      "endDate": "2026-12-13",
+      "timeNote": "豪華特典場加開場次：12/12（六）MCL AIRSIDE 12:40、12/13（日）MCL AIRSIDE 12:15，劃一 $150。2026-12-11 核實（KinoHK／MCL 選座頁）：兩場仍列出，未標少量／滿座。MCL 選座頁獨立片名「《哥斯拉-0.0》豪華特典場」，日期分頁為 12/12、13/12。",
+      "place": "MCL AIRSIDE 戲院（啟德）：12/12 12:40、12/13 12:15。發行：洲立影片",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20AIRSIDE%20%E6%88%B2%E9%99%A2%EF%BC%88%E5%95%9F%E5%BE%B7%EF%BC%89%EF%BC%9A12%2F12%2012%3A40%E3%80%8112%2F13%2012%3A15%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%B4%B2%E7%AB%8B%E5%BD%B1%E7%89%87",
+      "price": "劃一 $150。同名特典場 12/5–12/6 批次特典：A3海報珍藏環保袋、哥斯拉亞加力立牌、磁吸迷你燈箱各 1（洲立 IG 2026-11-27）；12/12–12/13 呢批未見另行公布特典，未能確認是否相同。",
+      "ticketUrl": "",
+      "ticketNote": "MCL 網上購票",
+      "source": "https://www.mclcinema.com/MCLSelectSeat.aspx?visLang=1&ci=022&si=49077",
+      "notes": "2026-12-11 新建（特典場另開獨立列）。此前看板未收錄。首批豪華特典場為 12/5 MCL AIRSIDE 13:10、12/6 MCL THE ONE 16:40，已過。12/12–12/13 AIRSIDE 兩場係同名加開，屬…",
+      "featured": false,
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -584,7 +564,7 @@
       "ips": [],
       "date": "2026-12-12",
       "endDate": "2026-12-13",
-      "timeNote": "優先特典場 12/12（六）及 12/13（日）。2026-12-07 核實（KinoHK）：MCL 德福 13:00 $120 已滿座（昨日座位未知）；百老匯 GALA 19:35 $120 現仍列出、未標滿座（昨日 wmoov 曾標滿座後一度唔見，以院線為準）；英皇圍方 19:30 $130 現仍列出（昨日 wmoov 已標滿座，以院線為準）。星達 the sky 14:20 本輪 KinoHK 未列出（昨日 wmoov 已標滿座）。官方確認德福場送「蒼穹繁星」A3 海報；其他院線特典領取以院線為準。\n2026-12-08 核實：百老匯官頁（movie/1674）GALA 19:35 $120，餘 71/191。KinoHK：英皇圍方 19:30 $130 仍列出、未標少量／滿座；GALA 19:35 $120 仍列出。MCL 德福 13:00、星達 the sky 14:20 本輪 KinoHK 未列出（MCL 即日上映列表亦無優先特典場獨立項；昨日德福已滿座、the sky 昨日 wmoov 滿座），未能確認是否仍有票。\n2026-12-10 核實（amccinemas）：12/12 GALA 朗豪坊 19:35 $120（頁面標 63%）；12/12 英皇大圍圍方 19:30 $130（頁面標 100%）。12/13（日）加場：百老匯 GALA 朗豪坊 19:35 $120（62%）；英皇荃灣荃新天地 19:35 $130（96%）。頁面百分比未註明係剩餘定已售，不作滿座判定。",
+      "timeNote": "優先特典場 12/12（六）及 12/13（日）。2026-12-07 核實（KinoHK）：MCL 德福 13:00 $120 已滿座（昨日座位未知）；百老匯 GALA 19:35 $120 現仍列出、未標滿座（昨日 wmoov 曾標滿座後一度唔見，以院線為準）；英皇圍方 19:30 $130 現仍列出（昨日 wmoov 已標滿座，以院線為準）。星達 the sky 14:20 本輪 KinoHK 未列出（昨日 wmoov 已標滿座）。官方確認德福場送「蒼穹繁星」A3 海報；其他院線特典領取以院線為準。\n2026-12-08 核實：百老匯官頁（movie/1674）GALA 19:35 $120，餘 71/191。KinoHK：英皇圍方 19:30 $130 仍列出、未標少量／滿座；GALA 19:35 $120 仍列出。MCL 德福 13:00、星達 the sky 14:20 本輪 KinoHK 未列出（MCL 即日上映列表亦無優先特典場獨立項；昨日德福已滿座、the sky 昨日 wmoov 滿座），未能確認是否仍有票。\n2026-12-10 核實（amccinemas）：12/12 GALA 朗豪坊 19:35 $120（頁面標 63%）；12/12 英皇大圍圍方 19:30 $130（頁面標 100%）。12/13（日）加場：百老匯 GALA 朗豪坊 19:35 $120（62%）；英皇荃灣荃新天地 19:35 $130（96%）。頁面百分比未註明係剩餘定已售，不作滿座判定。\n2026-12-11 核實：百老匯官頁（movie/1674）GALA 12/12 19:35 餘 71/191、12/13 19:35 餘 77/202，與 12/08 相近。KinoHK：MCL 德福 12/12 13:00、12/13 13:00 均列出並標滿座（MCL 選座頁獨立片名「《樂園追放 -Expelled from Paradise- (4K修復版)》優先特典場」）。新映 Threads 12/13 加場包括 MCL 德福 13:00、星達 the sky 14:30。",
       "place": "12/12 MCL 德福、星達 the sky、英皇圍方、百老匯 GALA。12/13 百老匯 GALA 朗豪坊、英皇荃灣荃新天地。發行：新映影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F12%20MCL%20%E5%BE%B7%E7%A6%8F%E3%80%81%E6%98%9F%E9%81%94%20the%20sky%E3%80%81%E8%8B%B1%E7%9A%87%E5%9C%8D%E6%96%B9%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%E3%80%8212%2F13%20%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81%E8%8B%B1%E7%9A%87%E8%8D%83%E7%81%A3%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
       "price": "多數場次劃一 $120（特典：「蒼穹繁星」A3 海報 1 張，MCL 德福已公布）。wmoov 現列 the sky $90；KinoHK 列圍方 $130（wmoov $120），以院線為準。",
@@ -593,7 +573,7 @@
       "source": "https://anihk.com/news/expelled-from-paradise-hong-kong-4k-telford-sneak-screening",
       "notes": "2026-12-02 新建（特典場另開獨立列）。MCL 於 12/1 公布，放映 2014 年《樂園追放》4K 修復版（水島精二執導、虛淵玄編劇；MCL 列片長 104 分鐘，日語中英文字幕），並非續篇《心之共鳴》。香港限定公映仍為 20…",
       "featured": false,
-      "verifiedAt": "2026-12-10",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -628,7 +608,7 @@
       "ips": [],
       "date": "2026-12-12",
       "endDate": "2026-12-13",
-      "timeNote": "麻衣應援場。MCL／百老匯 $170；英皇（KinoHK）$180。2026-12-08 核實：MCL 官網：12/12 德福 15:10 剩餘 0%（滿座）、12/12 AIRSIDE 17:10 剩約 4%、12/13 德福 15:10 剩餘 0%（滿座）。百老匯官頁（movie/1642）：12/12 GALA 11:55 餘 23/202、12/12 太古城 21:45 餘 59/119。英皇（KinoHK 麻衣應援場頁）：12/12 圍方 17:10、12/13 屯門新都 17:45、12/13 荃灣荃新天地 19:45，$180。",
+      "timeNote": "麻衣應援場。MCL／百老匯 $170；英皇（KinoHK）$180。2026-12-08 核實：MCL 官網：12/12 德福 15:10 剩餘 0%（滿座）、12/12 AIRSIDE 17:10 剩約 4%、12/13 德福 15:10 剩餘 0%（滿座）。百老匯官頁（movie/1642）：12/12 GALA 11:55 餘 23/202、12/12 太古城 21:45 餘 59/119。英皇（KinoHK 麻衣應援場頁）：12/12 圍方 17:10、12/13 屯門新都 17:45、12/13 荃灣荃新天地 19:45，$180。\n2026-12-11 核實：百老匯官頁（movie/1642）12/12 GALA 11:55 餘 22/202、太古城 21:45 餘 33/119（12/08 為 59/119）。KinoHK：12/12 MCL 德福 15:10、12/13 MCL 德福 15:10 仍標滿座；12/12 AIRSIDE 17:10 標少量。",
       "place": "12/12：百老匯 GALA 11:55、MCL 德福 15:10、MCL AIRSIDE 17:10、英皇圍方 17:10、百老匯 MOViE MOViE 太古城 21:45。12/13：MCL 德福 15:10、英皇屯門新都 17:45、英皇荃灣荃新天地 19:45。發行：木棉花香港",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F12%EF%BC%9A%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%2011%3A55%E3%80%81MCL%20%E5%BE%B7%E7%A6%8F%2015%3A10%E3%80%81MCL%20AIRSIDE%2017%3A10%E3%80%81%E8%8B%B1%E7%9A%87%E5%9C%8D%E6%96%B9%2017%3A10%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20MOViE%20MOViE%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%2021%3A45%E3%80%8212%2F13%EF%BC%9AMCL%20%E5%BE%B7%E7%A6%8F%2015%3A10%E3%80%81%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%2017%3A45%E3%80%81%E8%8B%B1%E7%9A%87%E8%8D%83%E7%81%A3%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%2019%3A45%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "MCL／百老匯 $170；英皇 $180（KinoHK）。特典：鴨志田一撰寫限定特典小說＋麻衣生日卡（據轉載／二手資訊，官方頁未直接核實）",
@@ -637,7 +617,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1642",
       "notes": "2026-12-08 新建（特典場另開獨立列）。MCL 即日上映列表有獨立片名「青春豬頭少年不會夢到親愛好朋友 - 麻衣應援場」；百老匯官頁 movie/1642 同名；KinoHK 有「麻衣」應援場頁列英皇場次。正片公映場次見原列：青春…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -672,7 +652,7 @@
       "ips": [],
       "date": "2026-12-14",
       "endDate": "2026-12-14",
-      "timeNote": "麻衣生日場（麻衣生日特典場）。劃一 $150。2026-12-08 核實（百老匯官頁 movie/1640）：12/14 GALA 19:20 餘 59/202、太古城 19:25 餘 44/119、YOHO 19:25 餘 58/108。",
+      "timeNote": "麻衣生日場（麻衣生日特典場）。劃一 $150。2026-12-08 核實（百老匯官頁 movie/1640）：12/14 GALA 19:20 餘 59/202、太古城 19:25 餘 44/119、YOHO 19:25 餘 58/108。\n2026-12-11 核實（百老匯官頁 movie/1640）：12/14 GALA 19:20 餘 12/202、太古城 19:25 餘 17/119、YOHO 19:25 餘 11/108。三場餘位均明顯減少。",
       "place": "12/14：百老匯 GALA 19:20、MOViE MOViE 太古城 19:25、MY CINEMA YOHO MALL 19:25。發行：木棉花香港",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F14%EF%BC%9A%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%2019%3A20%E3%80%81MOViE%20MOViE%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%2019%3A25%E3%80%81MY%20CINEMA%20YOHO%20MALL%2019%3A25%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "劃一 $150。特典：電影紀念特規海報＋主視覺 A3 海報［麻衣款］各一張（ACGEvent 11/19 據英皇戲院公布麻衣生日特典場）",
@@ -681,7 +661,7 @@
       "source": "https://acgevent.com/archives/40557",
       "notes": "2026-12-08 新建（特典場另開獨立列）。ACGEvent 11/19（更新 11/27）：英皇戲院推出麻衣生日特典場，劃一 $150，11/24 12:00 左右預售，當時公布 12/2 英皇屯門／荃灣場（已過）。百老匯官頁有獨立…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
@@ -1168,6 +1148,29 @@
       "notes": "日本 2026-12-11 上映；香港檔期據 WMOOV",
       "featured": false,
       "verifiedAt": "2026-10-15",
+      "sample": false
+    },
+    {
+      "id": "be8200a27e6552b0",
+      "title": "富田麻帆 TOMITA MAHO 2027 MINI LIVE & FAN MEETING IN HONG KONG",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [
+        "少女歌劇"
+      ],
+      "date": "2027-02-27",
+      "endDate": "2027-02-27",
+      "timeNote": "2027-02-27（六）香港 P'Artiste，設日場及夜場；各場開演時間未公布。",
+      "place": "旺角 P'Artiste",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20P'Artiste",
+      "price": "票價未公布",
+      "ticketUrl": "",
+      "ticketNote": "香港門票 12/18（五）於 uutix 及 bilibili 會員購同步發售：日場 12:00、夜場 12:30（HKT）。日本先行 12/10 日本時間 13:00 起以電郵預約。",
+      "source": "https://x.com/KainichiE/status/2130875158273651194",
+      "notes": "2026-12-11 新建。本人 X（2026-12-10 12:00 HKT）公布 2027-02-27 香港 P'Artiste 舉行 MINI LIVE & FAN MEETING。主辦海日娛樂傳媒（Kainichi）同日公布香港開…",
+      "featured": false,
+      "verifiedAt": "2026-12-11",
       "sample": false
     },
     {
