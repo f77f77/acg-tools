@@ -104,7 +104,7 @@ async function main() {
   const browser = await puppeteer.launch({
     executablePath: chrome,
     headless: true,
-    args: ['--no-sandbox', '--disable-gpu', '--hide-scrollbars'],
+    args: ['--disable-gpu', '--hide-scrollbars'],
   });
   const page = await browser.newPage();
   page.setDefaultTimeout(120000);
