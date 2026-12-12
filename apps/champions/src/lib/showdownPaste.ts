@@ -160,7 +160,7 @@ function buildImportedSet(
  * Showdown paste / JSON 匯入。
  * 支援種族行 `Salamence-Mega`、Mega 石切形態、EVs／性格寫入 Spe。
  */
-export type TeamImportResult = { team: PokemonSet[] } | { error: string };
+export type TeamImportResult = { team: PokemonSet[]; slotsNeedingReview?: number[] } | { error: string };
 
 export function parseTeamImport(raw: string): TeamImportResult {
   const trimmed = raw.trim();
@@ -206,6 +206,9 @@ function parseJsonTeam(raw: string): TeamImportResult {
       })
       : [];
     const speed = typeof row.speed === 'number' ? row.speed : undefined;
+    if (speed !== undefined && !Number.isFinite(speed)) {
+      return { error: `JSON 隊伍第 ${i + 1} 格的速度須為有限數值。` };
+    }
     const rawForm = row.formKey ?? row.form;
     const formHint = typeof rawForm === 'string' ? rawForm.trim() : undefined;
     sets.push(buildImportedSet(i, name.trim(), { item, ability, evs, evsArePts, nature, moves, speed, formHint }));
@@ -216,6 +219,7 @@ function parseJsonTeam(raw: string): TeamImportResult {
 function parseShowdownPaste(raw: string): TeamImportResult {
   const blocks = raw.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const sets: PokemonSet[] = [];
+  const slotsNeedingReview: number[] = [];
   for (let i = 0; i < Math.min(blocks.length, 6); i++) {
     const lines = blocks[i].split('\n').map((l) => l.trim()).filter(Boolean);
     if (!lines.length) continue;
@@ -236,18 +240,15 @@ function parseShowdownPaste(raw: string): TeamImportResult {
         else if (line.startsWith('- ')) moves.push(line.slice(2).trim());
       }
     }
-    sets.push(
-      buildImportedSet(i, species, {
-        item,
-        ability,
-        evs,
-        evsArePts: inferEvsArePts(evs),
-        nature,
-        moves,
-      }),
-    );
+    const set = buildImportedSet(i, species, { item, ability, evs, nature, moves });
+    const hasSetDetails = (item && /\s@\s/.test(lines[0])) ||
+      ability || nature || (evs && Object.keys(evs).length > 0) || moves.some(Boolean);
+    if (!hasSetDetails && !resolveImportSpecies(species, item, { allowPartial: false })) {
+      slotsNeedingReview.push(i + 1);
+    }
+    sets.push(set);
   }
-  return { team: padSix(sets) };
+  return { team: padSix(sets), slotsNeedingReview };
 }
 
 function padSix(sets: PokemonSet[]): PokemonSet[] {

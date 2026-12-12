@@ -34,25 +34,40 @@ export function TeamPanel({
   const [paste, setPaste] = useState(DEMO_SHOWDOWN_PASTE);
   const [open, setOpen] = useState(false);
   const [importError, setImportError] = useState('');
-  const errorId = useId();
+  const [pendingImport, setPendingImport] = useState<{ team: PokemonSet[]; slots: number[] } | null>(null);
+  const importPanelId = useId();
+  const feedbackId = useId();
   const pasteRef = useRef<HTMLTextAreaElement>(null);
   const options = legalSpeciesOptions();
+
+  function saveImportedTeam(team: PokemonSet[]) {
+    onTeamChange(team);
+    setImportError('');
+    setPendingImport(null);
+    setOpen(false);
+  }
 
   function applyImport() {
     const result = parseTeamImport(paste);
     if ('error' in result) {
       setImportError(result.error);
+      setPendingImport(null);
       pasteRef.current?.focus();
       return;
     }
-    onTeamChange(result.team);
-    setImportError('');
-    setOpen(false);
+    if (result.slotsNeedingReview?.length) {
+      setImportError('');
+      setPendingImport({ team: result.team, slots: result.slotsNeedingReview });
+      pasteRef.current?.focus();
+      return;
+    }
+    saveImportedTeam(result.team);
   }
 
   function updatePaste(text: string) {
     setPaste(text);
     setImportError('');
+    setPendingImport(null);
   }
 
   return (
@@ -60,7 +75,17 @@ export function TeamPanel({
       <header className="panel__header">
         <h2>我方隊伍</h2>
         <div className="panel__header-actions">
-          <button type="button" className="btn btn--ghost" onClick={() => setOpen((v) => !v)}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            aria-expanded={open}
+            aria-controls={open ? importPanelId : undefined}
+            onClick={() => {
+              setOpen((value) => !value);
+              setImportError('');
+              setPendingImport(null);
+            }}
+          >
             {open ? '關閉匯入' : 'Showdown / JSON'}
           </button>
           {onClose ? (
@@ -77,7 +102,7 @@ export function TeamPanel({
         </div>
       )}
       {open && (
-        <div className="import-box">
+        <div className="import-box" id={importPanelId}>
           <textarea
             ref={pasteRef}
             value={paste}
@@ -86,7 +111,7 @@ export function TeamPanel({
             placeholder="貼上 Showdown paste 或 JSON…"
             aria-label="隊伍匯入"
             aria-invalid={Boolean(importError)}
-            aria-describedby={importError ? errorId : undefined}
+            aria-describedby={importError || pendingImport ? feedbackId : undefined}
           />
           <div className="import-box__actions">
             <button type="button" className="btn btn--primary" disabled={rosterLoading} onClick={applyImport}>
@@ -95,9 +120,21 @@ export function TeamPanel({
             <button type="button" className="btn btn--ghost" onClick={() => updatePaste(DEMO_SHOWDOWN_PASTE)}>
               載入示範
             </button>
+            {pendingImport && (
+              <button
+                type="button"
+                className="btn btn--ghost"
+                disabled={rosterLoading}
+                aria-describedby={feedbackId}
+                onClick={() => saveImportedTeam(pendingImport.team)}
+              >
+                仍要匯入
+              </button>
+            )}
           </div>
-          <div id={errorId} role="status">
+          <div id={feedbackId} role="status">
             {importError && <p className="error-text">{importError}</p>}
+            {pendingImport && <p className="status-line">第 {pendingImport.slots.join('、')} 格的名稱未能確認。選擇「仍要匯入」會取代現有隊伍。</p>}
           </div>
         </div>
       )}
