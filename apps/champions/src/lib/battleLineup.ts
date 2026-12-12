@@ -13,3 +13,17 @@ export function lineupsDiffer(previous: Lineup, current: Lineup): boolean {
   }
   return false;
 }
+
+/** Carry prior matches forward only when the rescan corroborates their positions. */
+export function retainAlignedLineup(previous: Lineup, current: (string | null)[]): (string | null)[] {
+  let matched = 0;
+  for (const [slot, key] of current.entries()) {
+    if (key === null) continue;
+    if (previous[slot] === key) matched++;
+    else if (previous[slot] !== null || previous.includes(key)) return current;
+  }
+  const known = previous.filter(Boolean).length;
+  // Independently observed matches must outnumber the unconfirmed previous positions.
+  if (matched * 2 <= known) return current;
+  return current.map((key, slot) => key ?? previous[slot]);
+}
