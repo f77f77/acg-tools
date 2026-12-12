@@ -250,17 +250,23 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
     setBusy(false);
     setStatus('來源已切換，請在選隊畫面辨認。');
   }, [invalidateRecognition, replaceLivePreview]);
-  const onLivePreviewEnded = useCallback(() => replaceLivePreview(null), [replaceLivePreview]);
+  const cancelVideoRecognition = useCallback((message: string) => {
+    if (recognitionRequest.current?.source !== 'video') return;
+    invalidateRecognition();
+    setBusy(false);
+    setStatus(message);
+  }, [invalidateRecognition]);
+  const onLivePreviewEnded = useCallback((cancelScan: boolean) => {
+    replaceLivePreview(null);
+    if (cancelScan) cancelVideoRecognition('已離開選隊畫面，已保留目前隊伍。');
+  }, [cancelVideoRecognition, replaceLivePreview]);
   const onLivePreviewObscured = useCallback(() => {
     if (lastLivePreview.current) previewWasInterrupted.current = true;
   }, []);
   const onVideoUnavailable = useCallback(() => {
     onLivePreviewObscured();
-    if (recognitionRequest.current?.source !== 'video') return;
-    invalidateRecognition();
-    setBusy(false);
-    setStatus('擷取畫面已中斷，已保留目前隊伍。');
-  }, [invalidateRecognition, onLivePreviewObscured]);
+    cancelVideoRecognition('擷取畫面已中斷，已保留目前隊伍。');
+  }, [cancelVideoRecognition, onLivePreviewObscured]);
   const [busy, setBusy] = useState(false);
   const [fineTune, setFineTune] = useState<RoiFineTune>(() => loadFineTune());
   const [debugOverlay, setDebugOverlay] = useState(() => loadDebugOverlay());

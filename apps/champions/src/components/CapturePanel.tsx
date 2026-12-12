@@ -58,7 +58,7 @@ type FrameStatus = 'waiting' | 'ready' | 'interrupted';
 interface Props {
   onSourceChange: (videoDeviceKey?: string) => void;
   onVideoUnavailable: () => void;
-  onLivePreviewEnded: () => void;
+  onLivePreviewEnded: (cancelScan: boolean) => void;
   onLivePreviewObscured: () => void;
   busy: boolean;
   rosterLoading: boolean;
@@ -109,6 +109,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   const previewRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const autoStateRef = useRef<AutoRecognizeState>(initialAutoRecognizeState());
+  const videoScanHadPreview = useRef(false);
   const streamRef = useRef<MediaStream | null>(null);
   const videoReadyRef = useRef(false);
   const videoRequestRef = useRef<AbortController | null>(null);
@@ -483,6 +484,8 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
       canvas = grabFrame(video);
       source = 'video';
     }
+    videoScanHadPreview.current = source === 'video' &&
+      (fresh || detectTeamPreviewAnchors(canvas, canvas.width, canvas.height) === true);
     if (saveRecognizeFrames) downloadRecognizeFrame(canvas);
     onRecognize(canvas, source, fresh);
   }, [canRecognize, getLiveFrameSource, onRecognize, saveRecognizeFrames, stillUrl]);
@@ -495,9 +498,9 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   }, [stillUrl, hasValidFrames, autoRecognize]);
 
   useEffect(() => {
-    if (!autoRecognize || !hasValidFrames || rosterLoading) return;
+    const watchVideoScan = busy && !stillUrl && videoScanHadPreview.current;
+    if ((!autoRecognize && !watchVideoScan) || !hasValidFrames || rosterLoading) return;
     const id = window.setInterval(() => {
-      if (!autoRecognize) return;
       let previewVisible: boolean | null;
       if (stillUrl && stillImgRef.current?.naturalWidth) {
         const img = stillImgRef.current;
@@ -512,14 +515,16 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
         if (!busy) {
           autoStateRef.current = initialAutoRecognizeState();
           setAutoPhase('idle');
+        } else if (autoStateRef.current.missStreak) {
+          autoStateRef.current = { ...autoStateRef.current, missStreak: 0 };
         }
         return;
       }
       const { next, fire, previewEnded } = stepAutoRecognize(autoStateRef.current, previewVisible, busy);
       autoStateRef.current = next;
       setAutoPhase(next.phase);
-      if (previewEnded && !stillUrl) onLivePreviewEnded();
-      if (fire) handleRecognize(true);
+      if (previewEnded && !stillUrl) onLivePreviewEnded(videoScanHadPreview.current);
+      if (fire && autoRecognize) handleRecognize(true);
     }, AUTO_RECOGNIZE_TICK_MS);
     return () => window.clearInterval(id);
   }, [autoRecognize, busy, getLiveFrameSource, handleRecognize, hasValidFrames, stillUrl, onLivePreviewEnded, onLivePreviewObscured, rosterLoading]);
