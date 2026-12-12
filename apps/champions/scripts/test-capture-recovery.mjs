@@ -408,6 +408,22 @@ try {
   const scarf = '.panel--enemy .pkmn-card:nth-child(5) button.scarf-toggle';
   const readWinds = () => page.$$eval(winds, (fields) => fields.map((field) => field.checked));
   const setWinds = () => page.$$eval(winds, (fields) => fields.forEach((field) => { if (!field.checked) field.click(); }));
+  // The updated canvas can take a frame to reach the video element.
+  const waitForVideoColor = (expected) => page.waitForFunction((selector, expected) => {
+    const video = document.querySelector(selector);
+    if (!video?.videoWidth) return false;
+    const sample = document.createElement('canvas');
+    sample.width = sample.height = 1;
+    const context = sample.getContext('2d', { willReadFrequently: true });
+    context.drawImage(video, 8, 8, 1, 1, 0, 0, 1, 1);
+    const actual = context.getImageData(0, 0, 1, 1).data;
+    return expected.every((channel, index) => Math.abs(channel - actual[index]) < 20);
+  }, {}, captureVideo, expected);
+  const waitForRecognizedTeam = (expected) => page.waitForFunction((expected) => {
+    const slots = document.querySelectorAll('.panel--enemy .pkmn-card__species-select');
+    return document.querySelector('.capture-result').textContent.includes('辨認 6/6') &&
+      slots.length === expected.length && Array.from(slots).every(({ value }, index) => value === expected[index]);
+  }, {}, expected);
   await toggleAutomatic();
   await waitForAutoPhase('已鎖定');
   await page.select('.panel--enemy .pkmn-card:first-child .pkmn-card__species-select', 'heatran');
@@ -497,25 +513,10 @@ try {
 
   await toggleAutomatic();
   await setVideoImage('team-preview-test-2.jpg', undefined, { markFrame: true });
-  // A canvas update may still be in transit to the video when the scan starts.
-  await page.waitForFunction((selector) => {
-    const video = document.querySelector(selector);
-    if (!video?.videoWidth) return false;
-    const sample = document.createElement('canvas');
-    sample.width = 1;
-    sample.height = 1;
-    const context = sample.getContext('2d', { willReadFrequently: true });
-    context.drawImage(video, 8, 8, 1, 1, 0, 0, 1, 1);
-    const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
-    return red > 200 && green < 50 && blue > 200;
-  }, {}, captureVideo);
+  await waitForVideoColor([255, 0, 255]);
   await page.waitForSelector(`${recognize}:enabled`);
   await page.click(recognize);
-  await page.waitForFunction((expected) => {
-    const slots = document.querySelectorAll('.panel--enemy .pkmn-card__species-select');
-    return document.querySelector('.capture-result').textContent.includes('辨認 6/6') &&
-      slots.length === expected.length && Array.from(slots).every(({ value }, index) => value === expected[index]);
-  }, {}, replacementTeam);
+  await waitForRecognizedTeam(replacementTeam);
   await page.select('.panel--enemy .pkmn-card:first-child .pkmn-card__species-select', 'heatran');
   await setWinds();
   await setMuted(true);
@@ -541,6 +542,33 @@ try {
   assert.deepEqual(await team(), originalTeam);
   assert.deepEqual(await readWinds(), [false, false]);
   console.log('Reopening the same capture device opens a new battle when the lineup has changed');
+
+  await toggleAutomatic();
+  for (const automatic of [false, true]) {
+    const filename = automatic ? 'team-preview-live-latest.jpg' : 'team-preview-test-2.jpg';
+    await setVideoImage(filename, undefined, { markFrame: true });
+    await waitForVideoColor([255, 0, 255]);
+    const previousTeam = await team();
+    await setWinds();
+    await holdRecognition(automatic);
+    await setVideoImage(null, '#90bfd9');
+    await waitForVideoColor([144, 191, 217]);
+    await page.waitForFunction(() => document.querySelector('.capture-result')
+      ?.textContent.includes('已離開選隊畫面'), { timeout: 2500 });
+    await waitForStatus('擷取中');
+    await page.evaluate(() => window.captureTest.resumeRecognition());
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+    assert.deepEqual(await team(), previousTeam, 'The previous preview must not overwrite the team after leaving');
+    assert.deepEqual(await readWinds(), [true, true]);
+    assert.equal(await page.evaluate(() => window.captureTest.yields), 1, 'The stale scan must stop at its next yield');
+
+    await setVideoImage(filename, undefined, { markFrame: true });
+    await waitForVideoColor([255, 0, 255]);
+    if (!automatic) await page.click(recognize);
+    await waitForRecognizedTeam(automatic ? originalTeam : replacementTeam);
+    assert.deepEqual(await readWinds(), [false, false]);
+  }
+  console.log('Leaving a live preview cancels a pending manual or automatic scan and the next preview recognizes 6/6');
 
   await toggleAutomatic();
   await clickSource('關閉鏡頭');

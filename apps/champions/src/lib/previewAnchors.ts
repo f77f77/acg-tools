@@ -54,18 +54,18 @@ export function stepAutoRecognize(
   previewVisible: boolean,
   busy: boolean,
 ): { next: AutoRecognizeState; fire: boolean; previewEnded?: boolean } {
-  if (state.phase === 'triggered') {
-    if (busy) return { next: state, fire: false };
-    return { next: { phase: 'lock', hitStreak: 0, missStreak: 0 }, fire: false };
-  }
   if (!previewVisible) {
     const missStreak = Math.min(state.missStreak + 1, AUTO_RECOGNIZE_MISS_NEEDED);
     const absent = missStreak === AUTO_RECOGNIZE_MISS_NEEDED;
+    const phase = state.phase === 'triggered' && !busy ? 'lock' : state.phase;
     return {
-      next: { phase: absent ? 'idle' : state.phase, hitStreak: 0, missStreak },
+      next: { phase: absent ? 'idle' : phase, hitStreak: 0, missStreak },
       fire: false,
       previewEnded: absent && state.missStreak < missStreak,
     };
+  }
+  if (state.phase === 'triggered' && !busy) {
+    return { next: { phase: 'lock', hitStreak: 0, missStreak: 0 }, fire: false };
   }
   if (state.phase === 'lock' || busy) return { next: { ...state, missStreak: 0 }, fire: false };
   const hit = state.hitStreak + 1;
