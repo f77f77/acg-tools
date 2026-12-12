@@ -462,6 +462,51 @@ try {
   await failureContext.close();
   console.log('Failed transactions retain both edits, show their status, and the retry control saves them');
 
+  const reconnectContext = await browser.createBrowserContext();
+  const reconnect = await newPanel(reconnectContext, [seed[0], { ...savedMega, speed: 139 }]);
+  await reconnect.evaluateOnNewDocument(() => {
+    const open = IDBFactory.prototype.open;
+    let database;
+    let failNextOpen = false;
+    IDBFactory.prototype.open = function (name, version) {
+      if (name !== 'champions-ally-team') return open.call(this, name, version);
+      if (failNextOpen) {
+        failNextOpen = false;
+        throw new DOMException('Injected reopening failure', 'UnknownError');
+      }
+      const request = open.call(this, name, version);
+      request.addEventListener('success', () => { database = request.result; });
+      return request;
+    };
+    window.disconnectAllyDatabase = (fail) => {
+      // close() makes the real connection unusable. Only a forced close emits this event.
+      database.close();
+      database.dispatchEvent(new Event('close'));
+      failNextOpen = fail;
+    };
+  });
+  await reconnect.goto(base, { waitUntil: 'networkidle0' });
+  await setSpeed(reconnect, firstSpeed, 157);
+  await reconnect.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.[0]?.speed === 157, {}, teamKey);
+  await reconnect.evaluate(() => window.disconnectAllyDatabase(true));
+  await setSpeed(reconnect, firstSpeed, 166);
+  await reconnect.waitForSelector(saveNotice);
+  await expectSpeeds(reconnect, 166, 139);
+  assert.equal((await readStored(reconnect))[0].speed, 157, 'An unavailable database must not replace the compatibility copy');
+  await reconnect.click(`${saveNotice} button`);
+  await reconnect.waitForSelector(saveNotice, { hidden: true }).catch((error) => {
+    throw new Error('Retry must reopen the closed database and save the queued edit', { cause: error });
+  });
+  assert.equal((await readStored(reconnect))[0].speed, 166);
+  await reconnect.evaluate(() => window.disconnectAllyDatabase(false));
+  await setSpeed(reconnect, secondSpeed, 149);
+  await reconnect.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.[1]?.speed === 149, {}, teamKey);
+  await reconnect.evaluate((key) => localStorage.removeItem(key), teamKey);
+  await reconnect.reload({ waitUntil: 'networkidle0' });
+  await expectSpeeds(reconnect, 166, 149);
+  await reconnectContext.close();
+  console.log('An unexpectedly closed database reopens, retries keep queued edits, and both edits survive without the compatibility copy');
+
   const fallbackContext = await browser.createBrowserContext();
   const fallback = await newPanel(fallbackContext, seed);
   await fallback.evaluateOnNewDocument(() => {

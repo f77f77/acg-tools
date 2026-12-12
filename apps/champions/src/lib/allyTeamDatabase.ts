@@ -8,32 +8,48 @@ interface TeamRecord {
 }
 
 let connection: Promise<IDBDatabase | null> | undefined;
+let hasOpenedDatabase = false;
 
 function openDatabase(): Promise<IDBDatabase | null> {
-  connection ??= new Promise((resolve) => {
+  if (connection) return connection;
+
+  const opening = new Promise<IDBDatabase | null>((resolve, reject) => {
+    const openFailed = (error: unknown) => {
+      // Keep edits queued if the database was previously available. A write to
+      // localStorage alone could be lost when the database comes back.
+      if (hasOpenedDatabase) reject(error);
+      else resolve(null);
+    };
     if (typeof indexedDB === 'undefined') {
-      resolve(null);
+      openFailed(new Error('IndexedDB is unavailable'));
       return;
     }
     let request: IDBOpenDBRequest;
     try {
       request = indexedDB.open(DATABASE, 1);
-    } catch {
-      resolve(null);
+    } catch (error) {
+      openFailed(error);
       return;
     }
     request.onupgradeneeded = () => { request.result.createObjectStore(STORE); };
-    request.onerror = () => resolve(null);
+    request.onerror = () => openFailed(request.error ?? new Error('Could not open the ally team database'));
     request.onsuccess = () => {
       const db = request.result;
+      hasOpenedDatabase = true;
+      db.onclose = forgetConnection;
       db.onversionchange = () => {
         db.close();
-        connection = undefined;
+        forgetConnection();
       };
       resolve(db);
     };
   });
-  return connection;
+  function forgetConnection() {
+    if (connection === opening) connection = undefined;
+  }
+  connection = opening;
+  void opening.catch(forgetConnection);
+  return opening;
 }
 
 // An update reads and replaces the current team within one read-write transaction.
