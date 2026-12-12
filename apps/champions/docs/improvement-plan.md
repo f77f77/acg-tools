@@ -22,7 +22,8 @@
 | 非選隊畫面 | 已辨認六格後，黑畫面、純紅畫面、實際對戰畫面及損壞圖片都須顯示相應訊息，保留原有六格。之後載入正確選隊圖須能再次辨認 6/6。 |
 | 同圖形態 | 共有圖示的合法形態只作一個辨認候選。辨認後應顯示形態待確認，鍵盤可操作下拉選單，選擇任一合法形態後即更新狀態。 |
 | 軟件建置 | `npm run typecheck`、`npm run build`、`npm run check:usage` 及瀏覽器操作測試全部通過。 |
-| 重跑自動驗收 | 從乾淨 checkout 執行 `npm ci`，以 Node.js 22.18 或更新版本運行 44 項單元、資料及發布測試和 11 組正式建置瀏覽器測試。瀏覽器只須指定 `CHROME_PATH`，測試依賴須由 lockfile 安裝。Pages 使用 Node 24 執行鎖定依賴安裝及正式建置，日更資料與 Git 發布回歸仍以發布所用 Node 20 執行。 |
+| 重跑自動驗收 | 從乾淨 checkout 執行 `npm ci`，以 Node 24.15+ 或 Node 22.22.2+ 的相應 LTS 版本運行 44 項單元、資料及發布測試和 11 組正式建置瀏覽器測試。瀏覽器只須指定 `CHROME_PATH`，測試依賴須由 lockfile 安裝。Pages 使用 Node 24 執行鎖定依賴安裝及正式建置，日更資料與 Git 發布回歸仍以發布所用 Node 20 執行。 |
+| 開發及打包依賴 | `npm ci --engine-strict` 須通過。完整 `npm audit` 的 high 和 critical 須為 0。保留原有 Vite 瀏覽器目標，Windows x64 安裝程式及打包後的辨認須通過，熱辨認沿用原有門檻。 |
 | PR 自動驗收 | 修改 Champions、日更、名稱索引或 Pages 建置的 PR 須在 GitHub 顯示兩個檢查。Node 24 須通過實際 Pages 建置、44 項單元及資料測試、11 組正式瀏覽器測試和五張選隊圖 30/30。Node 20 須通過同日更環境的 38 項資料及 Git 測試。PR 驗收只需讀取權限。Pages 產物的 CSS 和 JavaScript URL 均須從 `/acg-tools/champions/assets/` 載入。 |
 | Windows 桌面版 | Windows x64 須成功產生 NSIS 安裝程式。打包後的桌面程式須開啟成功、載入 M9 資料及全部 288 個圖格，並用同一張 M9 選隊圖正確辨認 6/6。 |
 | 互動效能 | 同一台機器比較冷啟動及熱啟動。連續 20 次辨認中，熱辨認 p95 不可比舊版高逾 10%。換季後資料載入及素材解碼應復用同一個成功請求。 |
@@ -77,6 +78,7 @@
 | P1 | 瀏覽器驗收與操作可靠性 | 已修正舊測試的辨認按鈕定位。Chromium 30/30，Python 29/30，兩邊錯種均為 0。正式 build 以測試圖辨認 6/6。 |
 | P1 | 新 checkout 無法直接重跑瀏覽器驗收 | 已鎖定瀏覽器測試依賴，由專案指令啟動正式建置和暫用本機測試服務。五張既有選隊回歸圖缺檔時會明確報錯。 |
 | P1 | Champions PR 缺少 GitHub 自動回歸 | PR #20 的提交沒有 `pull_request` 執行紀錄。加入兩個 GitHub 檢查，沿用 Pages 正式建置、Node 20 日更相容測試及現有瀏覽器驗收。 |
+| P1 | 開發及打包工具的 npm 公告 | 從 41 個套件項目降至 11 個 moderate，high 及 critical 均為 0。Electron Builder 內的 `tar` 升級至 8，配合已支援其串流介面的 node-gyp 13.2。開發環境的 Node 最低修訂版跟隨 node-gyp 要求，純日更測試仍覆蓋 Node 20。PR 檢查會在套件出現 high 或 critical 時失敗。 |
 | P1 | Windows Git Bash 產生錯誤 Pages 資源路徑 | 重現 Vite 將 CSS 和 JavaScript 指向 `/Program Files/Git/acg-tools/champions/assets/`。用 Vite 的 `--base` 選項保留 URL 前綴，並在 GitHub 檢查成品 HTML。 |
 | P1 | 窄視窗的敵方卡縮成零高度 | 單欄按卡片內容撐高，寬度達 900 CSS 像素時兩欄並排。已在 Chrome 和打包版驗證入口、卡片及原生分屏。 |
 | P1 | Windows 桌面版無法建置 | 已修正跨平台建置並產生 Windows x64 安裝程式。已跑打包後的桌面程式，驗證 M9、288 個圖格、預載橋接及選隊圖 6/6。 |
