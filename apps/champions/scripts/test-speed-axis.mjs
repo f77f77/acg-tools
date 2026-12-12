@@ -160,6 +160,43 @@ try {
   assert.equal(await page.$(`${enemyRange} .scarf-mark`), null);
   console.log('Choice Specs leave ally speed unchanged and enemy Mega ignores a prior Scarf assumption');
 
+  for (const key of [1, 2]) {
+    const toggle = `.speed-axis__tw:nth-child(${key}) input`;
+    if (await page.$eval(toggle, (control) => control.checked)) await click(toggle);
+  }
+  await page.select(`${enemy} .pkmn-card__species-select`, 'incineroar');
+  await page.waitForFunction((selector) => /熾焰咆哮虎.*加速32 123/.test(
+    document.querySelector(selector)?.getAttribute('aria-label') ?? ''), { polling: 50 }, enemyRange);
+  await click(allyPanelToggle);
+  const importInvestment = (fields) => importTeam(JSON.stringify([{ species: 'Garchomp', ...fields }]));
+  const waitSavedInvestment = (speed, points) => page.waitForFunction((key, speed, points) => {
+    const slot = JSON.parse(localStorage.getItem(key))?.[0];
+    return slot?.speed === speed && slot.evsArePts === points && slot.evs?.spe === 4;
+  }, { polling: 50 }, teamKey, speed, points);
+  await importInvestment({ evs: { spe: 4 }, evsArePts: false });
+  await waitSpeed(123);
+  await waitSavedInvestment(123, false);
+  assert.match(await readEnemyRange(), /加速32 123 端點可同速/);
+  await page.select(allyForm, 'garchomp-mega');
+  await waitSpeed(113);
+  await waitSavedInvestment(113, false);
+  await page.reload({ waitUntil: existingBrowser ? 'domcontentloaded' : 'networkidle0' });
+  await waitSpeed(113);
+  await page.waitForSelector(allyForm);
+  await page.select(allyForm, 'garchomp');
+  await waitSpeed(123);
+  await waitSavedInvestment(123, false);
+  assert.match(await readEnemyRange(), /加速32 123 端點可同速/);
+  await importInvestment({ EVs: { speed: '4' }, evsArePts: false });
+  await waitSavedInvestment(123, false);
+  for (const fields of [{ evs: { spe: 4 }, evsArePts: true }, { evPts: { spe: 4 } }, { evs: { spe: 4 } }]) {
+    await importInvestment(fields);
+    await waitSpeed(126);
+    await waitSavedInvestment(126, true);
+    assert.match(await readEnemyRange(), /加速32 123 敵方全段較慢/);
+  }
+  console.log('Explicit EV units preserve a 123 tie through Mega and reload; four stat points give 126');
+
   for (const [width, height] of [[1280, 720], [1600, 900]]) {
     await page.setViewport({ width, height });
     assert(await page.evaluate(() => {
