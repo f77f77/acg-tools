@@ -176,6 +176,10 @@ function reindexSpeciesMaps() {
 reindexSpeciesMaps();
 
 export function findSpecies(query: string): SpeciesData | undefined {
+  return findSpeciesByName(query, true);
+}
+
+function findSpeciesByName(query: string, allowPartial: boolean): SpeciesData | undefined {
   const q = query.trim().toLowerCase();
   if (!q) return undefined;
   const aliased = SPECIES_ID_ALIASES[q];
@@ -191,6 +195,7 @@ export function findSpecies(query: string): SpeciesData | undefined {
     const hit = (viaAlias ? byKey.get(viaAlias) : undefined) ?? byKey.get(compact);
     if (hit) return hit;
   }
+  if (!allowPartial) return undefined;
   return SPECIES_DB.find(
     (s) => s.nameZh.includes(query) || s.nameEn.toLowerCase().includes(q),
   );
@@ -280,15 +285,20 @@ export interface ImportSpeciesHit {
  * Showdown paste names → allowlist species + legal form.
  * Accepts `Salamence-Mega`, `Charizard-Mega-X`, `Gourgeist-Super`, `Rotom-Wash`.
  */
-export function resolveImportSpecies(name: string, item?: string): ImportSpeciesHit | undefined {
+export function resolveImportSpecies(
+  name: string,
+  item?: string,
+  { allowPartial = true }: { allowPartial?: boolean } = {},
+): ImportSpeciesHit | undefined {
   const cleaned = name
     .trim()
     .replace(/[\u2640\u2642]/g, '')
     .replace(/\s+/g, ' ');
   if (!cleaned) return undefined;
 
+  const lookup = (query: string) => findSpeciesByName(query, allowPartial);
   const tryHit = (query: string): ImportSpeciesHit | undefined => {
-    const species = findSpecies(query);
+    const species = lookup(query);
     if (!species) return undefined;
     const formKey = matchSpeciesForm(species, query) || matchSpeciesForm(species, cleaned);
     return { species, formKey };
@@ -301,14 +311,20 @@ export function resolveImportSpecies(name: string, item?: string): ImportSpecies
 
   const mega = stripMegaSuffix(cleaned);
   if (!hit && mega) {
-    const species = findSpecies(mega.base) || findSpecies(compactIdent(mega.base));
-    if (species) hit = { species, formKey: matchMegaForm(species, mega.mega) };
+    const species = lookup(mega.base) || lookup(compactIdent(mega.base));
+    if (species) {
+      const formKey = matchMegaForm(species, mega.mega);
+      if (formKey || allowPartial) hit = { species, formKey };
+    }
   }
 
   if (!hit && cleaned.includes('-')) {
     const base = cleaned.replace(/-[^-]+$/, '').trim();
-    const species = findSpecies(base) || findSpecies(normIdent(base));
-    if (species) hit = { species, formKey: matchSpeciesForm(species, cleaned) };
+    const species = lookup(base) || lookup(normIdent(base));
+    if (species) {
+      const formKey = matchSpeciesForm(species, cleaned);
+      if (formKey || allowPartial) hit = { species, formKey };
+    }
   }
 
   if (!hit) return undefined;

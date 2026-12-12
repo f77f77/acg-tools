@@ -42,11 +42,15 @@ async function openImport(page) {
   await clickLabel(page, 'Showdown / JSON');
   await page.waitForSelector(importer);
 }
-async function importText(page, text) {
+async function enterImportText(page, text) {
   await page.$eval(importer, (area, text) => {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(area, text);
     area.dispatchEvent(new Event('input', { bubbles: true }));
   }, text);
+}
+
+async function importText(page, text) {
+  await enterImportText(page, text);
   await clickLabel(page, '匯入隊伍');
 }
 
@@ -109,14 +113,54 @@ try {
   const before = await readStored(page);
   await openImport(page);
 
-  for (const text of ['[{"species":', '{"other":[]}', '{"team":[null]}', '{"team":[{}]}']) {
+  for (const text of ['[{"species":', '{"other":[]}', '{"team":[null]}', '{"team":[{}]}',
+    '[{"species":"Garchomp","speed":1e309}]', '[{"species":"Garchomp","speed":-1e309}]']) {
     await importText(page, text);
     assert.deepEqual(await readStored(page), before, `The existing team should survive ${text}`);
     assert.equal(await page.$eval(importer, (area) => area.getAttribute('aria-invalid')), 'true');
     assert.equal(await page.$eval(importer, (area) => document.activeElement === area), true);
     assert(await page.$eval(`${panel} .import-box [role="status"]`, (status) => status.textContent.trim().length > 0));
   }
-  console.log('Malformed JSON preserves the team and shows an accessible error');
+  console.log('Malformed JSON and non-finite speeds preserve the team and show an accessible error');
+
+  const importStatus = `${panel} .import-box [role="status"]`;
+  const confirmationVisible = () => page.$$eval(`${panel} button`, (buttons) =>
+    buttons.some((button) => button.textContent.trim() === '仍要匯入'));
+  for (const [text, slot] of [['明晚打排位，記得帶手掣', 1], ['Heatran\r\n\r\n這行只是備註', 2], ['Go', 1]]) {
+    await importText(page, text);
+    assert.deepEqual(await readStored(page), before, 'Unverified paste must preserve the entire team');
+    assert.match(await page.$eval(importStatus, (status) => status.textContent), new RegExp(`第 ${slot} 格`));
+    assert(await confirmationVisible());
+    assert(await page.$eval(importer, (area) =>
+      document.activeElement === area && area.getAttribute('aria-invalid') === 'false' &&
+      document.getElementById(area.getAttribute('aria-describedby'))?.getAttribute('role') === 'status'));
+    await clickLabel(page, '匯入隊伍');
+    assert.deepEqual(await readStored(page), before, 'Repeating the primary action must never confirm an unverified paste');
+  }
+  await clickLabel(page, '關閉匯入');
+  await openImport(page);
+  assert.equal(await confirmationVisible(), false, 'Closing import clears the pending confirmation');
+  await importText(page, 'Mewtwo');
+  assert(await confirmationVisible());
+  await enterImportText(page, 'Heatran');
+  assert.equal(await confirmationVisible(), false, 'Editing the paste clears the pending confirmation');
+  await clickLabel(page, '匯入隊伍');
+  await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.[0]?.speed === 97, {}, teamKey);
+
+  await openImport(page);
+  await importText(page, 'Mewtwo');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), '仍要匯入');
+  await page.keyboard.press('Space');
+  await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.[0]?.species === 'Mewtwo', {}, teamKey);
+  await openImport(page);
+  await importText(page, 'Mewtwo @ Leftovers\r\nAbility: Pressure\r\n- Psychic');
+  await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.[0]?.item === 'Leftovers', {}, teamKey);
+  console.log('Unstructured and partial-name pastes need explicit confirmation, while complete Showdown input still imports directly');
+
+  await openImport(page);
   await importText(page, '{"team":[{"species":"Garchomp","formKey":"garchomp-mega","item":"Binding Band","ability":"Rough Skin","moves":["Protect"],"speed":139}]}');
   await page.waitForFunction((selector) => document.querySelector(selector)?.value === 'garchomp', {}, firstSpecies);
   await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key))?.[0]?.formKey === 'garchomp-mega', {}, teamKey);
