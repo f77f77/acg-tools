@@ -30,7 +30,7 @@ export function useSharedAllyTeam(buildDefault: () => PokemonSet[]) {
   const [myTeam, setMyTeam] = useState(initialAlly.team);
   const [saveError, setSaveError] = useState(false);
   const view = useRef(myTeam);
-  const saved = useRef({ raw: initialAlly.raw, revision: 0, team: myTeam });
+  const saved = useRef({ raw: initialAlly.raw, revision: 0, generation: 0, team: myTeam });
   const pending = useRef<TeamUpdate[]>([]);
   const saving = useRef(false);
   const notifications = useRef<BroadcastChannel | null>(null);
@@ -41,11 +41,13 @@ export function useSharedAllyTeam(buildDefault: () => PokemonSet[]) {
     setMyTeam(team);
   }, []);
 
-  const adoptSharedTeam = useCallback((raw: string | null, revision: number) => {
+  const adoptSharedTeam = useCallback((raw: string | null, revision: number, generation: number) => {
     const previous = saved.current;
-    if (revision < previous.revision) return false;
+    if (generation < previous.generation ||
+        (generation === previous.generation && revision < previous.revision)) return false;
     if (raw === previous.raw) {
       previous.revision = revision;
+      previous.generation = generation;
       return false;
     }
     const restored = loadAllyTeam(raw);
@@ -58,7 +60,7 @@ export function useSharedAllyTeam(buildDefault: () => PokemonSet[]) {
       allyEdits.current[slot] = undefined;
       return pokemon;
     });
-    saved.current = { raw, revision, team };
+    saved.current = { raw, revision, generation, team };
     return true;
   }, []);
 
@@ -70,22 +72,23 @@ export function useSharedAllyTeam(buildDefault: () => PokemonSet[]) {
         await withAllyTeamLock(async () => {
           let count = 0;
           let team = saved.current.team;
-          const merge = (raw: string | null, revision: number) => {
-            adoptSharedTeam(raw, revision);
+          const merge = (raw: string | null, revision: number, generation: number) => {
+            adoptSharedTeam(raw, revision, generation);
             count = pending.current.length;
             team = pending.current.slice(0, count).reduce((current, update) => update(current), saved.current.team);
             return JSON.stringify(serializeAllyTeam(team));
           };
-          const record = await accessAllyTeamRecord((current) =>
-            merge(current?.value ?? readAllyTeamValue(), current?.revision ?? 0),
+          const result = await accessAllyTeamRecord((current, generation) =>
+            merge(current?.value ?? readAllyTeamValue(), current?.revision ?? 0, generation),
           );
+          const record = result?.record;
           const legacy = readAllyTeamValue();
-          const value = record?.value ?? merge(legacy, 0);
+          const value = record?.value ?? merge(legacy, 0, 0);
           const mirror = writeAllyTeamValue(value, legacy);
           if (!record && mirror !== value) throw new Error('Could not write the local save');
           const revision = record?.revision ?? saved.current.revision;
           const changed = revision !== saved.current.revision;
-          saved.current = { raw: record?.value ?? mirror, revision, team };
+          saved.current = { raw: record?.value ?? mirror, revision, generation: result?.generation ?? 0, team };
           pending.current.splice(0, count);
           showTeam(pending.current.reduce((current, update) => update(current), team));
           if (changed) notifications.current?.postMessage(revision);
@@ -113,9 +116,10 @@ export function useSharedAllyTeam(buildDefault: () => PokemonSet[]) {
     let active = true;
     const refresh = async () => {
       try {
-        const record = await accessAllyTeamRecord();
+        const result = await accessAllyTeamRecord();
         if (!active || pending.current.length) return;
-        if (adoptSharedTeam(record?.value ?? readAllyTeamValue(), record?.revision ?? 0)) {
+        const record = result?.record;
+        if (adoptSharedTeam(record?.value ?? readAllyTeamValue(), record?.revision ?? 0, result?.generation ?? 0)) {
           showTeam(saved.current.team);
         }
       } catch {
