@@ -9,7 +9,7 @@ import { calcStat, speedFromInvestment } from './lib/speedCalc';
 import { hydrateAllyTeam, serializeAllyTeam } from './lib/allyTeamStorage';
 import { useSharedAllyTeam } from './lib/useSharedAllyTeam';
 import { loadBattleSession, refreshBattleTeam, saveBattleSession, type BattlePreview } from './lib/battleSession';
-import { lineupsDiffer } from './lib/battleLineup';
+import { lineupsDiffer, retainAlignedLineup } from './lib/battleLineup';
 import {
   recognizeEnemyTeamFromCanvas,
   CONFIDENCE_THRESHOLD,
@@ -658,10 +658,11 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           });
         }));
         if (id !== requestId.current) return;
-        if (liveSlots) replaceLivePreview({ slots: liveSlots, deviceKey: videoDeviceKeyRef.current });
         const newRound = fresh || (recognizedSlots !== null && lineupsDiffer(recognizedSlots, slots));
-        if (newRound || !recognizedSlots || slots.filter(Boolean).length >= recognizedSlots.filter(Boolean).length) {
-          setRecognizedSlots(slots);
+        const confirmedSlots = !newRound && recognizedSlots ? retainAlignedLineup(recognizedSlots, slots) : slots;
+        if (liveSlots) replaceLivePreview({ slots: confirmedSlots, deviceKey: videoDeviceKeyRef.current });
+        if (newRound || !recognizedSlots || confirmedSlots.filter(Boolean).length >= recognizedSlots.filter(Boolean).length) {
+          setRecognizedSlots(confirmedSlots);
         }
         if (newRound) {
           setRound((previous) => previous + 1);
@@ -671,13 +672,20 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           setTrickRoom(false);
         }
         const edited = next.map((_, slot) => enemyEdits.current[slot] !== editsAtStart[slot]);
-        setEnemyTeam((prev) => next.map((result, slot) => edited[slot] ? {
-          ...prev[slot],
-          thumbnailDataUrl: result.thumbnailDataUrl ?? prev[slot].thumbnailDataUrl,
-        } : result));
+        const retained = confirmedSlots.map((key, slot) => {
+          const previous = enemyTeam[slot];
+          // The strongest previous scan can predate a weaker result with a different order.
+          return !edited[slot] && key !== null && slots[slot] === null && previous.identified &&
+            (previous.speciesKey === key || previous.confidence === 1);
+        });
+        setEnemyTeam((prev) => next.map((result, slot) => {
+          if (retained[slot]) return prev[slot];
+          if (!edited[slot]) return result;
+          return { ...prev[slot], thumbnailDataUrl: result.thumbnailDataUrl ?? prev[slot].thumbnailDataUrl };
+        }));
         setScarfSlot((slot) => {
           if (slot === null) return null;
-          if (edited[slot]) return slot;
+          if (edited[slot] || retained[slot]) return slot;
           const previous = enemyTeam[slot];
           const result = next[slot];
           return !newRound && result.identified && previous.speciesKey === result.speciesKey &&
@@ -687,9 +695,11 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
         setHoveredEnemy(null);
         const hit = next.filter((pokemon, slot) => !edited[slot] && pokemon.identified).length;
         const manual = edited.filter(Boolean).length;
+        const reused = retained.filter(Boolean).length;
         const recognition = `辨認 ${hit}/${next.length}`;
         const preserved = manual ? ` · 保留 ${manual} 個手動欄位` : '';
-        setStatus(`${recognition}${preserved}${newRound && !fresh ? ' · 新一局' : ''}`);
+        const carried = reused ? ` · 沿用 ${reused} 格` : '';
+        setStatus(`${recognition}${preserved}${carried}${newRound && !fresh ? ' · 新一局' : ''}`);
       } catch {
         if (id === requestId.current) setStatus('辨認失敗');
       } finally {

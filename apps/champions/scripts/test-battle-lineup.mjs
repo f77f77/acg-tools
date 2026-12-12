@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { lineupsDiffer } from '../src/lib/battleLineup.ts';
+import { lineupsDiffer, retainAlignedLineup } from '../src/lib/battleLineup.ts';
 
 const full = ['froslass', 'garchomp', 'basculegion', 'kingambit', 'sneasler', 'golisopod'];
 
@@ -26,4 +26,23 @@ test('duplicate identification counts toward the available slots exactly once pe
   const first = ['greninja', null, 'heatran', 'basculegion', 'sneasler', 'kingambit'];
   assert.equal(lineupsDiffer(first, ['greninja', 'greninja', 'heatran', null, null, null]), false);
   assert.equal(lineupsDiffer(first, ['greninja', 'greninja', 'heatran', 'garchomp', null, null]), true);
+});
+
+test('an aligned rescan carries missing positions and can add new confirmed positions', () => {
+  assert.deepEqual(retainAlignedLineup(full, [null, ...full.slice(1)]), full);
+  const previous = [null, ...full.slice(1)];
+  const current = [...full.slice(0, 5), null];
+  assert.deepEqual(retainAlignedLineup(previous, current), full);
+});
+
+test('reordering, a different species or weak positional evidence cannot carry old positions', () => {
+  const reordered = [full[1], full[0], null, ...full.slice(3)];
+  const changed = ['heatran', null, ...full.slice(2)];
+  const tooWeak = [...full.slice(0, 3), null, null, null];
+  for (const current of [reordered, changed, tooWeak]) {
+    assert.deepEqual(retainAlignedLineup(full, current), current);
+  }
+  const previous = [null, ...full.slice(1)];
+  const moved = [full[1], null, ...full.slice(2)];
+  assert.deepEqual(retainAlignedLineup(previous, moved), moved);
 });

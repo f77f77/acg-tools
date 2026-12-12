@@ -58,6 +58,39 @@ try {
     await manual.click(recognize);
     await manual.waitForFunction(() => document.querySelector('.capture-result').textContent.includes('辨認 6/6'));
   }
+  async function scanMaskedImage(filename, coveredSlots, expectedStatus) {
+    const oldSource = await manual.$eval('.capture-preview__still', ({ src }) => src);
+    await manual.$eval('input[type=file]', async (input, filename, coveredSlots) => {
+      const image = new Image();
+      image.src = new URL(`fixtures/${filename}`, document.baseURI).href;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      // Hide the selected sprites while leaving the card bands and type icons visible.
+      const pitch = 0.699 / 6;
+      context.fillStyle = '#613149';
+      for (const slot of coveredSlots) {
+        context.fillRect(canvas.width * 0.832, canvas.height * (0.137 + pitch * (slot + 0.03)),
+          canvas.width * 0.074, canvas.height * pitch * 0.94);
+      }
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve));
+      const files = new DataTransfer();
+      files.items.add(new File([blob], 'partly-covered.png', { type: 'image/png' }));
+      input.files = files.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, filename, coveredSlots);
+    await manual.waitForFunction((oldSource) => {
+      const image = document.querySelector('.capture-preview__still');
+      return image?.src !== oldSource && image?.complete && image?.naturalWidth;
+    }, {}, oldSource);
+    await manual.waitForSelector(`${recognize}:enabled`);
+    await manual.$eval(recognize, (button) => button.click());
+    await manual.waitForFunction(() => /辨認 \d\/6/.test(document.querySelector('.capture-result').textContent));
+    assert.equal(await manual.$eval('.capture-result', (node) => node.textContent.trim()), expectedStatus);
+  }
   await scanImage(fixture);
   const originalEnemyTeam = await readTeam(manual);
   await manual.select(`${card}:nth-child(1) ${species}`, 'heatran');
@@ -76,17 +109,29 @@ try {
   assert.equal(await readComparison(manual), currentComparison);
   assert.equal(await manual.$eval(scarf, (button) => button.getAttribute('aria-pressed')), 'true');
 
-  await scanImage(otherFixture);
-  assert.deepEqual(await readTeam(manual), ['chesnaught', 'mimikyu', 'ninetalesalola', 'swampert', 'typhlosionhisui', 'greninja']);
+  await manual.select(form, 'garchomp-mega');
+  await scanMaskedImage('team-preview-live-latest.jpg', [1, 2], '辨認 4/6 · 沿用 2 格');
+  assert.deepEqual(await readTeam(manual), originalEnemyTeam);
+  assert.equal(await manual.$eval(form, (field) => field.value), 'garchomp-mega');
+  assert.equal(await manual.$eval(scarf, (button) => button.getAttribute('aria-pressed')), 'true');
+  assert.deepEqual(await readWinds(manual), [true, true]);
+  assert.equal(await readRoom(manual), true);
+  console.log('An aligned 4/6 rescan preserves both obscured Pokémon, their Mega and Scarf assumptions, and the field');
+
+  const differentTeam = ['chesnaught', 'mimikyu', 'ninetalesalola', 'swampert', 'typhlosionhisui', 'greninja'];
+  await scanMaskedImage('team-preview-test-2.jpg', [2], '辨認 5/6 · 新一局');
+  assert.deepEqual(await readTeam(manual), differentTeam.map((key, slot) => slot === 2 ? '' : key));
   assert.deepEqual(await readWinds(manual), [false, false], 'Manual recognition of a different lineup resets both Tailwinds');
   assert.equal(await readRoom(manual), false);
   assert.equal(await manual.$('.speed-context'), null);
   assert.equal(await manual.$('.panel--enemy .scarf-toggle[aria-pressed="true"]'), null);
   assert.match(await manual.$eval('.capture-result', (node) => node.textContent), /新一局/);
+  await scanImage(otherFixture);
+  assert.deepEqual(await readTeam(manual), differentTeam);
   const manualSave = await manual.evaluate((key) => sessionStorage.getItem(key), storageKey);
   assert(manualSave && Buffer.byteLength(manualSave) < 12000 && !manualSave.includes('data:image'));
   assert.deepEqual(JSON.parse(manualSave).recognizedSlots, await readTeam(manual));
-  console.log('Manual recognition preserves the field for the same reloaded lineup and resets it for a different lineup');
+  console.log('Manual recognition preserves the field for the same lineup and resets it even for a partly obscured new lineup');
 
   await manual.evaluate((key, snapshot) => {
     const legacy = JSON.parse(snapshot);
