@@ -199,6 +199,8 @@ Results: `docs/match-seed-results.md`
 
 Paste a Showdown team, a JSON array, or a JSON object with a `team` or `pokemon` array. A JSON entry can use the exact `formKey`, such as `garchomp-mega`. Import errors show by the input and preserve the current team. To clear the team deliberately, import `[]`.
 
+For JSON `evs`, set `evsArePts` to `true` for Champions stat points or `false` for traditional EVs. The `evPts` field declares Champions stat points by default. When a paste omits the unit, the assistant infers it from the values.
+
 ## Pokémon data JSON (PokéAPI + CBD allowlist)
 
 Offline species / move tables live under `data/` (mirrored to `public/data/` for the web app):

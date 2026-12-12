@@ -77,8 +77,11 @@ function parseMoveList(names: string[], fallbackType: string): MoveSlot[] {
 }
 
 function evsFromUnknown(row: Record<string, unknown>): { evs?: Partial<Stats>; evsArePts?: boolean } {
-  const raw = row.evs ?? row.EVs ?? row.evPts;
-  if (!raw || typeof raw !== 'object') return {};
+  const rawEvs = row.evs ?? row.EVs;
+  const raw = rawEvs ?? row.evPts;
+  const namedPoints = rawEvs == null && row.evPts != null ? true : undefined;
+  const evsArePts = typeof row.evsArePts === 'boolean' ? row.evsArePts : namedPoints;
+  if (!raw || typeof raw !== 'object') return { evsArePts };
   const src = raw as Record<string, unknown>;
   const evs: Partial<Stats> = {};
   for (const [k, v] of Object.entries(src)) {
@@ -88,8 +91,7 @@ function evsFromUnknown(row: Record<string, unknown>): { evs?: Partial<Stats>; e
       evs[key as StatKey] = n;
     }
   }
-  if (!Object.keys(evs).length) return {};
-  return { evs, evsArePts: inferEvsArePts(evs) };
+  return { evs: Object.keys(evs).length ? evs : undefined, evsArePts };
 }
 
 function buildImportedSet(
