@@ -280,6 +280,7 @@ try {
 
   const team = () => page.$$eval('.panel--enemy .pkmn-card__species-select', (fields) => fields.map(({ value }) => value));
   const originalTeam = await team();
+  const replacementTeam = ['chesnaught', 'mimikyu', 'ninetalesalola', 'swampert', 'typhlosionhisui', 'greninja'];
   await page.evaluate(async () => {
     const test = window.captureTest;
     test.captureInputId = 'first-capture-card';
@@ -356,7 +357,7 @@ try {
   await waitForStatus('擷取中');
   await page.click(recognize);
   await page.waitForFunction(() => document.querySelector('.capture-result').textContent.includes('辨認 6/6'));
-  assert.deepEqual(await team(), ['chesnaught', 'mimikyu', 'ninetalesalola', 'swampert', 'typhlosionhisui', 'greninja']);
+  assert.deepEqual(await team(), replacementTeam);
   console.log('A shortcut cannot start on a muted track; recovery recognizes the replacement team 6/6');
 
   const waitForAutoPhase = (phase) => page.waitForFunction((phase) =>
@@ -370,21 +371,28 @@ try {
     }, muted);
     await waitForStatus(muted ? '畫面中斷' : '擷取中');
   }
-  async function setVideoImage(filename, fill = '#000', neutralTitle = false) {
-    await page.evaluate(async (filename, fill, neutralTitle) => {
+  async function setVideoImage(filename, fill = '#000', { neutralTitle = false, markFrame = false } = {}) {
+    await page.evaluate(async (filename, fill, neutralTitle, markFrame) => {
       const test = window.captureTest;
       if (filename) {
         const image = new Image();
         image.src = new URL(`fixtures/${filename}`, document.baseURI).href;
         await image.decode();
-        if (neutralTitle) {
+        if (neutralTitle || markFrame) {
           const copy = document.createElement('canvas');
           copy.width = image.naturalWidth;
           copy.height = image.naturalHeight;
           const context = copy.getContext('2d');
           context.drawImage(image, 0, 0);
-          context.fillStyle = '#202020';
-          context.fillRect(copy.width * 0.44, 0, copy.width * 0.12, copy.height * 0.07);
+          if (neutralTitle) {
+            context.fillStyle = '#202020';
+            context.fillRect(copy.width * 0.44, 0, copy.width * 0.12, copy.height * 0.07);
+          }
+          if (markFrame) {
+            // Identify this test frame outside the recognition regions.
+            context.fillStyle = '#ff00ff';
+            context.fillRect(0, 0, 16, 16);
+          }
           test.captureImage = copy;
         } else {
           test.captureImage = image;
@@ -394,7 +402,7 @@ try {
         test.captureFill = fill;
       }
       test.drawCapture();
-    }, filename, fill, neutralTitle);
+    }, filename, fill, neutralTitle, markFrame);
   }
   const winds = '.speed-axis__tw input';
   const scarf = '.panel--enemy .pkmn-card:nth-child(5) button.scarf-toggle';
@@ -447,7 +455,7 @@ try {
   await setVideoImage(null, '#90bfd9');
   await setMuted(false);
   await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 2000)));
-  await setVideoImage('team-preview-live-latest.jpg', undefined, true);
+  await setVideoImage('team-preview-live-latest.jpg', undefined, { neutralTitle: true });
   await waitForAutoPhase('已鎖定');
   assert.deepEqual(await team(), originalTeam);
   assert.deepEqual(await readWinds(), [false, false], 'An observed departure allows the same team to start a new battle');
@@ -488,9 +496,26 @@ try {
   console.log('A different capture device opens a new battle even if its first preview shows the same lineup');
 
   await toggleAutomatic();
-  await setVideoImage('team-preview-test-2.jpg');
+  await setVideoImage('team-preview-test-2.jpg', undefined, { markFrame: true });
+  // A canvas update may still be in transit to the video when the scan starts.
+  await page.waitForFunction((selector) => {
+    const video = document.querySelector(selector);
+    if (!video?.videoWidth) return false;
+    const sample = document.createElement('canvas');
+    sample.width = 1;
+    sample.height = 1;
+    const context = sample.getContext('2d', { willReadFrequently: true });
+    context.drawImage(video, 8, 8, 1, 1, 0, 0, 1, 1);
+    const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+    return red > 200 && green < 50 && blue > 200;
+  }, {}, captureVideo);
+  await page.waitForSelector(`${recognize}:enabled`);
   await page.click(recognize);
-  await page.waitForFunction(() => document.querySelector('.capture-result').textContent.includes('辨認 6/6'));
+  await page.waitForFunction((expected) => {
+    const slots = document.querySelectorAll('.panel--enemy .pkmn-card__species-select');
+    return document.querySelector('.capture-result').textContent.includes('辨認 6/6') &&
+      slots.length === expected.length && Array.from(slots).every(({ value }, index) => value === expected[index]);
+  }, {}, replacementTeam);
   await page.select('.panel--enemy .pkmn-card:first-child .pkmn-card__species-select', 'heatran');
   await setWinds();
   await setMuted(true);
@@ -506,7 +531,7 @@ try {
   await waitForAutoPhase('待命');
   await setMuted(false);
   await waitForAutoPhase('已鎖定');
-  assert.deepEqual(await team(), ['chesnaught', 'mimikyu', 'ninetalesalola', 'swampert', 'typhlosionhisui', 'greninja']);
+  assert.deepEqual(await team(), replacementTeam);
   assert.deepEqual(await readWinds(), [false, false]);
   console.log('Next round clears the previous preview so an interrupted capture can fill the new team');
 
