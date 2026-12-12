@@ -63,6 +63,32 @@ try {
   assert.equal(await page.$eval(allySpeed, (field) => field.labels[0].textContent), '面板 Spe');
   console.log('Showdown Choice Scarf changes the speed axis from 169 to 253 while the stat field stays at 169');
 
+  const teamKey = 'pkmn-ally-team-v1';
+  const readSavedSpeed = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key))?.[0]?.speed, teamKey);
+  const waitSavedSpeed = (expected) => page.waitForFunction((key, expected) =>
+    JSON.parse(localStorage.getItem(key))?.[0]?.speed === expected, { polling: 50 }, teamKey, expected);
+  await waitSavedSpeed(169);
+  await page.focus(allySpeed);
+  for (const value of ['301', '-1', '12.5', '1e308']) {
+    await setPanelSpeed(value);
+    assert(await page.$eval(allySpeed, (field) => field.getAttribute('aria-invalid') === 'true' &&
+      /0 至 300 的整數/.test(document.getElementById(field.getAttribute('aria-describedby'))?.textContent ?? '')));
+    assert.equal(await readSavedSpeed(), 169);
+    assert.match(await readComparison(), /253/);
+  }
+  await page.$eval(allySpeed, (field) => field.blur());
+  await waitSpeed(169);
+  assert.equal(await page.$eval(allySpeed, (field) => field.getAttribute('aria-invalid')), 'false');
+  await setPanelSpeed(300);
+  await waitSavedSpeed(300);
+  assert.match(await readComparison(), /450/);
+  await setPanelSpeed('');
+  await waitSavedSpeed(0);
+  assert.equal(await page.$('.speed-context'), null);
+  await setPanelSpeed(169);
+  await waitSavedSpeed(169);
+  console.log('Out-of-range manual drafts retain the chart and saved value; 300 and clearing still work');
+
   await page.select(allyForm, 'garchomp-mega');
   await waitSpeed(158);
   assert.match(await readComparison(), /158/);

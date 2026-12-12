@@ -8,6 +8,7 @@ import {
   applySpeedModifiers,
   enemySpeedBands,
   isChoiceScarf,
+  isPanelSpeed,
 } from '../lib/speedCalc';
 import { placeSpeedMarkers, speedTickValues } from '../lib/speedAxisLayout';
 import { sheetSpriteDataUrl } from '../lib/spriteSheet';
@@ -67,7 +68,7 @@ export function SpeedAxis({
 
   const allies = myTeam.slice(0, 6).flatMap((pokemon, index) => {
     const speed = pokemon.speed ?? 0;
-    if (!pokemon.identified || !Number.isFinite(speed) || speed <= 0) return [];
+    if (!pokemon.identified || !isPanelSpeed(speed) || speed === 0) return [];
     const scarf = isChoiceScarf(pokemon.item) && !megaShortLabel(pokemon.formKey ?? '');
     return [{ pokemon, index, scarf, speed: applySpeedModifiers(speed, allyTailwind, scarf) }];
   });

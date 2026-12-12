@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import type { HeldItemSlot, PokemonFormOption, PokemonSet, PokemonType, StatKey } from '../types';
 import { ALL_TYPES, TYPE_COLORS, defensiveMatchups } from '../lib/typeChart';
 import { typeIconUrl } from '../lib/typeIcons';
-import { calcAllStats } from '../lib/speedCalc';
+import { calcAllStats, isPanelSpeed, MAX_PANEL_SPEED } from '../lib/speedCalc';
 import { formatSpeciesLabel, megaShortLabel } from '../lib/species';
 import { getMoveDetails, MOVES_SOURCE_LABEL, sortByUsageDesc, splitHeldItemUsage } from '../lib/movesCache';
 import { useSheetSprite } from '../lib/useSheetSprite';
@@ -294,6 +294,46 @@ function MatchupRows({ matchups }: { matchups: Record<PokemonType, number> }) {
 }
 
 
+function PanelSpeedInput({ speed, onChange }: { speed: number; onChange: (speed: number) => void }) {
+  const id = useId();
+  const errorId = `${id}-error`;
+  const [rejected, setRejected] = useState<{ value: string; lastSpeed: number } | null>(null);
+  const draft = rejected?.lastSpeed === speed ? rejected : null;
+
+  return (
+    <>
+      <div className="pkmn-card__speed-input" onClick={(event) => event.stopPropagation()}>
+        <label htmlFor={id}>面板 Spe</label>
+        <input
+          id={id}
+          type="number"
+          min={0}
+          max={MAX_PANEL_SPEED}
+          step={1}
+          value={draft?.value ?? (speed || '')}
+          placeholder="手填"
+          title="填寫遊戲面板顯示的速度，圍巾及順風由速度軸計算"
+          aria-invalid={draft !== null}
+          aria-describedby={draft ? errorId : undefined}
+          onChange={({ currentTarget: input }) => {
+            const value = input.value === '' && !input.validity.badInput ? 0 : input.valueAsNumber;
+            if (!isPanelSpeed(value)) {
+              setRejected({ value: input.value, lastSpeed: speed });
+              return;
+            }
+            setRejected(null);
+            onChange(value);
+          }}
+          onBlur={() => setRejected(null)}
+        />
+      </div>
+      <div id={errorId} role="status">
+        {draft && <p className="error-text">請輸入 0 至 {MAX_PANEL_SPEED} 的整數。</p>}
+      </div>
+    </>
+  );
+}
+
 export function PokemonCard({
   pokemon,
   variant,
@@ -308,7 +348,6 @@ export function PokemonCard({
   toggleScarf,
   onSelect,
 }: Props) {
-  const speedInputId = useId();
   const stats = calcAllStats(pokemon.baseStats, pokemon.evs, pokemon.nature, pokemon.evsArePts);
   const maxStat = Math.max(150, ...Object.values(pokemon.baseStats));
   const matchups = pokemon.types.length ? defensiveMatchups(pokemon.types) : null;
@@ -511,20 +550,7 @@ export function PokemonCard({
       </header>
       {statsEl}
       {variant === 'my' && onSpeedChange && (
-        <div className="pkmn-card__speed-input" onClick={(e) => e.stopPropagation()}>
-          <label htmlFor={speedInputId}>面板 Spe</label>
-          <input
-            id={speedInputId}
-            type="number"
-            min={0}
-            max={300}
-            value={pokemon.speed || ''}
-            placeholder="手填"
-            title="填寫遊戲面板顯示的速度，圍巾及順風由速度軸計算"
-            onChange={(e) => onSpeedChange(Number(e.target.value) || 0)}
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
+        <PanelSpeedInput key={pokemon.formKey ?? pokemon.species} speed={pokemon.speed} onChange={onSpeedChange} />
       )}
     </div>
   );
