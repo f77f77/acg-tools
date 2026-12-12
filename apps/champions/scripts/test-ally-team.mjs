@@ -113,15 +113,16 @@ try {
   const before = await readStored(page);
   await openImport(page);
 
+  const invalidSpeeds = ['1e309', '-1e309', '1e308', '-1', '300.5', '301', '"301"'];
   for (const text of ['[{"species":', '{"other":[]}', '{"team":[null]}', '{"team":[{}]}',
-    '[{"species":"Garchomp","speed":1e309}]', '[{"species":"Garchomp","speed":-1e309}]']) {
+    ...invalidSpeeds.map((speed) => `[{"species":"Garchomp","speed":${speed}}]`)]) {
     await importText(page, text);
     assert.deepEqual(await readStored(page), before, `The existing team should survive ${text}`);
     assert.equal(await page.$eval(importer, (area) => area.getAttribute('aria-invalid')), 'true');
     assert.equal(await page.$eval(importer, (area) => document.activeElement === area), true);
     assert(await page.$eval(`${panel} .import-box [role="status"]`, (status) => status.textContent.trim().length > 0));
   }
-  console.log('Malformed JSON and non-finite speeds preserve the team and show an accessible error');
+  console.log('Malformed JSON and invalid panel speeds preserve the team and show an accessible error');
 
   const importStatus = `${panel} .import-box [role="status"]`;
   const confirmationVisible = () => page.$$eval(`${panel} button`, (buttons) =>
@@ -372,6 +373,45 @@ try {
   assert.equal(await mega.$eval(secondSpeed, (field) => field.value), '112');
   await megaContext.close();
   console.log('Mega survives offline reload with speed 139 and keeps the offline edit to 147; missing speed uses Mega stats (112)');
+
+  const rangeContext = await browser.createBrowserContext();
+  const oldSpeeds = [{ ...seed[0], item: 'Choice Scarf', speed: 1e308 }, { ...savedMega, speed: 300 }, { ...savedMega, speed: 0 }];
+  const repaired = await newPanel(rangeContext, oldSpeeds);
+  async function waitForRepairedSpeeds(tab) {
+    try {
+      await tab.waitForFunction((key) => {
+        const saved = JSON.parse(localStorage.getItem(key));
+        return saved?.[0]?.speed === 97 && saved?.[1]?.speed === 300 && saved?.[2]?.speed === 0;
+      }, { polling: 50 }, teamKey);
+    } catch (error) {
+      const saved = (await readStored(tab))?.slice(0, 3).map(({ formKey, speed }) => ({ formKey, speed }));
+      throw new Error(`Expected repaired, upper-limit and cleared speeds: ${JSON.stringify(saved)}`, { cause: error });
+    }
+  }
+  await repaired.goto(base, { waitUntil: 'networkidle0' });
+  await waitForRepairedSpeeds(repaired);
+  await repaired.evaluate((key, rows) => new Promise((resolve, reject) => {
+    const open = indexedDB.open('champions-ally-team', 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const tx = db.transaction('teams', 'readwrite');
+      tx.objectStore('teams').put({ value: JSON.stringify(rows), revision: 50 }, 'current');
+      tx.oncomplete = () => { db.close(); localStorage.removeItem(key); resolve(); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+    };
+  }), teamKey, oldSpeeds);
+  await repaired.close();
+  const fromDatabase = await newPanel(rangeContext);
+  await fromDatabase.goto(base, { waitUntil: 'networkidle0' });
+  await waitForRepairedSpeeds(fromDatabase);
+  const [repairedHeatran, preservedMega] = await readStored(fromDatabase);
+  assert.equal(repairedHeatran.item, 'Choice Scarf');
+  assert.equal(repairedHeatran.moves[0].id, 'protect');
+  assert.equal(preservedMega.formKey, 'garchomp-mega');
+  assert.equal(await fromDatabase.$eval(firstSpeed, (field) => field.value), '97');
+  await rangeContext.close();
+  console.log('Old browser and IndexedDB saves recalculate the invalid speed and preserve the team, 300 and 0');
 
   const sharedContext = await browser.createBrowserContext();
   const slowTab = await newPanel(sharedContext, seed);

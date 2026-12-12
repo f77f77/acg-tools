@@ -373,7 +373,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
     updateTeam((prev) => {
       const current = prev[index];
       if (current?.speciesKey !== selected.speciesKey || (current?.formKey ?? current?.speciesKey) !== form) return prev;
-      return prev.map((pokemon, slot) => slot === index ? { ...pokemon, speed } : pokemon);
+      return prev.map((pokemon, slot) => slot === index ? { ...pokemon, speed, speedCleared: speed === 0 } : pokemon);
     });
   }, [myTeam, updateTeam]);
 

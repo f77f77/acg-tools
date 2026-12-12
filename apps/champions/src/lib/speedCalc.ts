@@ -190,6 +190,12 @@ export function applySpeedModifiers(spe: number, tailwind: boolean, scarf: boole
   return scarf ? Math.floor(fieldSpeed * 1.5) : fieldSpeed;
 }
 
+export const MAX_PANEL_SPEED = 300;
+
+export function isPanelSpeed(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_PANEL_SPEED;
+}
+
 export const SPEED_AXIS_MIN = 20;
 export const SPEED_AXIS_MAX = 220;
 /** Axis ceiling when any side has Tailwind so doubled Spe still fits. */

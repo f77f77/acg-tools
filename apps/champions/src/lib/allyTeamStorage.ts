@@ -1,6 +1,6 @@
 import { emptySlot, type HeldItemSlot, type MoveSlot, type PokemonSet, type Stats } from '../types';
 import { findSpecies, speciesToSet } from './species';
-import { inferEvsArePts, speedFromInvestment } from './speedCalc';
+import { inferEvsArePts, isPanelSpeed, speedFromInvestment } from './speedCalc';
 
 export const ALLY_TEAM_STORAGE_KEY = 'pkmn-ally-team-v1';
 
@@ -32,7 +32,7 @@ export function serializeAllyTeam(team: PokemonSet[]): StoredAllySlot[] {
     evsArePts: p.evsArePts,
     nature: p.nature,
     // An unresolved form's placeholder speed should not become an explicit value.
-    speed: p.speed !== 0 || p.baseStats.spe > 0 ? p.speed : undefined,
+    speed: p.speed !== 0 || p.baseStats.spe > 0 || p.speedCleared ? p.speed : undefined,
     moves: p.moves,
     movesSource: p.movesSource,
     identified: p.identified,
@@ -61,7 +61,7 @@ export function hydrateAllyTeam(raw: unknown): PokemonSet[] | null {
       ? row.moves.filter((move) => typeof move?.name === 'string' && typeof move.type === 'string')
       : undefined;
     const movesSource = row.movesSource === 'team' || row.movesSource === 'usage' ? row.movesSource : undefined;
-    const speed = typeof row.speed === 'number' && Number.isFinite(row.speed) ? row.speed : undefined;
+    const speed = isPanelSpeed(row.speed) ? row.speed : undefined;
     const sp = (row.speciesKey && findSpecies(row.speciesKey)) || (row.species ? findSpecies(row.species) : undefined);
     if (!sp) {
       out.push({
@@ -75,6 +75,7 @@ export function hydrateAllyTeam(raw: unknown): PokemonSet[] | null {
         evsArePts: row.evsArePts,
         nature: row.nature,
         speed: speed ?? 0,
+        speedCleared: speed === 0,
         moves: moves ?? empty.moves,
         movesSource,
         identified: Boolean(row.identified ?? row.speciesKey),
@@ -104,6 +105,7 @@ export function hydrateAllyTeam(raw: unknown): PokemonSet[] | null {
       types: form?.types ?? (missingForm ? [] : base.types),
       baseStats,
       speed: speed ?? (baseStats.spe > 0 ? speedFromInvestment(baseStats.spe, base) : 0),
+      speedCleared: speed === 0,
     });
   }
   return out;

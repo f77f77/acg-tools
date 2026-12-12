@@ -3,7 +3,7 @@ import type { MoveSlot, PokemonSet, StatKey, Stats } from '../types';
 import { resolveImportSpecies, speciesToSet } from './species';
 import { getMoveDetails } from './movesCache';
 import { TYPE_ID_TO_ZH, type TypeIconId } from './typeIcons';
-import { inferEvsArePts, speedFromInvestment } from './speedCalc';
+import { inferEvsArePts, isPanelSpeed, MAX_PANEL_SPEED, speedFromInvestment } from './speedCalc';
 
 const EV_STAT_ALIASES: Record<string, StatKey> = {
   hp: 'hp',
@@ -205,13 +205,13 @@ function parseJsonTeam(raw: string): TeamImportResult {
         return typeof label === 'string' ? label : '';
       })
       : [];
-    const speed = typeof row.speed === 'number' ? row.speed : undefined;
-    if (speed !== undefined && !Number.isFinite(speed)) {
-      return { error: `JSON 隊伍第 ${i + 1} 格的速度須為有限數值。` };
+    const speed = row.speed;
+    if (speed != null && !isPanelSpeed(speed)) {
+      return { error: `JSON 隊伍第 ${i + 1} 格的速度須為 0 至 ${MAX_PANEL_SPEED} 的整數。` };
     }
     const rawForm = row.formKey ?? row.form;
     const formHint = typeof rawForm === 'string' ? rawForm.trim() : undefined;
-    sets.push(buildImportedSet(i, name.trim(), { item, ability, evs, evsArePts, nature, moves, speed, formHint }));
+    sets.push(buildImportedSet(i, name.trim(), { item, ability, evs, evsArePts, nature, moves, speed: speed ?? undefined, formHint }));
   }
   return { team: padSix(sets) };
 }
