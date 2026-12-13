@@ -81,6 +81,7 @@ export interface PokemonSet {
 
 export interface RecognizeResult {
   slot: number;
+  typeIconsIncomplete?: boolean;
   confidence: number;
   /** 種族 key；低信心／低 margin／type veto → null → UI「未識別」 */
   speciesId?: string | null;

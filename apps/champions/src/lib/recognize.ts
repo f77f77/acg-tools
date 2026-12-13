@@ -173,7 +173,7 @@ interface TypeIconRaster {
 
 interface TypeIconTemplate {
   id: TypeIconId;
-  source: HTMLCanvasElement | null;
+  source: HTMLCanvasElement;
   cache: Map<number, TypeIconRaster>;
 }
 
@@ -210,8 +210,7 @@ const SEED_META: Record<string, string> = {
 export let PREVIEW_THUMB_TEMPLATES: ThumbTemplate[] = [];
 
 let loadPromise: Promise<ThumbTemplate[]> | null = null;
-let typeIconsPromise: Promise<TypeIconTemplate[]> | null = null;
-let TYPE_ICON_TEMPLATES: TypeIconTemplate[] = [];
+const typeIconLoads = new Map<TypeIconId, Promise<TypeIconTemplate | null>>();
 
 const TYPE_ICON_IDS: TypeIconId[] = [
   'normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison',
@@ -734,53 +733,54 @@ export async function loadPreviewThumbTemplates(
   }
 }
 
-async function loadTypeIconTemplates(force = false): Promise<TypeIconTemplate[]> {
-  if (!force && TYPE_ICON_TEMPLATES.length > 0) return TYPE_ICON_TEMPLATES;
-  if (!force && typeIconsPromise) return typeIconsPromise;
-  typeIconsPromise = (async () => {
-    const loaded: TypeIconTemplate[] = [];
-    for (const id of TYPE_ICON_IDS) {
-      loaded.push({ id, source: null, cache: new Map() });
-    }
-    // Keep native PNG pixels; downsample per scan size (mirrors Python LANCZOS).
-    await Promise.all(
-      loaded.map(async (t) => {
+// One network deadline per icon, shared by overlapping scans. A cancelled scan
+// stops waiting without aborting a replacement scan's request.
+async function fetchTypeIcon(id: TypeIconId): Promise<TypeIconTemplate | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch(`${typesBaseUrl()}${id}.png`, {
+          signal: controller.signal,
+          cache: attempt ? 'reload' : 'default',
+        });
+        if (!response.ok) continue;
+        const bitmap = await createImageBitmap(await response.blob());
         try {
-          const res = await fetch(`${typesBaseUrl()}${t.id}.png`);
-          if (!res.ok) return;
-          const blob = await res.blob();
-          const bmp = await createImageBitmap(blob);
-          const src = document.createElement('canvas');
-          src.width = bmp.width;
-          src.height = bmp.height;
-          const sctx = src.getContext('2d', { willReadFrequently: true })!;
-          sctx.clearRect(0, 0, src.width, src.height);
-          sctx.drawImage(bmp, 0, 0);
-          bmp.close();
-          t.source = src;
-          const c = document.createElement('canvas');
-          c.width = 32;
-          c.height = 32;
-          const ctx = c.getContext('2d', { willReadFrequently: true })!;
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.clearRect(0, 0, 32, 32);
-          ctx.drawImage(src, 0, 0, src.width, src.height, 0, 0, 32, 32);
-          const imageData = ctx.getImageData(0, 0, 32, 32);
-          t.cache.set(32, {
-            gray: toGray(imageData),
-            rgb: toRgbFloat(imageData),
-            mask: alphaMaskFromImageData(imageData, 128),
-          });
-        } catch {
-          /* ignore missing icon */
+          const source = document.createElement('canvas');
+          source.width = bitmap.width;
+          source.height = bitmap.height;
+          const ctx = source.getContext('2d', { willReadFrequently: true });
+          if (!ctx) return null;
+          ctx.drawImage(bitmap, 0, 0);
+          return { id, source, cache: new Map() };
+        } finally {
+          bitmap.close();
         }
-      }),
-    );
-    TYPE_ICON_TEMPLATES = loaded;
-    return loaded;
-  })();
-  return typeIconsPromise;
+      } catch {
+        if (controller.signal.aborted) break;
+      }
+    }
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadTypeIconTemplates(): Promise<TypeIconTemplate[]> {
+  const icons = await Promise.all(TYPE_ICON_IDS.map((id) => {
+    const cached = typeIconLoads.get(id);
+    if (cached) return cached;
+    const pending = fetchTypeIcon(id).then((icon) => {
+      if (!icon) typeIconLoads.delete(id);
+      return icon;
+    });
+    typeIconLoads.set(id, pending);
+    return pending;
+  }));
+  // Each scan keeps a stable set in canonical order, even if a later scan recovers an icon.
+  return icons.filter((icon): icon is TypeIconTemplate => icon !== null);
 }
 
 function loadRecognitionAssets(signal?: AbortSignal): Promise<[ThumbTemplate[], TypeIconTemplate[]]> {
@@ -798,7 +798,6 @@ function typeIconAtSize(t: TypeIconTemplate, size: number): TypeIconRaster | nul
   const hit = t.cache.get(size);
   if (hit) return hit;
   const src = t.source;
-  if (!src) return t.cache.get(32) ?? null;
   const out = document.createElement('canvas');
   out.width = size;
   out.height = size;
@@ -872,8 +871,9 @@ async function detectCardTypes(
   src: CanvasRenderingContext2D,
   card: { x: number; y: number; width: number; height: number },
   pauseIfNeeded: ReturnType<typeof recognitionSlice>,
+  icons: TypeIconTemplate[],
 ): Promise<DetectedCardTypes> {
-  if (TYPE_ICON_TEMPLATES.length === 0) return { hard: [], soft: [], scores: [] };
+  if (!icons.length) return { hard: [], soft: [], scores: [] };
   const compact = card.height < TEMPLATE_SIZE;
   const x0 = Math.floor(card.x + card.width * 0.55);
   // At small sizes the rightmost badge can reach the card edge.
@@ -895,7 +895,7 @@ async function detectCardTypes(
     isize = Math.min(isize, rh - 2, Math.max(16, Math.floor(rw / 2)));
     const step = compact ? 1 : Math.max(2, Math.floor(isize / 6));
     if (isize < 1) continue;
-    const rasters = TYPE_ICON_TEMPLATES.flatMap((template) => {
+    const rasters = icons.flatMap((template) => {
       const raster = typeIconAtSize(template, isize);
       return raster ? [{ template, raster, hits: [] as Hit[] }] : [];
     });
@@ -1636,7 +1636,7 @@ export async function recognizeEnemyTeamFromCanvas(
         (tune === DEFAULT_FINE_TUNE || !detectTeamPreviewCards(canvas))) {
       return emptyResults(0, 'not-team-preview');
     }
-    const [templates] = await loadRecognitionAssets(signal);
+    const [templates, icons] = await loadRecognitionAssets(signal);
     signal?.throwIfAborted();
     if (!templates.length) return emptyResults(0, 'no-templates');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -1654,7 +1654,7 @@ export async function recognizeEnemyTeamFromCanvas(
         // then square thumb via thumbRectInSlot (same geometry as thumbCssPercent).
         // Type veto uses full red card body (top-right icons) — panel geometry unchanged.
         const card = cardRect(panelPx, slot);
-        const detected = await detectCardTypes(ctx, card, pauseIfNeeded);
+        const detected = await detectCardTypes(ctx, card, pauseIfNeeded, icons);
         signal?.throwIfAborted();
         const detectedTypes = detected.hard;
         const tRect = thumbRectInSlot(card);
@@ -1708,6 +1708,9 @@ export async function recognizeEnemyTeamFromCanvas(
           species: null,
         });
       }
+    }
+    if (icons.length < TYPE_ICON_IDS.length) {
+      for (const result of results) result.typeIconsIncomplete = true;
     }
     return results;
   } catch {

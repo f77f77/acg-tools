@@ -147,6 +147,49 @@ try {
   await page.evaluate(() => window.recognitionTrace.resume());
   await expectRecognized(secondTeam);
   console.log('Switching screenshots stops the old scan and recognizes the new team 6/6');
+
+  await page.reload({ waitUntil: 'networkidle0' });
+  await page.evaluate(() => {
+    const original = window.fetch;
+    const counts = window.iconRequests = {};
+    window.fetch = (url, options) => {
+      const path = new URL(url, document.baseURI).pathname;
+      if (path.includes('/types/')) {
+        const name = path.split('/').pop();
+        const count = counts[name] = (counts[name] ?? 0) + 1;
+        if (name === 'ghost.png' && count === 1) return Promise.resolve(new Response('broken PNG'));
+        if (name === 'fairy.png' && count <= 2) return Promise.resolve(new Response('', { status: 503 }));
+        if (name === 'bug.png' && count === 1) {
+          return new Promise((_, reject) => options.signal.addEventListener('abort', () => {
+            window.iconAborted = true;
+            reject(options.signal.reason);
+          }, { once: true }));
+        }
+      }
+      return original(url, options);
+    };
+  });
+  await (await page.waitForSelector('input[type=file]')).uploadFile(second);
+  const start = Date.now();
+  await clickRecognize();
+  await page.waitForFunction(() => document.querySelector('.capture-result').textContent.includes('屬性圖示未齊'));
+  assert(Date.now() - start < 8000, 'A stalled icon must not hold the scan indefinitely');
+  assert(await page.evaluate(() => window.iconAborted));
+  const counts = () => page.evaluate(() => window.iconRequests);
+  const initial = await counts();
+  assert.equal(Object.keys(initial).length, 18);
+  for (const [name, count] of Object.entries(initial)) {
+    assert.equal(count, ['ghost.png', 'fairy.png'].includes(name) ? 2 : 1, name);
+  }
+  await clickRecognize();
+  await expectRecognized(secondTeam);
+  assert.doesNotMatch(await page.$eval('.capture-result', (el) => el.textContent), /圖示未齊/);
+  const recovered = { ...initial, 'fairy.png': 3, 'bug.png': 2 };
+  assert.deepEqual(await counts(), recovered);
+  await clickRecognize();
+  await expectRecognized(secondTeam);
+  assert.deepEqual(await counts(), recovered);
+  console.log('Failed, corrupt and stalled type icons recover without refetching successful assets');
 } finally {
   await browser.close();
 }
