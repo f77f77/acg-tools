@@ -1331,33 +1331,13 @@ export interface MatchTemplateResult {
   ahashCandCount?: number;
 }
 
-/**
- * 本地比對：aHash prefilter → 多尺度 NCC/SSD/aHash → hue 軟懲罰 → type 硬否決（低信心跳過）→ dynamic margin。
- * mask = 模板 alpha ∩ query 非黑。寧可 null 不要錯種。
- */
-async function matchTemplate(
-  hash: string,
+async function scoreTemplates(
+  cands: ThumbTemplate[],
   gray: Float32Array,
   queryHue: Float32Array,
+  compact: boolean,
   pauseIfNeeded: ReturnType<typeof recognitionSlice>,
-  detectedTypes: string[] = [],
-  softTypes: string[] = [],
-  compact = false,
-  pairedType?: string,
-): Promise<MatchTemplateResult> {
-  if (PREVIEW_THUMB_TEMPLATES.length === 0) {
-    const confidence = 0.12 + (hash.split('1').length % 7) * 0.01;
-    return {
-      speciesId: null,
-      speciesNameZh: null,
-      confidence,
-      detectedTypes,
-      rejectReason: 'no-templates',
-    };
-  }
-
-  const cands = ahashPrefilter(hash, PREVIEW_THUMB_TEMPLATES, detectedTypes);
-  const ahashIds = new Set(cands.map((t) => t.speciesId));
+) {
   const candidates = cands.map((template) => ({
     template,
     hueFactor: histDist(queryHue, template.hue) > HUE_DIST_THR ? HUE_PENALTY : 1,
@@ -1387,7 +1367,37 @@ async function matchTemplate(
     }
   }
 
-  const ranked = [...bestBySpecies.values()].sort((a, b) => b.confidence - a.confidence);
+  return [...bestBySpecies.values()].sort((a, b) => b.confidence - a.confidence);
+}
+
+/**
+ * 本地比對：aHash prefilter → 多尺度 NCC/SSD/aHash → hue 軟懲罰 → type 硬否決（低信心跳過）→ dynamic margin。
+ * mask = 模板 alpha ∩ query 非黑。寧可 null 不要錯種。
+ */
+async function matchTemplate(
+  hash: string,
+  gray: Float32Array,
+  queryHue: Float32Array,
+  pauseIfNeeded: ReturnType<typeof recognitionSlice>,
+  detectedTypes: string[] = [],
+  softTypes: string[] = [],
+  compact = false,
+  pairedType?: string,
+): Promise<MatchTemplateResult> {
+  if (PREVIEW_THUMB_TEMPLATES.length === 0) {
+    const confidence = 0.12 + (hash.split('1').length % 7) * 0.01;
+    return {
+      speciesId: null,
+      speciesNameZh: null,
+      confidence,
+      detectedTypes,
+      rejectReason: 'no-templates',
+    };
+  }
+
+  const cands = ahashPrefilter(hash, PREVIEW_THUMB_TEMPLATES, detectedTypes);
+  const ahashIds = new Set(cands.map((t) => t.speciesId));
+  const ranked = await scoreTemplates(cands, gray, queryHue, compact, pauseIfNeeded);
   let det = detectedTypes.slice();
   let soft = softTypes.slice();
   const topCandidates = ranked.slice(0, 8).map((c) => ({
@@ -1539,6 +1549,32 @@ async function matchTemplate(
     const typed = accepted.slice(0, 8).filter((c) => hasType(c, softPrimary));
     const promoted = trySoftPromote(typed, TYPE_TIE_MAX_GAP);
     if (promoted) return promoted;
+  }
+
+  // A weak badge can suggest additional templates without deciding the winner.
+  // Require a new candidate to beat the original field by the full visual margin.
+  if (!detectedTypes.length && softPrimary && top1.confidence >= CONFIDENCE_THRESHOLD) {
+    const missing = PREVIEW_THUMB_TEMPLATES.filter((template) =>
+      !ahashIds.has(template.speciesId) && template.types.includes(softPrimary),
+    );
+    if (missing.length) {
+      const extra = await scoreTemplates(missing, gray, queryHue, compact, pauseIfNeeded);
+      const [best, second] = extra;
+      const runnerUp = second && second.confidence > top1.confidence ? second : top1;
+      if (best && best.confidence - runnerUp.confidence >= requiredMargin(best.confidence)) {
+        return {
+          ...debug,
+          speciesId: best.speciesId,
+          speciesNameZh: best.speciesNameZh,
+          confidence: best.confidence,
+          margin: best.confidence - runnerUp.confidence,
+          altSpeciesId: runnerUp.speciesId,
+          detectedTypes: det,
+          rejectReason: null,
+          topCandidates: [...extra, ...ranked].sort((a, b) => b.confidence - a.confidence).slice(0, 8),
+        };
+      }
+    }
   }
 
   return {
