@@ -118,11 +118,18 @@ def is_visible_pixel(r: int, g: int, b: int, a: int, *, alpha_thr: int = 12, rgb
     return a > alpha_thr and (r + g + b) > rgb_sum_thr
 
 
+def _pixels(im: Image.Image):
+    # Pillow 12.1+ replaces getdata; keep older atlas build environments usable.
+    if hasattr(im, "get_flattened_data"):
+        return im.get_flattened_data()
+    return im.getdata()
+
+
 def trim_content(im: Image.Image, pad: int = 1, thr: int = 12) -> Image.Image:
     """Tight crop around opaque / non-black sprite pixels (handles black-bg sheets)."""
     rgba = im.convert("RGBA")
     w, h = rgba.size
-    px = list(rgba.getdata())
+    px = _pixels(rgba)
     xs: list[int] = []
     ys: list[int] = []
     for i, (r, g, b, a) in enumerate(px):
@@ -156,13 +163,8 @@ def crop_cell(sheet: Image.Image, rect: dict[str, int]) -> Image.Image:
     return sheet.crop((x, y, x + w, y + h))
 
 
-def crop_template(sheet: Image.Image, rect: dict[str, int], size: int = TEMPLATE_SIZE) -> Image.Image:
-    """In-memory cell crop → 64×64 contain (no per-file write).
-
-    If a TEMPLATE_SIZE image was packed centered in a larger cell (legacy pack),
-    extract it losslessly so we do not re-trim and change match scale.
-    Otherwise content-trim the official 128 cell and contain.
-    """
+def unpack_cell(sheet: Image.Image, rect: dict[str, int], size: int = TEMPLATE_SIZE) -> Image.Image:
+    """Extract legacy centered icons losslessly. Keep official cells at native size."""
     cell = crop_cell(sheet, rect).convert("RGBA")
     w, h = cell.size
     if w == size and h == size:
@@ -173,7 +175,7 @@ def crop_template(sheet: Image.Image, rect: dict[str, int], size: int = TEMPLATE
 
         def _vis(im: Image.Image) -> int:
             n = 0
-            for r, g, b, a in im.getdata():
+            for r, g, b, a in _pixels(im):
                 if is_visible_pixel(r, g, b, a):
                     n += 1
             return n
@@ -184,6 +186,14 @@ def crop_template(sheet: Image.Image, rect: dict[str, int], size: int = TEMPLATE
         # with dark bodies (Greninja) used to trip this and yield a head-only crop.
         if full_v > 0 and cen_v >= 0.9 * full_v:
             return centered
+    return cell
+
+
+def crop_template(sheet: Image.Image, rect: dict[str, int], size: int = TEMPLATE_SIZE) -> Image.Image:
+    """Contain a trimmed official sprite or return the original legacy icon."""
+    cell = unpack_cell(sheet, rect, size)
+    if cell.size == (size, size):
+        return cell
     return letterbox_rgba(cell, size)
 
 
