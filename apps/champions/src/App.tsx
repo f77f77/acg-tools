@@ -635,9 +635,16 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
         ) ? previousPreview.slots : null;
         const canFill = (slot: number) => resumed?.[slot] === null && slots[slot] !== null &&
           !enemyTeam[slot].identified && enemyEdits.current[slot] === editsAtStart[slot];
+        // A complete displayed team may contain earlier matches or manual edits.
+        // Only count species found in this frame, independently of the cards we keep.
+        const reportResume = (filled: number) => {
+          const hits = slots.filter(Boolean).length;
+          const added = filled ? ` · 補回 ${filled} 格` : '';
+          report(`復訊辨認 ${hits}/${slots.length}${added} · 保留對戰`);
+        };
         if (resumed && (!positionsAgree(resumed, slots) || !slots.some((_, slot) => canFill(slot)))) {
           previewWasInterrupted.current = false;
-          report('擷取已恢復，已保留目前對戰。');
+          reportResume(0);
           return;
         }
         const next = await Promise.all(species.map(async (sp, i): Promise<PokemonSet> => {
@@ -672,8 +679,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
             setRecognizedSlots(completed);
           }
           setEnemyTeam((prev) => prev.map((pokemon, slot) => fill[slot] ? next[slot] : pokemon));
-          const count = fill.filter(Boolean).length;
-          report(count ? `擷取已恢復，補回 ${count} 格，已保留目前對戰。` : '擷取已恢復，已保留目前對戰。');
+          reportResume(fill.filter(Boolean).length);
           return;
         }
         const newRound = fresh || (recognizedSlots !== null && lineupsDiffer(recognizedSlots, slots));

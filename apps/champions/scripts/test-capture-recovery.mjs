@@ -362,6 +362,7 @@ try {
 
   const waitForAutoPhase = (phase) => page.waitForFunction((phase) =>
     document.querySelector('.capture-result')?.title === phase, {}, phase);
+  const recoveryResult = () => page.$eval('.capture-result', (node) => node.textContent.trim());
   async function setMuted(muted) {
     await page.$eval(captureVideo, (video, muted) => {
       const track = video.srcObject.getVideoTracks()[0];
@@ -516,13 +517,23 @@ try {
   await setMuted(false);
   await waitForAutoPhase('已鎖定');
   assert.deepEqual(await team(), partialTeam.with(1, originalTeam[1]).with(5, originalTeam[5]), 'Resume fills only missing slots');
+  assert.equal(await recoveryResult(), '復訊辨認 6/6 · 補回 2 格 · 保留對戰');
   assert.deepEqual(await readWinds(), [true, true]);
   assert.equal(await page.$eval(newScarf, (button) => button.getAttribute('aria-pressed')), 'true');
   assert.equal(await page.$eval('.speed-context', (node) => node.textContent), previousComparison);
   console.log('A clear resumed preview completes a partial scan without replacing edits or speed settings');
   const previousTeam = await team();
 
+  await setVideoImage(null);
+  await waitForAutoPhase('待命');
+  await setVideoImage('team-preview-live-latest.jpg', undefined, { maskSprites: true });
+  await waitForAutoPhase('已鎖定');
+  assert.equal(await recoveryResult(), '復訊辨認 4/6 · 保留對戰');
+  assert.deepEqual(await team(), previousTeam, 'Retained cards must not inflate the new scan count');
+  assert.deepEqual(await readWinds(), [true, true]);
+  await setVideoImage('team-preview-live-latest.jpg');
   await reopenAfterTrackEnds();
+  assert.equal(await recoveryResult(), '復訊辨認 6/6 · 保留對戰');
   assert.deepEqual(await team(), previousTeam, 'The same capture device and preview must preserve the manual edit after USB reconnect');
   assert.deepEqual(await readWinds(), [true, true]);
   assert.equal(await page.$eval(newScarf, (button) => button.getAttribute('aria-pressed')), 'true');
@@ -635,6 +646,7 @@ try {
   await waitForAutoPhase('已鎖定');
   assert.equal(await attempts(), beforeReturn + 1);
   assert.equal(await page.evaluate(() => window.captureTest.requestedCamera), 'card');
+  assert.equal(await recoveryResult(), '復訊辨認 6/6 · 保留對戰');
   assert.deepEqual(await team(), originalTeam);
   assert.deepEqual(await readWinds(), [true, true]);
   await toggleAutomatic();
