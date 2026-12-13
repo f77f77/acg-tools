@@ -443,8 +443,8 @@ function ncc(a: Float32Array, b: Float32Array, mask?: Float32Array): number {
   return num / den;
 }
 
-/** Compute NCC and SSD over the same visible pixels without allocating a mask per comparison. */
-function grayscaleScore(query: Float32Array, template: ThumbTemplate): number {
+/** Keep the overlapping pairs in row order for the centered NCC pass. */
+function grayscaleScore(query: Float32Array, template: ThumbTemplate, pairs: Float32Array): number {
   const { visiblePixels, visibleGray } = template;
   let squaredError = 0;
   let sumQuery = 0;
@@ -454,6 +454,8 @@ function grayscaleScore(query: Float32Array, template: ThumbTemplate): number {
     const value = query[visiblePixels[i]];
     if (value <= 12) continue;
     const gray = visibleGray[i];
+    pairs[2 * count] = value;
+    pairs[2 * count + 1] = gray;
     const difference = (value - gray) / 255;
     squaredError += difference * difference;
     sumQuery += value;
@@ -466,11 +468,9 @@ function grayscaleScore(query: Float32Array, template: ThumbTemplate): number {
   let covariance = 0;
   let varianceQuery = 0;
   let varianceTemplate = 0;
-  for (let i = 0; i < visiblePixels.length; i++) {
-    const value = query[visiblePixels[i]];
-    if (value <= 12) continue;
-    const a = value - meanQuery;
-    const b = visibleGray[i] - meanTemplate;
+  for (let i = 0; i < count * 2; i += 2) {
+    const a = pairs[i] - meanQuery;
+    const b = pairs[i + 1] - meanTemplate;
     covariance += a * b;
     varianceQuery += a * a;
     varianceTemplate += b * b;
@@ -1189,6 +1189,9 @@ function* iterQueryVariants(gray: Float32Array, compact: boolean): Generator<Flo
     const difference = Math.abs(size - TEMPLATE_SIZE);
     const center = Math.floor(difference / 2);
     const cropped = size >= TEMPLATE_SIZE;
+    // Clamping can map multiple shifts to the same crop. Keep its first occurrence
+    // per scale, including the rounded 1× plane which differs from the raw query.
+    const visited = new Set<number>();
     for (const dy of MATCH_SHIFTS) {
       for (const dx of MATCH_SHIFTS) {
         if (Math.abs(sc - 1) < 1e-6 && dx === 0 && dy === 0) continue;
@@ -1198,6 +1201,9 @@ function* iterQueryVariants(gray: Float32Array, compact: boolean): Generator<Flo
           if (cropped) {
             x = Math.max(0, Math.min(difference, x));
             y = Math.max(0, Math.min(difference, y));
+            const position = y * (difference + 1) + x;
+            if (visited.has(position)) continue;
+            visited.add(position);
           } else if (x < 0 || y < 0 || x > difference || y > difference) {
             continue;
           }
@@ -1362,6 +1368,7 @@ async function scoreTemplates(
     { speciesId: string; speciesNameZh: string; confidence: number; types: string[] }
   >();
 
+  const pairs = new Float32Array(gray.length * 2);
   for (const g of iterQueryVariants(gray, compact)) {
     const pause = pauseIfNeeded();
     if (pause) await pause;
@@ -1369,7 +1376,7 @@ async function scoreTemplates(
     for (const { template: t, hueFactor } of candidates) {
       const hashBits = Math.max(h.length, t.aHash.length) || 64;
       const hashScore = Math.max(0, 1 - hamming(h, t.aHash) / (hashBits * 0.35));
-      const confidence = Math.min(1, grayscaleScore(g, t) + hashScore * 0.2) * hueFactor;
+      const confidence = Math.min(1, grayscaleScore(g, t, pairs) + hashScore * 0.2) * hueFactor;
       const prev = bestBySpecies.get(t.speciesId);
       if (!prev || confidence > prev.confidence) {
         bestBySpecies.set(t.speciesId, {
