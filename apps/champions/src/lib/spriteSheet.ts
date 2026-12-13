@@ -108,17 +108,33 @@ export function onSpriteAssetsRecovered(listener: () => void): () => void {
   return () => { spriteRecoveryListeners.delete(listener); };
 }
 
+// A stale index can have the correct dimensions but label the wrong Pokémon.
+// Only retry the failed asset, within the original shared deadline.
+async function fetchSprite(file: keyof typeof __SPRITE_INTEGRITY__, signal: AbortSignal): Promise<Response | null> {
+  for (const cache of ['no-cache', 'reload'] as const) {
+    if (signal.aborted) break;
+    try {
+      const response = await fetch(spritesBaseUrl() + file, {
+        integrity: __SPRITE_INTEGRITY__[file], signal, cache,
+      });
+      if (response.ok) return response;
+    } catch {
+      // Fetch also rejects if the response fails its integrity check.
+    }
+  }
+  return null;
+}
+
 export function loadSpriteAssets(): Promise<{ atlas: SpriteAtlas; sheet: ImageBitmap } | null> {
   if (spriteAssetsPromise) return spriteAssetsPromise;
   spriteAssetsPromise = (async () => {
     try {
-      const base = spritesBaseUrl();
-      const options = { cache: 'no-cache', signal: AbortSignal.timeout(8000) } as const;
+      const signal = AbortSignal.timeout(8000);
       const [atlasResponse, sheetResponse] = await Promise.all([
-        fetch(`${base}atlas.json`, options),
-        fetch(`${base}sprite_poke.png`, options),
+        fetchSprite('atlas.json', signal),
+        fetchSprite('sprite_poke.png', signal),
       ]);
-      if (!atlasResponse.ok || !sheetResponse.ok) return null;
+      if (!atlasResponse || !sheetResponse) return null;
       const atlas = (await atlasResponse.json()) as SpriteAtlas;
       if (!atlas?.entries?.length || !atlas.sheetSize) return null;
       const sheet = await createImageBitmap(await sheetResponse.blob());

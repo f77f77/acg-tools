@@ -613,7 +613,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           return;
         }
         if (results[0]?.rejectReason === 'no-templates') {
-          setStatus('辨認素材載入失敗，請再試一次');
+          setStatus('辨認素材載入失敗，請重掃。若仍失敗，請重新整理。');
           return;
         }
         const report = (message: string) => setStatus(results[0]?.typeIconsIncomplete
