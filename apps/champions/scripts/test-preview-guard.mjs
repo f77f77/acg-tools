@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -84,6 +85,74 @@ try {
   await statusIncludes('辨認 6/6');
   await assertBattlePreserved();
   console.log('Non-preview and corrupt frames preserve the team and field settings; the same valid preview remains usable');
+
+  // Both files are well-formed and the dimensions still match. A size check alone
+  // would silently label Froslass as Garchomp and vice versa.
+  const atlas = JSON.parse(readFileSync(new URL('../public/sprites/atlas.json', import.meta.url), 'utf8'));
+  const [a, b] = expected.slice(0, 2).map(id => atlas.entries.find(entry => entry.speciesId === id));
+  [a.x, b.x] = [b.x, a.x];
+  [a.y, b.y] = [b.y, a.y];
+  const blankSheet = Buffer.from(await page.evaluate(([width, height]) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    return canvas.toDataURL().split(',')[1];
+  }, atlas.sheetSize), 'base64');
+  await page.setCacheEnabled(false);
+  await page.setRequestInterception(true);
+  let indexes = 0;
+  let sheets = 0;
+  let failSheet = false;
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('/sprites/atlas.json') && ++indexes === 1) {
+      return request.respond({ contentType: 'application/json', body: JSON.stringify(atlas) });
+    }
+    if (path.endsWith('/sprites/sprite_poke.png')) {
+      sheets++;
+      if (failSheet) return request.respond({ contentType: 'image/png', body: blankSheet });
+    }
+    return request.continue();
+  });
+  async function rescan(message) {
+    await (await page.waitForSelector('input[type=file]')).uploadFile(validFrame);
+    await page.waitForSelector(`${recognize}:enabled`);
+    await page.click(recognize);
+    await statusIncludes(message);
+    await assertBattlePreserved();
+  }
+  await page.reload({ waitUntil: 'networkidle0' });
+  await rescan('辨認 6/6');
+  assert.deepEqual([indexes, sheets], [2, 1], 'Retry only the mismatched index');
+  failSheet = true;
+  await page.evaluateOnNewDocument(() => {
+    const native = window.fetch;
+    window.stalledFallbacks = 0;
+    window.fetch = (url, options) => {
+      if (!new URL(url, document.baseURI).pathname.includes('/templates/')) return native(url, options);
+      return new Promise((_, reject) => options.signal.addEventListener('abort', () => {
+        window.stalledFallbacks++;
+        reject(options.signal.reason);
+      }, { once: true }));
+    };
+  });
+  await page.reload({ waitUntil: 'networkidle0' });
+  const started = Date.now();
+  await rescan('辨認素材載入失敗');
+  assert.equal(await page.evaluate(() => window.stalledFallbacks), 6);
+  assert(Date.now() - started < 5000, 'Stalled legacy templates must share one timeout');
+  assert.equal(await page.$('.panel--enemy .pkmn-card__sprite img'), null);
+  failSheet = false;
+  await rescan('辨認 6/6');
+  await page.waitForFunction(() => document.querySelectorAll('.panel--enemy .pkmn-card__sprite img').length === 6 &&
+    document.querySelectorAll('.ally-icon-strip__img').length === 6);
+  const recovered = [indexes, sheets];
+  await page.click(recognize);
+  await page.waitForSelector(`${recognize}:enabled`);
+  await statusIncludes('辨認 6/6');
+  await assertBattlePreserved();
+  assert.deepEqual([indexes, sheets], recovered);
+  console.log('Swapped atlas coordinates and a same-size wrong sheet recover with the team, field and avatars intact');
 } finally {
   await browser.close();
 }

@@ -646,10 +646,10 @@ function imageDataFromSheetCell(
 }
 
 /** @deprecated name-keyed files under public/templates/ — sheet crops are primary. */
-async function fetchLegacyTemplateFile(file: string): Promise<ImageData | null> {
+async function fetchLegacyTemplateFile(file: string, signal: AbortSignal): Promise<ImageData | null> {
   try {
     const url = `${templatesBaseUrl()}${file}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal });
     if (!res.ok) return null;
     const blob = await res.blob();
     const bmp = await createImageBitmap(blob);
@@ -695,8 +695,11 @@ async function loadTemplatesFromSheet(): Promise<ThumbTemplate[]> {
 
 async function loadLegacyNameTemplates(): Promise<ThumbTemplate[]> {
   const loaded: ThumbTemplate[] = [];
-  for (const id of SEED_TEMPLATE_IDS) {
-    const imageData = await fetchLegacyTemplateFile(`${id}.png`);
+  // Legacy servers may have individual files. Bound the whole fallback, not each file in turn.
+  const signal = AbortSignal.timeout(1500);
+  const images = await Promise.all(SEED_TEMPLATE_IDS.map(id => fetchLegacyTemplateFile(`${id}.png`, signal)));
+  for (const [index, id] of SEED_TEMPLATE_IDS.entries()) {
+    const imageData = images[index];
     if (!imageData) continue;
     const dex = findSpecies(id)?.nationalDex ?? 0;
     loaded.push(
@@ -711,14 +714,17 @@ async function loadLegacyNameTemplates(): Promise<ThumbTemplate[]> {
   return loaded;
 }
 
+let sheetTemplatesReady = false;
+
 export async function loadPreviewThumbTemplates(
   force = false,
 ): Promise<ThumbTemplate[]> {
-  if (!force && PREVIEW_THUMB_TEMPLATES.length > 0) return PREVIEW_THUMB_TEMPLATES;
+  if (!force && sheetTemplatesReady) return PREVIEW_THUMB_TEMPLATES;
   if (!force && loadPromise) return loadPromise;
 
   const pending = (async () => {
     let loaded = await loadTemplatesFromSheet();
+    sheetTemplatesReady = loaded.length > 0;
     if (loaded.length === 0) {
       loaded = await loadLegacyNameTemplates();
     }

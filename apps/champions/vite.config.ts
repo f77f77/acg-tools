@@ -2,6 +2,18 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+function spriteIntegrity() {
+  const read = (name: string) => readFileSync(path.resolve(import.meta.dirname, "public/sprites", name));
+  const hash = (data: Buffer | string) => "sha256-" + createHash("sha256").update(data).digest("base64");
+  // Git can check out JSON with LF or CRLF. Pin both encodings in a stable order.
+  const atlas = read("atlas.json").toString("utf8").replace(/\r\n/g, "\n");
+  return {
+    "atlas.json": hash(atlas) + " " + hash(atlas.replace(/\n/g, "\r\n")),
+    "sprite_poke.png": hash(read("sprite_poke.png")),
+  };
+}
 
 const pkg = JSON.parse(readFileSync(path.resolve(import.meta.dirname, "package.json"), "utf-8")) as {
   version: string;
@@ -23,6 +35,7 @@ export default defineConfig(({ command, isPreview }) => {
     plugins: [react()],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
+      __SPRITE_INTEGRITY__: JSON.stringify(spriteIntegrity()),
     },
     resolve: {
       alias: {
