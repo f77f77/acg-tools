@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -393,6 +393,29 @@
       "sample": false
     },
     {
+      "id": "e4d811bae195f985",
+      "title": "新田惠海 “Emoment” 香港生日見面會開催紀念 Gratte & anipuri @ animate cafe 香港",
+      "status": "進行中",
+      "notionStatus": "進行中",
+      "category": "店內活動",
+      "ips": [
+        "Love Live!"
+      ],
+      "date": "2026-12-10",
+      "endDate": "2026-12-27",
+      "timeNote": "2026-12-10～2026-12-27。門市時間以 animate 香港為準。",
+      "place": "animate cafe 香港（Gratte）／animate 香港（anipuri）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20cafe%20%E9%A6%99%E6%B8%AF%EF%BC%88Gratte%EF%BC%89%EF%BC%8Fanimate%20%E9%A6%99%E6%B8%AF%EF%BC%88anipuri%EF%BC%89",
+      "price": "免費入場（店內活動）；Gratte 特典紙杯墊（Q版款式由新田惠海親自設計），另有 anipuri 聯乘。",
+      "ticketUrl": "",
+      "ticketNote": "店內活動，無需門票",
+      "source": "https://x.com/nittaemi85/status/2130234076103881053",
+      "notes": "2026-12-13 補建。animate cafe 香港公布香港限定企劃「新田惠海 “Emoment” 香港生日見面會」開催紀念 Gratte 特典紙杯墊，期間 12/10（四）～12/27（日）；主辦 FULL FUN 滿分娛樂 Th…",
+      "featured": false,
+      "verifiedAt": "2026-12-13",
+      "sample": false
+    },
+    {
       "id": "3d88992b2b319baf",
       "title": "MegaHouse X'mas Festival @ 東港城",
       "status": "進行中",
@@ -433,77 +456,6 @@
       "ticketNote": "",
       "source": "https://www.telford-plaza.com/tch/cinema/16547",
       "notes": "2026-12-08 新建（特典場另開獨立列）。MCL 即日上映列表有獨立片名「《哥斯拉-0.0／C》黑白版特典場」；德福廣場戲院頁寫明購票 1 張入場憑票獲贈「黑暗巨獸」A4 閃鑽卡（洲立影片發行及 MCL）。正片見原列：哥斯拉-0.0…",
-      "featured": false,
-      "verifiedAt": "2026-12-12",
-      "sample": false
-    },
-    {
-      "id": "bfee4ce61784b1ba",
-      "title": "ITO MIKU 10th ANNIVERSARY LIVE TOUR「39rpm」IN HONG KONG",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "演唱會",
-      "ips": [
-        "ITO MIKU",
-        "伊藤美來"
-      ],
-      "date": "2026-12-12",
-      "endDate": "2026-12-12",
-      "timeNote": "2026-12-12　18:00",
-      "place": "PORTAL　新蒲崗",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=PORTAL%E3%80%80%E6%96%B0%E8%92%B2%E5%B4%97",
-      "price": "VIP $980／GA $680（+$32）　12歲+　全企位",
-      "ticketUrl": "https://edproduction.kktix.cc/events/ito-miku-39rpm-hk",
-      "ticketNote": "",
-      "source": "https://www.ed-production.com.hk/ito-miku-10th-anniv-live-tour-in-hk",
-      "notes": "餘票公售進行中（09-29 12:00 起）；同日對上中村繪里子",
-      "featured": false,
-      "verifiedAt": "2026-12-12",
-      "sample": false
-    },
-    {
-      "id": "428ab6b4006cb8b7",
-      "title": "中村繪里子粉絲見面會~ON AIR~ in香港【中村老師的校內廣播】",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [
-        "中村繪里子",
-        "偶像大師 天海春香等"
-      ],
-      "date": "2026-12-12",
-      "endDate": "2026-12-12",
-      "timeNote": "2026-12-12　第一場 12:00／12:30；第二場 18:00／18:30",
-      "place": "荃灣帝盛酒店・荃福樓宴會廳",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8D%83%E7%81%A3%E5%B8%9D%E7%9B%9B%E9%85%92%E5%BA%97%E3%83%BB%E8%8D%83%E7%A6%8F%E6%A8%93%E5%AE%B4%E6%9C%83%E5%BB%B3",
-      "price": "VIP $980／GA $580",
-      "ticketUrl": "https://www.art-mate.net/doc/99949",
-      "ticketNote": "",
-      "source": "https://www.art-mate.net/doc/99949",
-      "notes": "09-14 已開售；同日對上 ITO MIKU，場地不同",
-      "featured": false,
-      "verifiedAt": "2026-12-12",
-      "sample": false
-    },
-    {
-      "id": "a32d43be91dbce9c",
-      "title": "新田恵海 \"Emoment\" 香港バースデーファンミーティング",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [
-        "Love Live!"
-      ],
-      "date": "2026-12-12",
-      "endDate": "2026-12-12",
-      "timeNote": "2026-12-12　12:30／18:30 兩場",
-      "place": "The Wave（觀塘興業街4號8樓）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Wave%EF%BC%88%E8%A7%80%E5%A1%98%E8%88%88%E6%A5%AD%E8%A1%974%E8%99%9F8%E6%A8%93%EF%BC%89",
-      "price": "HK$1,280／880／680；兩場通票 HK$2,304／1,584",
-      "ticketUrl": "",
-      "ticketNote": "POPTICKET 10-29 16:00 JST（15:00 HKT）開售",
-      "source": "https://emi-nitta.net/contents/1121585",
-      "notes": "新田恵海（μ's 高坂穂乃果役）。2026-10-26 新建。 2026-12-12：活動當日，即將開始改進行中。",
       "featured": false,
       "verifiedAt": "2026-12-12",
       "sample": false
@@ -623,8 +575,8 @@
     {
       "id": "774f885668470ec5",
       "title": "Voice Stars 01－本渡楓香港見面會2026",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "見面會",
       "ips": [
         "本渡楓"
@@ -638,9 +590,9 @@
       "ticketUrl": "https://monsterkingent.com/",
       "ticketNote": "",
       "source": "https://acgevent.com/archives/40110",
-      "notes": "10-02 18:00 怪獸王娛樂官網開售",
+      "notes": "10-02 18:00 怪獸王娛樂官網開售 2026-12-13：活動當日，即將開始改進行中。",
       "featured": false,
-      "verifiedAt": "2026-09-29",
+      "verifiedAt": "2026-12-13",
       "sample": false
     },
     {
@@ -651,17 +603,17 @@
       "category": "電影",
       "ips": [],
       "date": "2026-12-14",
-      "endDate": "2026-12-14",
+      "endDate": "2026-12-15",
       "timeNote": "麻衣生日場（麻衣生日特典場）。劃一 $150。2026-12-08 核實（百老匯官頁 movie/1640）：12/14 GALA 19:20 餘 59/202、太古城 19:25 餘 44/119、YOHO 19:25 餘 58/108。\n2026-12-11 核實（百老匯官頁 movie/1640）：12/14 GALA 19:20 餘 12/202、太古城 19:25 餘 17/119、YOHO 19:25 餘 11/108。三場餘位均明顯減少。\n2026-12-12 核實：百老匯三場餘位不變（12/202、17/119、11/108）。新增英皇戲院Plus+ 大圍圍方 12/14 17:20 $160（KinoHK 獨立片名「(麻衣生日場)」，InStock）。",
-      "place": "12/14：百老匯 GALA 19:20、MOViE MOViE 太古城 19:25、MY CINEMA YOHO MALL 19:25；英皇戲院Plus+ 大圍圍方 17:20。發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F14%EF%BC%9A%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%2019%3A20%E3%80%81MOViE%20MOViE%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%2019%3A25%E3%80%81MY%20CINEMA%20YOHO%20MALL%2019%3A25%EF%BC%9B%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%2017%3A20%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
-      "price": "百老匯劃一 $150；英皇圍方 $160。特典：電影紀念特規海報＋主視覺 A3 海報［麻衣款］各一張（ACGEvent 11/19 據英皇戲院公布麻衣生日特典場）",
+      "place": "12/14：百老匯 GALA 19:20、MOViE MOViE 太古城 19:25、MY CINEMA YOHO MALL 19:25；英皇戲院Plus+ 大圍圍方 17:20。12/15：英皇戲院 屯門新都商場 19:55、英皇戲院 荃灣荃新天地 21:55。發行：木棉花香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F14%EF%BC%9A%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%2019%3A20%E3%80%81MOViE%20MOViE%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%2019%3A25%E3%80%81MY%20CINEMA%20YOHO%20MALL%2019%3A25%EF%BC%9B%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%2017%3A20%E3%80%8212%2F15%EF%BC%9A%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%20%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%2019%3A55%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%20%E8%8D%83%E7%81%A3%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%2021%3A55%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
+      "price": "百老匯劃一 $150；英皇 $160（圍方／屯門／荃灣）。特典：電影紀念特規海報＋主視覺 A3 海報［麻衣款］各一張（ACGEvent 11/19 據英皇戲院公布麻衣生日特典場）",
       "ticketUrl": "https://www.cinema.com.hk/hk/movie/1640",
       "ticketNote": "",
       "source": "https://acgevent.com/archives/40557",
       "notes": "2026-12-08 新建（特典場另開獨立列）。ACGEvent 11/19（更新 11/27）：英皇戲院推出麻衣生日特典場，劃一 $150，11/24 12:00 左右預售，當時公布 12/2 英皇屯門／荃灣場（已過）。百老匯官頁有獨立…",
       "featured": false,
-      "verifiedAt": "2026-12-12",
+      "verifiedAt": "2026-12-13",
       "sample": false
     },
     {
@@ -727,6 +679,29 @@
       "notes": "2026-11-29 補建。此屆原曾入表，其後於 11/26 因「封存日 10/29 滿 28 日」被刪，屬提前封存後誤刪，現按官方頁面重建。官方：https://www.rainbow-gala.com/34/main.html ；亞博…",
       "featured": false,
       "verifiedAt": "2026-11-29",
+      "sample": false
+    },
+    {
+      "id": "1dcccfca78969d68",
+      "title": "特典場｜劇場版 BanG Dream! It's MyGO!!!!! 重映馬拉松特典場",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [
+        "BanG Dream!"
+      ],
+      "date": "2026-12-25",
+      "endDate": "2027-01-03",
+      "timeNote": "重映馬拉松特典場：2026-12-25～27、2027-01-01～03；每場連續放映前篇「春暖向陽，迷星之貓」及後篇「唱吧、成為我們羈絆的詩歌＆FILM LIVE」",
+      "place": "英皇戲院獨家：12/25 銅鑼灣時代廣場 14:40 前篇＋16:55 後篇；12/26 大圍圍方 17:05＋19:20；12/27 尖沙咀 iSQUARE 17:30＋19:45；1/1 時代廣場 14:20＋16:35、圍方 17:00＋19:15；1/2 時代廣場 14:20＋16:35、圍方 17:15＋19:30、iSQUARE 17:30＋19:45；1/3 圍方 11:30＋13:45",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E7%8D%A8%E5%AE%B6%EF%BC%9A12%2F25%20%E9%8A%85%E9%91%BC%E7%81%A3%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4%2014%3A40%20%E5%89%8D%E7%AF%87%EF%BC%8B16%3A55%20%E5%BE%8C%E7%AF%87%EF%BC%9B12%2F26%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%2017%3A05%EF%BC%8B19%3A20%EF%BC%9B12%2F27%20%E5%B0%96%E6%B2%99%E5%92%80%20iSQUARE%2017%3A30%EF%BC%8B19%3A45%EF%BC%9B1%2F1%20%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4%2014%3A20%EF%BC%8B16%3A35%E3%80%81%E5%9C%8D%E6%96%B9%2017%3A00%EF%BC%8B19%3A15%EF%BC%9B1%2F2%20%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4%2014%3A20%EF%BC%8B16%3A35%E3%80%81%E5%9C%8D%E6%96%B9%2017%3A15%EF%BC%8B19%3A30%E3%80%81iSQUARE%2017%3A30%EF%BC%8B19%3A45%EF%BC%9B1%2F3%20%E5%9C%8D%E6%96%B9%2011%3A30%EF%BC%8B13%3A45",
+      "price": "HK$320；12/11（五）12:00 起預售。特典：特典場禮包一份（前篇電影特典票根海報款 1 張＋角色款隨機 1 張、後篇電影特典票根海報款 1 張＋角色款隨機 1 張、BanG Dream! 螢光棒、MyGO!!!!! 手提袋），當日入場前憑戲票領取，數量有限，送完即止",
+      "ticketUrl": "https://hkmovie6.com/movie/dee6cf2f-ca5b-4b35-91de-c06a63ebd7b6/劇場版_BanG_Dream!_It's_MyGO!!!!!_%E9%87%8D%E6%98%A0%E9%A6%AC%E6%8B%89%E6%9D%BE",
+      "ticketNote": "",
+      "source": "https://www.instagram.com/p/DgwPtSYBbbq/",
+      "notes": "2026-12-13 新建（特典場另開獨立列；補報漏報）。英皇戲院 IG／Hong Kong Movie（m6）IG 12/9 公布《劇場版 BanG Dream! It’s MyGO!!!!!》重映馬拉松特典場，英皇獨家，12/11 1…",
+      "featured": false,
+      "verifiedAt": "2026-12-13",
       "sample": false
     },
     {
