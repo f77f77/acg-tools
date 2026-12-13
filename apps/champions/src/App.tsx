@@ -616,13 +616,15 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           setStatus('辨認素材載入失敗，請再試一次');
           return;
         }
+        const report = (message: string) => setStatus(results[0]?.typeIconsIncomplete
+          ? `屬性圖示未齊，請重掃 · ${message}` : message);
         const species = Array.from({ length: 6 }, (_, index) => {
           const result = results[index];
           const key = result?.speciesId ?? result?.species;
           return key && result.confidence >= CONFIDENCE_THRESHOLD ? findSpecies(key) : undefined;
         });
         if (!species.some(Boolean)) {
-          setStatus('未能辨認敵方寶可夢，已保留目前隊伍。');
+          report('未能辨認敵方寶可夢，已保留目前隊伍。');
           return;
         }
         const slots = species.map((record) => record?.key ?? null);
@@ -635,7 +637,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           !enemyTeam[slot].identified && enemyEdits.current[slot] === editsAtStart[slot];
         if (resumed && (!positionsAgree(resumed, slots) || !slots.some((_, slot) => canFill(slot)))) {
           previewWasInterrupted.current = false;
-          setStatus('擷取已恢復，已保留目前對戰。');
+          report('擷取已恢復，已保留目前對戰。');
           return;
         }
         const next = await Promise.all(species.map(async (sp, i): Promise<PokemonSet> => {
@@ -671,7 +673,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           }
           setEnemyTeam((prev) => prev.map((pokemon, slot) => fill[slot] ? next[slot] : pokemon));
           const count = fill.filter(Boolean).length;
-          setStatus(count ? `擷取已恢復，補回 ${count} 格，已保留目前對戰。` : '擷取已恢復，已保留目前對戰。');
+          report(count ? `擷取已恢復，補回 ${count} 格，已保留目前對戰。` : '擷取已恢復，已保留目前對戰。');
           return;
         }
         const newRound = fresh || (recognizedSlots !== null && lineupsDiffer(recognizedSlots, slots));
@@ -715,7 +717,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
         const recognition = `辨認 ${hit}/${next.length}`;
         const preserved = manual ? ` · 保留 ${manual} 個手動欄位` : '';
         const carried = reused ? ` · 沿用 ${reused} 格` : '';
-        setStatus(`${recognition}${preserved}${carried}${newRound && !fresh ? ' · 新一局' : ''}`);
+        report(`${recognition}${preserved}${carried}${newRound && !fresh ? ' · 新一局' : ''}`);
       } catch {
         if (id === requestId.current) setStatus('辨認失敗');
       } finally {
