@@ -572,17 +572,70 @@ try {
 
   await toggleAutomatic();
   await clickSource('關閉鏡頭');
-  await page.evaluate(() => {
-    clearInterval(window.captureTest.frameTimer);
-    delete window.captureTest.captureCanvas;
-    delete window.captureTest.captureInputId;
-  });
-
   const cameraSelect = '.capture-sources select[aria-label^="選擇攝影機"]';
   const setInputs = (inputs, notify = true) => page.evaluate(({ inputs, notify }) => {
     window.captureTest.inputs = inputs;
     if (notify) navigator.mediaDevices.dispatchEvent(new Event('devicechange'));
   }, { inputs, notify });
+  const available = [['obs', 'OBS Virtual Camera'], ['card', 'AVerMedia GC551']];
+  const attempts = () => page.evaluate(() => window.captureTest.captureAttempts);
+  async function unplugCard() {
+    await setInputs([available[0]]);
+    await page.$eval(captureVideo, (video) => {
+      const track = video.srcObject.getVideoTracks()[0];
+      track.stop();
+      track.dispatchEvent(new Event('ended'));
+    });
+    await waitForStatus('未連接');
+    await page.waitForSelector('.panel--capture button::-p-text(取消重連)');
+    await page.waitForFunction((selector) => !document.querySelector(selector), {}, `${cameraSelect} option[value=card]`);
+  }
+  await setInputs(available);
+  await page.evaluate(() => { window.captureTest.captureInputId = 'card'; });
+  await page.select(cameraSelect, '');
+  await clickSource('開啟鏡頭');
+  await waitForStatus('擷取中');
+  await toggleAutomatic();
+  await waitForAutoPhase('已鎖定');
+  await waitForRecognizedTeam(originalTeam);
+  await setWinds();
+  const beforeReturn = await attempts();
+  await unplugCard();
+  await setInputs([available[0], ['other', 'AVerMedia GC551']]);
+  await page.waitForSelector(`${cameraSelect} option[value=other]`);
+  assert.equal(await attempts(), beforeReturn);
+  await setInputs(available, false);
+  await page.waitForFunction(() => document.querySelector('.capture-bar .status-pill')
+    .textContent.trim() === '擷取中', { timeout: 3000 });
+  await waitForAutoPhase('已鎖定');
+  assert.equal(await attempts(), beforeReturn + 1);
+  assert.equal(await page.evaluate(() => window.captureTest.requestedCamera), 'card');
+  assert.deepEqual(await team(), originalTeam);
+  assert.deepEqual(await readWinds(), [true, true]);
+  await toggleAutomatic();
+  await unplugCard();
+  await page.click('.panel--capture button::-p-text(取消重連)');
+  await setInputs(available);
+  await page.waitForSelector(`${cameraSelect} option[value=card]`);
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 1200)));
+  assert.equal(await attempts(), beforeReturn + 1);
+  await clickSource('開啟鏡頭');
+  await waitForStatus('擷取中');
+  await unplugCard();
+  await input.uploadFile(fixture);
+  await waitForStatus('靜態圖');
+  await setInputs(available);
+  await page.waitForSelector(`${cameraSelect} option[value=card]`);
+  await page.click(recognize);
+  await waitForRecognizedTeam(originalTeam);
+  await waitForStatus('靜態圖');
+  assert.equal(await attempts(), beforeReturn + 2);
+  console.log('Only the returning capture card reconnects once, preserving the battle. Cancel and still selection stop recovery');
+  await page.evaluate(() => {
+    clearInterval(window.captureTest.frameTimer);
+    delete window.captureTest.captureCanvas;
+    delete window.captureTest.captureInputId;
+  });
   await setInputs([['obs', 'OBS Virtual Camera']]);
   await page.waitForSelector(`${cameraSelect} option[value=obs]`);
   await page.select(cameraSelect, '');
