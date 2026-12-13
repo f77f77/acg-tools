@@ -4,12 +4,12 @@ import { EnemyPanel } from './components/EnemyPanel';
 import { CapturePanel, type CapturePanelHandle, type CaptureSource } from './components/CapturePanel';
 import { SpeedAxis } from './components/SpeedAxis';
 import { emptySlot, type PokemonSet } from './types';
-import { SAMPLE_MY_TEAM_KEYS, findSpecies, loadGeneratedSpeciesData, speciesToSet } from './lib/species';
+import { SAMPLE_MY_TEAM_KEYS, findSpecies, loadGeneratedSpeciesData, megaShortLabel, speciesToSet } from './lib/species';
 import { calcStat, speedFromInvestment } from './lib/speedCalc';
 import { hydrateAllyTeam, serializeAllyTeam } from './lib/allyTeamStorage';
 import { useSharedAllyTeam } from './lib/useSharedAllyTeam';
 import { loadBattleSession, refreshBattleTeam, saveBattleSession, type BattlePreview } from './lib/battleSession';
-import { lineupsDiffer, positionsAgree, retainAlignedLineup } from './lib/battleLineup';
+import { lineupsDiffer, positionsAgree, previousTeamOrder, retainAlignedLineup } from './lib/battleLineup';
 import {
   recognizeEnemyTeamFromCanvas,
   CONFIDENCE_THRESHOLD,
@@ -690,6 +690,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           setTrickRoom(false);
         }
         const edited = next.map((_, slot) => enemyEdits.current[slot] !== editsAtStart[slot]);
+        const order = !newRound && recognizedSlots ? previousTeamOrder(recognizedSlots, slots) : null;
         const retained = confirmedSlots.map((key, slot) => {
           const previous = enemyTeam[slot];
           // The strongest previous scan can predate a weaker result with a different order.
@@ -698,16 +699,26 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
         });
         setEnemyTeam((prev) => next.map((result, slot) => {
           if (retained[slot]) return prev[slot];
+          // A preview shows the base sprite even when the user is comparing its Mega.
+          const from = order?.[slot];
+          if (from !== undefined && !edited[from] && !edited[slot]) {
+            const prior = prev[from];
+            if (prior.speciesKey === result.speciesKey && megaShortLabel(prior.formKey ?? '')) {
+              return { ...prior, id: result.id, thumbnailDataUrl: result.thumbnailDataUrl, confidence: result.confidence };
+            }
+          }
           if (!edited[slot]) return result;
           return { ...prev[slot], thumbnailDataUrl: result.thumbnailDataUrl ?? prev[slot].thumbnailDataUrl };
         }));
         setScarfSlot((slot) => {
           if (slot === null) return null;
           if (edited[slot] || retained[slot]) return slot;
+          const target = order ? order.indexOf(slot) : slot;
+          if (edited[target]) return null;
           const previous = enemyTeam[slot];
-          const result = next[slot];
+          const result = next[target];
           return !newRound && result.identified && previous.speciesKey === result.speciesKey &&
-            (previous.formKey ?? previous.speciesKey) === (result.formKey ?? result.speciesKey) ? slot : null;
+            (previous.formKey ?? previous.speciesKey) === (result.formKey ?? result.speciesKey) ? target : null;
         });
         setPinnedEnemy(null);
         setHoveredEnemy(null);
