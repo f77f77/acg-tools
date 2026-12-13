@@ -1,8 +1,8 @@
 {
-  "accuracy": "29/30",
-  "correct": 29,
+  "accuracy": "30/30",
+  "correct": 30,
   "wrong": 0,
-  "null": 1,
+  "null": 0,
   "total": 30,
   "templateCount": 287,
   "speciesIdCount": 287,
@@ -39,9 +39,9 @@
       "slot": 0,
       "expected": "froslass",
       "matched": "froslass",
-      "confidence": 0.7486,
-      "margin": 0.1917,
-      "requiredMargin": 0.03,
+      "confidence": 0.8285,
+      "margin": 0.2272,
+      "requiredMargin": 0.025,
       "altSpeciesId": "weavile",
       "detectedTypes": [
         "ice"
@@ -61,10 +61,10 @@
       "slot": 1,
       "expected": "garchomp",
       "matched": "garchomp",
-      "confidence": 0.8029,
-      "margin": 0.2099,
+      "confidence": 0.8189,
+      "margin": 0.2107,
       "requiredMargin": 0.025,
-      "altSpeciesId": "grimmsnarl",
+      "altSpeciesId": "pangoro",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -85,8 +85,8 @@
       "slot": 2,
       "expected": "basculegion",
       "matched": "basculegion",
-      "confidence": 0.808,
-      "margin": 0.1974,
+      "confidence": 0.837,
+      "margin": 0.1868,
       "requiredMargin": 0.025,
       "altSpeciesId": "basculegionf",
       "detectedTypes": [
@@ -107,10 +107,10 @@
       "slot": 3,
       "expected": "kingambit",
       "matched": "kingambit",
-      "confidence": 0.7563,
-      "margin": 0.1735,
+      "confidence": 0.8039,
+      "margin": 0.2105,
       "requiredMargin": 0.025,
-      "altSpeciesId": "scrafty",
+      "altSpeciesId": "toxtricity",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -127,10 +127,10 @@
       "slot": 4,
       "expected": "sneasler",
       "matched": "sneasler",
-      "confidence": 0.8399,
-      "margin": 0.181,
+      "confidence": 0.8788,
+      "margin": 0.1935,
       "requiredMargin": 0.025,
-      "altSpeciesId": "watchog",
+      "altSpeciesId": "heliolisk",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -151,8 +151,8 @@
       "slot": 5,
       "expected": "golisopod",
       "matched": "golisopod",
-      "confidence": 0.9143,
-      "margin": 0.3291,
+      "confidence": 0.9127,
+      "margin": 0.3065,
       "requiredMargin": 0.025,
       "altSpeciesId": "feraligatr",
       "detectedTypes": [
@@ -173,9 +173,9 @@
       "slot": 0,
       "expected": "froslass",
       "matched": "froslass",
-      "confidence": 0.7486,
-      "margin": 0.1917,
-      "requiredMargin": 0.03,
+      "confidence": 0.8285,
+      "margin": 0.2272,
+      "requiredMargin": 0.025,
       "altSpeciesId": "weavile",
       "detectedTypes": [
         "ice"
@@ -195,10 +195,10 @@
       "slot": 1,
       "expected": "garchomp",
       "matched": "garchomp",
-      "confidence": 0.8029,
-      "margin": 0.2099,
+      "confidence": 0.8189,
+      "margin": 0.2107,
       "requiredMargin": 0.025,
-      "altSpeciesId": "grimmsnarl",
+      "altSpeciesId": "pangoro",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -219,8 +219,8 @@
       "slot": 2,
       "expected": "basculegion",
       "matched": "basculegion",
-      "confidence": 0.808,
-      "margin": 0.1974,
+      "confidence": 0.837,
+      "margin": 0.1868,
       "requiredMargin": 0.025,
       "altSpeciesId": "basculegionf",
       "detectedTypes": [
@@ -241,10 +241,10 @@
       "slot": 3,
       "expected": "kingambit",
       "matched": "kingambit",
-      "confidence": 0.7563,
-      "margin": 0.1735,
+      "confidence": 0.8039,
+      "margin": 0.2105,
       "requiredMargin": 0.025,
-      "altSpeciesId": "scrafty",
+      "altSpeciesId": "toxtricity",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -261,10 +261,10 @@
       "slot": 4,
       "expected": "sneasler",
       "matched": "sneasler",
-      "confidence": 0.8399,
-      "margin": 0.181,
+      "confidence": 0.8788,
+      "margin": 0.1935,
       "requiredMargin": 0.025,
-      "altSpeciesId": "watchog",
+      "altSpeciesId": "heliolisk",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -285,8 +285,8 @@
       "slot": 5,
       "expected": "golisopod",
       "matched": "golisopod",
-      "confidence": 0.9143,
-      "margin": 0.3291,
+      "confidence": 0.9127,
+      "margin": 0.3065,
       "requiredMargin": 0.025,
       "altSpeciesId": "feraligatr",
       "detectedTypes": [
@@ -307,10 +307,10 @@
       "slot": 0,
       "expected": "chesnaught",
       "matched": "chesnaught",
-      "confidence": 0.7826,
-      "margin": 0.2354,
+      "confidence": 0.7929,
+      "margin": 0.2301,
       "requiredMargin": 0.025,
-      "altSpeciesId": "rotomwash",
+      "altSpeciesId": "simipour",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -327,10 +327,10 @@
       "slot": 1,
       "expected": "mimikyu",
       "matched": "mimikyu",
-      "confidence": 0.5877,
-      "margin": 0.5877,
-      "requiredMargin": 0.055,
-      "altSpeciesId": "raichu",
+      "confidence": 0.8283,
+      "margin": 0.1537,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "morpeko",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -351,10 +351,10 @@
       "slot": 2,
       "expected": "ninetalesalola",
       "matched": "ninetalesalola",
-      "confidence": 0.8898,
-      "margin": 0.2852,
+      "confidence": 0.8386,
+      "margin": 0.2315,
       "requiredMargin": 0.025,
-      "altSpeciesId": "pelipper",
+      "altSpeciesId": "regice",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -375,8 +375,8 @@
       "slot": 3,
       "expected": "swampert",
       "matched": "swampert",
-      "confidence": 0.8793,
-      "margin": 0.2355,
+      "confidence": 0.8814,
+      "margin": 0.2235,
       "requiredMargin": 0.025,
       "altSpeciesId": "feraligatr",
       "detectedTypes": [
@@ -401,8 +401,8 @@
       "slot": 4,
       "expected": "typhlosionhisui",
       "matched": "typhlosionhisui",
-      "confidence": 0.8474,
-      "margin": 0.2209,
+      "confidence": 0.8951,
+      "margin": 0.2563,
       "requiredMargin": 0.025,
       "altSpeciesId": "typhlosion",
       "detectedTypes": [
@@ -422,11 +422,11 @@
       "fixture": "team-preview-test-2",
       "slot": 5,
       "expected": "greninja",
-      "matched": null,
-      "confidence": 0.5802,
-      "margin": 0.0351,
-      "requiredMargin": 0.055,
-      "altSpeciesId": "samurotthisui",
+      "matched": "greninja",
+      "confidence": 0.9062,
+      "margin": 0.2944,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "basculegion",
       "detectedTypes": [
         "water"
       ],
@@ -436,8 +436,8 @@
           "score": 0.754
         }
       ],
-      "reason": "MARGIN_TOO_SMALL",
-      "ok": false,
+      "reason": "ok",
+      "ok": true,
       "wrongSpecies": false
     },
     {
@@ -445,8 +445,8 @@
       "slot": 0,
       "expected": "slowbrogalar",
       "matched": "slowbrogalar",
-      "confidence": 0.7644,
-      "margin": 0.106,
+      "confidence": 0.8125,
+      "margin": 0.1539,
       "requiredMargin": 0.025,
       "altSpeciesId": "snorlax",
       "detectedTypes": [],
@@ -465,10 +465,10 @@
       "slot": 1,
       "expected": "scizor",
       "matched": "scizor",
-      "confidence": 0.7307,
-      "margin": 0.1804,
+      "confidence": 0.7446,
+      "margin": 0.2088,
       "requiredMargin": 0.03,
-      "altSpeciesId": "terrakion",
+      "altSpeciesId": "porygonz",
       "detectedTypes": [],
       "typeScores": [],
       "reason": "ok",
@@ -480,8 +480,8 @@
       "slot": 2,
       "expected": "eelektross",
       "matched": "eelektross",
-      "confidence": 0.825,
-      "margin": 0.2576,
+      "confidence": 0.838,
+      "margin": 0.2737,
       "requiredMargin": 0.025,
       "altSpeciesId": "raichualola",
       "detectedTypes": [
@@ -502,10 +502,10 @@
       "slot": 3,
       "expected": "salamence",
       "matched": "salamence",
-      "confidence": 0.8499,
-      "margin": 0.2245,
+      "confidence": 0.8345,
+      "margin": 0.2022,
       "requiredMargin": 0.025,
-      "altSpeciesId": "vileplume",
+      "altSpeciesId": "grafaiai",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -526,10 +526,10 @@
       "slot": 4,
       "expected": "rotomwash",
       "matched": "rotomwash",
-      "confidence": 0.8445,
-      "margin": 0.2521,
+      "confidence": 0.9109,
+      "margin": 0.2941,
       "requiredMargin": 0.025,
-      "altSpeciesId": "stunfisk",
+      "altSpeciesId": "rotomheat",
       "detectedTypes": [
         "electric",
         "water"
@@ -553,10 +553,10 @@
       "slot": 5,
       "expected": "gallade",
       "matched": "gallade",
-      "confidence": 0.853,
-      "margin": 0.2457,
+      "confidence": 0.8368,
+      "margin": 0.213,
       "requiredMargin": 0.025,
-      "altSpeciesId": "inteleon",
+      "altSpeciesId": "slowkinggalar",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -577,10 +577,10 @@
       "slot": 0,
       "expected": "salamence",
       "matched": "salamence",
-      "confidence": 0.7532,
-      "margin": 0.2002,
+      "confidence": 0.7531,
+      "margin": 0.1757,
       "requiredMargin": 0.025,
-      "altSpeciesId": "charizard",
+      "altSpeciesId": "talonflame",
       "detectedTypes": [
         "flying"
       ],
@@ -603,8 +603,8 @@
       "slot": 1,
       "expected": "rillaboom",
       "matched": "rillaboom",
-      "confidence": 0.7755,
-      "margin": 0.1919,
+      "confidence": 0.8019,
+      "margin": 0.2046,
       "requiredMargin": 0.025,
       "altSpeciesId": "kleavor",
       "detectedTypes": [],
@@ -618,10 +618,10 @@
       "slot": 2,
       "expected": "kingambit",
       "matched": "kingambit",
-      "confidence": 0.7568,
-      "margin": 0.1293,
+      "confidence": 0.8136,
+      "margin": 0.1829,
       "requiredMargin": 0.025,
-      "altSpeciesId": "toxtricity",
+      "altSpeciesId": "aegislash",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -638,10 +638,10 @@
       "slot": 3,
       "expected": "sylveon",
       "matched": "sylveon",
-      "confidence": 0.6358,
-      "margin": 0.0038,
-      "requiredMargin": 0.05,
-      "altSpeciesId": "azumarill",
+      "confidence": 0.8355,
+      "margin": 0.1806,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "morpeko",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -658,10 +658,10 @@
       "slot": 4,
       "expected": "rotomwash",
       "matched": "rotomwash",
-      "confidence": 0.8442,
-      "margin": 0.2436,
+      "confidence": 0.9038,
+      "margin": 0.2871,
       "requiredMargin": 0.025,
-      "altSpeciesId": "stunfisk",
+      "altSpeciesId": "rotomheat",
       "detectedTypes": [
         "electric",
         "water"
@@ -685,10 +685,10 @@
       "slot": 5,
       "expected": "sneasler",
       "matched": "sneasler",
-      "confidence": 0.8411,
-      "margin": 0.1742,
+      "confidence": 0.8873,
+      "margin": 0.1811,
       "requiredMargin": 0.025,
-      "altSpeciesId": "scolipede",
+      "altSpeciesId": "chimecho",
       "detectedTypes": [],
       "typeScores": [
         {

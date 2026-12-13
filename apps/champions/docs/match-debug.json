@@ -5,8 +5,8 @@
       "slot": 0,
       "expected": "froslass",
       "matched": "froslass",
-      "confidence": 0.7513,
-      "margin": 0.2318,
+      "confidence": 0.8285,
+      "margin": 0.2272,
       "requiredMargin": 0.025,
       "altSpeciesId": "weavile",
       "detectedTypes": [
@@ -22,88 +22,89 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 8,
-        "ahashHamExpected": 8,
-        "ahashCandCount": 227,
+        "ahashRankExpected": 2,
+        "ahashHamExpected": 4,
+        "ahashCandCount": 255,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "froslass",
-            "confidence": 0.7513,
+            "confidence": 0.8285,
             "types": [
               "ghost",
               "ice"
             ]
           },
           {
-            "speciesId": "furfrou",
-            "confidence": 0.5742,
+            "speciesId": "weavile",
+            "confidence": 0.6014,
             "types": [
-              "normal"
+              "dark",
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "swalot",
+            "confidence": 0.5826,
+            "types": [
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "slowkinggalar",
+            "confidence": 0.5784,
+            "types": [
+              "poison",
+              "psychic"
             ]
           },
           {
             "speciesId": "feraligatr",
-            "confidence": 0.5689,
+            "confidence": 0.5737,
             "types": [
               "water"
             ]
           },
           {
-            "speciesId": "decidueye",
-            "confidence": 0.5434,
+            "speciesId": "slowbrogalar",
+            "confidence": 0.569,
             "types": [
-              "ghost",
-              "grass"
-            ]
-          },
-          {
-            "speciesId": "sinistcha",
-            "confidence": 0.5427,
-            "types": [
-              "ghost",
-              "grass"
-            ]
-          },
-          {
-            "speciesId": "annihilape",
-            "confidence": 0.5413,
-            "types": [
-              "fighting",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "malamar",
-            "confidence": 0.5407,
-            "types": [
-              "dark",
+              "poison",
               "psychic"
             ]
           },
           {
-            "speciesId": "orthworm",
-            "confidence": 0.5393,
+            "speciesId": "gourgeist",
+            "confidence": 0.5662,
             "types": [
-              "steel"
+              "ghost",
+              "grass"
+            ]
+          },
+          {
+            "speciesId": "gourgeistlarge",
+            "confidence": 0.5642,
+            "types": [
+              "ghost",
+              "grass"
             ]
           }
         ],
         "typeVetoed": [
-          "furfrou",
+          "swalot",
+          "slowkinggalar",
           "feraligatr",
-          "decidueye",
-          "sinistcha",
-          "annihilape",
-          "malamar",
+          "slowbrogalar",
+          "gourgeist",
+          "gourgeistlarge",
+          "pyroar",
+          "chimecho",
           "orthworm",
-          "gourgeistsmall",
           "roserade",
-          "hatterene",
           "spiritomb",
-          "azumarill"
+          "hatterene"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -111,10 +112,10 @@
       "slot": 1,
       "expected": "garchomp",
       "matched": "garchomp",
-      "confidence": 0.7976,
-      "margin": 0.1866,
+      "confidence": 0.8189,
+      "margin": 0.2107,
       "requiredMargin": 0.025,
-      "altSpeciesId": "samurotthisui",
+      "altSpeciesId": "pangoro",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -130,78 +131,78 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 97,
-        "ahashHamExpected": 14,
-        "ahashCandCount": 212,
+        "ahashRankExpected": 74,
+        "ahashHamExpected": 13,
+        "ahashCandCount": 230,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "garchomp",
-            "confidence": 0.7976,
+            "confidence": 0.8189,
             "types": [
               "dragon",
               "ground"
             ]
           },
           {
-            "speciesId": "samurotthisui",
-            "confidence": 0.6111,
-            "types": [
-              "dark",
-              "water"
-            ]
-          },
-          {
             "speciesId": "pangoro",
-            "confidence": 0.6013,
+            "confidence": 0.6081,
             "types": [
               "dark",
               "fighting"
             ]
           },
           {
-            "speciesId": "grimmsnarl",
-            "confidence": 0.5992,
+            "speciesId": "samurotthisui",
+            "confidence": 0.5997,
             "types": [
               "dark",
-              "fairy"
+              "water"
             ]
           },
           {
             "speciesId": "glimmora",
-            "confidence": 0.5964,
+            "confidence": 0.594,
             "types": [
               "poison",
               "rock"
             ]
           },
           {
-            "speciesId": "gengar",
-            "confidence": 0.5898,
+            "speciesId": "salazzle",
+            "confidence": 0.5714,
             "types": [
-              "ghost",
+              "fire",
               "poison"
             ]
           },
           {
-            "speciesId": "rhyperior",
-            "confidence": 0.5775,
+            "speciesId": "grafaiai",
+            "confidence": 0.5696,
             "types": [
-              "ground",
-              "rock"
+              "normal",
+              "poison"
             ]
           },
           {
-            "speciesId": "krookodile",
-            "confidence": 0.5772,
+            "speciesId": "weavile",
+            "confidence": 0.5639,
             "types": [
               "dark",
-              "ground"
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "corviknight",
+            "confidence": 0.5573,
+            "types": [
+              "flying",
+              "steel"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -209,8 +210,8 @@
       "slot": 2,
       "expected": "basculegion",
       "matched": "basculegion",
-      "confidence": 0.8262,
-      "margin": 0.1813,
+      "confidence": 0.837,
+      "margin": 0.1868,
       "requiredMargin": 0.025,
       "altSpeciesId": "basculegionf",
       "detectedTypes": [
@@ -227,13 +228,13 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 5,
-        "ahashCandCount": 168,
+        "ahashHamExpected": 3,
+        "ahashCandCount": 262,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "basculegion",
-            "confidence": 0.8262,
+            "confidence": 0.837,
             "types": [
               "ghost",
               "water"
@@ -241,74 +242,73 @@
           },
           {
             "speciesId": "basculegionf",
-            "confidence": 0.6449,
+            "confidence": 0.6502,
             "types": [
               "ghost",
               "water"
             ]
           },
           {
-            "speciesId": "venusaur",
-            "confidence": 0.5939,
-            "types": [
-              "grass",
-              "poison"
-            ]
-          },
-          {
-            "speciesId": "hawlucha",
-            "confidence": 0.5835,
-            "types": [
-              "fighting",
-              "flying"
-            ]
-          },
-          {
             "speciesId": "rillaboom",
-            "confidence": 0.5685,
+            "confidence": 0.6035,
             "types": [
               "grass"
             ]
           },
           {
-            "speciesId": "mawile",
-            "confidence": 0.5678,
-            "types": [
-              "fairy",
-              "steel"
-            ]
-          },
-          {
-            "speciesId": "floette",
-            "confidence": 0.5539,
-            "types": [
-              "fairy"
-            ]
-          },
-          {
-            "speciesId": "krookodile",
-            "confidence": 0.5534,
+            "speciesId": "weavile",
+            "confidence": 0.5967,
             "types": [
               "dark",
-              "ground"
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "rhyperior",
+            "confidence": 0.5815,
+            "types": [
+              "ground",
+              "rock"
+            ]
+          },
+          {
+            "speciesId": "regidrago",
+            "confidence": 0.5784,
+            "types": [
+              "dragon"
+            ]
+          },
+          {
+            "speciesId": "zoroark",
+            "confidence": 0.5771,
+            "types": [
+              "dark"
+            ]
+          },
+          {
+            "speciesId": "slowkinggalar",
+            "confidence": 0.5748,
+            "types": [
+              "poison",
+              "psychic"
             ]
           }
         ],
         "typeVetoed": [
-          "venusaur",
-          "hawlucha",
           "rillaboom",
-          "mawile",
-          "floette",
-          "krookodile",
-          "salamence",
+          "weavile",
           "rhyperior",
-          "torterra",
+          "regidrago",
+          "zoroark",
+          "slowkinggalar",
+          "terrakion",
+          "venusaur",
+          "floette",
           "kleavor",
           "salazzle",
-          "aromatisse"
+          "salamence"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -316,10 +316,10 @@
       "slot": 3,
       "expected": "kingambit",
       "matched": "kingambit",
-      "confidence": 0.7047,
-      "margin": 0.1503,
-      "requiredMargin": 0.03,
-      "altSpeciesId": "gourgeistsmall",
+      "confidence": 0.8039,
+      "margin": 0.2105,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "toxtricity",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -331,78 +331,75 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 4,
-        "ahashHamExpected": 21,
-        "ahashCandCount": 40,
+        "ahashRankExpected": 6,
+        "ahashHamExpected": 12,
+        "ahashCandCount": 147,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "kingambit",
-            "confidence": 0.7047,
+            "confidence": 0.8039,
             "types": [
               "dark",
               "steel"
             ]
           },
           {
-            "speciesId": "gourgeistsmall",
-            "confidence": 0.5544,
+            "speciesId": "toxtricity",
+            "confidence": 0.5934,
+            "types": [
+              "electric",
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "aegislash",
+            "confidence": 0.5933,
             "types": [
               "ghost",
+              "steel"
+            ]
+          },
+          {
+            "speciesId": "lycanrocmidnight",
+            "confidence": 0.5894,
+            "types": [
+              "rock"
+            ]
+          },
+          {
+            "speciesId": "hydrapple",
+            "confidence": 0.5824,
+            "types": [
+              "dragon",
               "grass"
             ]
           },
           {
-            "speciesId": "gourgeist",
-            "confidence": 0.5416,
+            "speciesId": "samurott",
+            "confidence": 0.5772,
             "types": [
-              "ghost",
-              "grass"
+              "water"
             ]
           },
           {
-            "speciesId": "gourgeistsuper",
-            "confidence": 0.5409,
+            "speciesId": "dragalge",
+            "confidence": 0.5769,
             "types": [
-              "ghost",
-              "grass"
+              "dragon",
+              "poison"
             ]
           },
           {
-            "speciesId": "gourgeistlarge",
-            "confidence": 0.5341,
+            "speciesId": "luxray",
+            "confidence": 0.5763,
             "types": [
-              "ghost",
-              "grass"
-            ]
-          },
-          {
-            "speciesId": "scrafty",
-            "confidence": 0.525,
-            "types": [
-              "dark",
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "delphox",
-            "confidence": 0.5118,
-            "types": [
-              "fire",
-              "psychic"
-            ]
-          },
-          {
-            "speciesId": "slowkinggalar",
-            "confidence": 0.4997,
-            "types": [
-              "poison",
-              "psychic"
+              "electric"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.03
+        "requiredMargin": 0.0
       }
     },
     {
@@ -410,10 +407,10 @@
       "slot": 4,
       "expected": "sneasler",
       "matched": "sneasler",
-      "confidence": 0.8308,
-      "margin": 0.2238,
+      "confidence": 0.8788,
+      "margin": 0.1935,
       "requiredMargin": 0.025,
-      "altSpeciesId": "wyrdeer",
+      "altSpeciesId": "heliolisk",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -429,77 +426,75 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 34,
-        "ahashHamExpected": 16,
-        "ahashCandCount": 58,
+        "ahashRankExpected": 26,
+        "ahashHamExpected": 11,
+        "ahashCandCount": 180,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "sneasler",
-            "confidence": 0.8308,
+            "confidence": 0.8788,
             "types": [
               "fighting",
               "poison"
             ]
           },
           {
+            "speciesId": "heliolisk",
+            "confidence": 0.6853,
+            "types": [
+              "electric",
+              "normal"
+            ]
+          },
+          {
             "speciesId": "wyrdeer",
-            "confidence": 0.607,
+            "confidence": 0.6785,
             "types": [
               "normal",
               "psychic"
             ]
           },
           {
-            "speciesId": "empoleon",
-            "confidence": 0.6068,
+            "speciesId": "scolipede",
+            "confidence": 0.6763,
             "types": [
-              "steel",
-              "water"
+              "bug",
+              "poison"
             ]
           },
           {
-            "speciesId": "lucario",
-            "confidence": 0.6062,
+            "speciesId": "chimecho",
+            "confidence": 0.6721,
             "types": [
-              "fighting",
-              "steel"
+              "psychic"
+            ]
+          },
+          {
+            "speciesId": "thievul",
+            "confidence": 0.6637,
+            "types": [
+              "dark"
             ]
           },
           {
             "speciesId": "furfrou",
-            "confidence": 0.6058,
+            "confidence": 0.6501,
             "types": [
               "normal"
             ]
           },
           {
-            "speciesId": "toxtricitylowkey",
-            "confidence": 0.6049,
-            "types": [
-              "electric",
-              "poison"
-            ]
-          },
-          {
             "speciesId": "aurorus",
-            "confidence": 0.6017,
+            "confidence": 0.6429,
             "types": [
               "ice",
               "rock"
             ]
-          },
-          {
-            "speciesId": "scolipede",
-            "confidence": 0.6002,
-            "types": [
-              "bug",
-              "poison"
-            ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -507,8 +502,8 @@
       "slot": 5,
       "expected": "golisopod",
       "matched": "golisopod",
-      "confidence": 0.8706,
-      "margin": 0.2931,
+      "confidence": 0.9127,
+      "margin": 0.3065,
       "requiredMargin": 0.025,
       "altSpeciesId": "feraligatr",
       "detectedTypes": [
@@ -525,86 +520,85 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 9,
-        "ahashCandCount": 111,
+        "ahashHamExpected": 7,
+        "ahashCandCount": 215,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "golisopod",
-            "confidence": 0.8706,
+            "confidence": 0.9127,
             "types": [
               "bug",
               "water"
             ]
           },
           {
-            "speciesId": "slowkinggalar",
-            "confidence": 0.5808,
-            "types": [
-              "poison",
-              "psychic"
-            ]
-          },
-          {
             "speciesId": "feraligatr",
-            "confidence": 0.5774,
+            "confidence": 0.6062,
             "types": [
               "water"
             ]
           },
           {
-            "speciesId": "abomasnow",
-            "confidence": 0.5708,
+            "speciesId": "simipour",
+            "confidence": 0.5928,
             "types": [
-              "grass",
-              "ice"
+              "water"
+            ]
+          },
+          {
+            "speciesId": "snorlax",
+            "confidence": 0.5803,
+            "types": [
+              "normal"
+            ]
+          },
+          {
+            "speciesId": "forretress",
+            "confidence": 0.5752,
+            "types": [
+              "bug",
+              "steel"
             ]
           },
           {
             "speciesId": "aromatisse",
-            "confidence": 0.5698,
+            "confidence": 0.5708,
             "types": [
               "fairy"
             ]
           },
           {
+            "speciesId": "basculegion",
+            "confidence": 0.5665,
+            "types": [
+              "ghost",
+              "water"
+            ]
+          },
+          {
             "speciesId": "bellibolt",
-            "confidence": 0.5446,
+            "confidence": 0.5651,
             "types": [
               "electric"
-            ]
-          },
-          {
-            "speciesId": "machamp",
-            "confidence": 0.5408,
-            "types": [
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "forretress",
-            "confidence": 0.5393,
-            "types": [
-              "bug",
-              "steel"
             ]
           }
         ],
         "typeVetoed": [
-          "slowkinggalar",
-          "abomasnow",
+          "snorlax",
+          "forretress",
           "aromatisse",
           "bellibolt",
+          "abomasnow",
+          "cryogonal",
+          "spiritomb",
+          "weavile",
+          "krookodile",
+          "oranguru",
           "machamp",
-          "forretress",
-          "appletun",
-          "roserade",
-          "zoroark",
-          "malamar",
-          "passimian",
-          "umbreon"
+          "slowkinggalar"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -612,8 +606,8 @@
       "slot": 0,
       "expected": "froslass",
       "matched": "froslass",
-      "confidence": 0.7513,
-      "margin": 0.2318,
+      "confidence": 0.8285,
+      "margin": 0.2272,
       "requiredMargin": 0.025,
       "altSpeciesId": "weavile",
       "detectedTypes": [
@@ -629,88 +623,89 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 8,
-        "ahashHamExpected": 8,
-        "ahashCandCount": 227,
+        "ahashRankExpected": 2,
+        "ahashHamExpected": 4,
+        "ahashCandCount": 255,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "froslass",
-            "confidence": 0.7513,
+            "confidence": 0.8285,
             "types": [
               "ghost",
               "ice"
             ]
           },
           {
-            "speciesId": "furfrou",
-            "confidence": 0.5742,
+            "speciesId": "weavile",
+            "confidence": 0.6014,
             "types": [
-              "normal"
+              "dark",
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "swalot",
+            "confidence": 0.5826,
+            "types": [
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "slowkinggalar",
+            "confidence": 0.5784,
+            "types": [
+              "poison",
+              "psychic"
             ]
           },
           {
             "speciesId": "feraligatr",
-            "confidence": 0.5689,
+            "confidence": 0.5737,
             "types": [
               "water"
             ]
           },
           {
-            "speciesId": "decidueye",
-            "confidence": 0.5434,
+            "speciesId": "slowbrogalar",
+            "confidence": 0.569,
             "types": [
-              "ghost",
-              "grass"
-            ]
-          },
-          {
-            "speciesId": "sinistcha",
-            "confidence": 0.5427,
-            "types": [
-              "ghost",
-              "grass"
-            ]
-          },
-          {
-            "speciesId": "annihilape",
-            "confidence": 0.5413,
-            "types": [
-              "fighting",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "malamar",
-            "confidence": 0.5407,
-            "types": [
-              "dark",
+              "poison",
               "psychic"
             ]
           },
           {
-            "speciesId": "orthworm",
-            "confidence": 0.5393,
+            "speciesId": "gourgeist",
+            "confidence": 0.5662,
             "types": [
-              "steel"
+              "ghost",
+              "grass"
+            ]
+          },
+          {
+            "speciesId": "gourgeistlarge",
+            "confidence": 0.5642,
+            "types": [
+              "ghost",
+              "grass"
             ]
           }
         ],
         "typeVetoed": [
-          "furfrou",
+          "swalot",
+          "slowkinggalar",
           "feraligatr",
-          "decidueye",
-          "sinistcha",
-          "annihilape",
-          "malamar",
+          "slowbrogalar",
+          "gourgeist",
+          "gourgeistlarge",
+          "pyroar",
+          "chimecho",
           "orthworm",
-          "gourgeistsmall",
           "roserade",
-          "hatterene",
           "spiritomb",
-          "azumarill"
+          "hatterene"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -718,10 +713,10 @@
       "slot": 1,
       "expected": "garchomp",
       "matched": "garchomp",
-      "confidence": 0.7976,
-      "margin": 0.1866,
+      "confidence": 0.8189,
+      "margin": 0.2107,
       "requiredMargin": 0.025,
-      "altSpeciesId": "samurotthisui",
+      "altSpeciesId": "pangoro",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -737,78 +732,78 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 97,
-        "ahashHamExpected": 14,
-        "ahashCandCount": 212,
+        "ahashRankExpected": 74,
+        "ahashHamExpected": 13,
+        "ahashCandCount": 230,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "garchomp",
-            "confidence": 0.7976,
+            "confidence": 0.8189,
             "types": [
               "dragon",
               "ground"
             ]
           },
           {
-            "speciesId": "samurotthisui",
-            "confidence": 0.6111,
-            "types": [
-              "dark",
-              "water"
-            ]
-          },
-          {
             "speciesId": "pangoro",
-            "confidence": 0.6013,
+            "confidence": 0.6081,
             "types": [
               "dark",
               "fighting"
             ]
           },
           {
-            "speciesId": "grimmsnarl",
-            "confidence": 0.5992,
+            "speciesId": "samurotthisui",
+            "confidence": 0.5997,
             "types": [
               "dark",
-              "fairy"
+              "water"
             ]
           },
           {
             "speciesId": "glimmora",
-            "confidence": 0.5964,
+            "confidence": 0.594,
             "types": [
               "poison",
               "rock"
             ]
           },
           {
-            "speciesId": "gengar",
-            "confidence": 0.5898,
+            "speciesId": "salazzle",
+            "confidence": 0.5714,
             "types": [
-              "ghost",
+              "fire",
               "poison"
             ]
           },
           {
-            "speciesId": "rhyperior",
-            "confidence": 0.5775,
+            "speciesId": "grafaiai",
+            "confidence": 0.5696,
             "types": [
-              "ground",
-              "rock"
+              "normal",
+              "poison"
             ]
           },
           {
-            "speciesId": "krookodile",
-            "confidence": 0.5772,
+            "speciesId": "weavile",
+            "confidence": 0.5639,
             "types": [
               "dark",
-              "ground"
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "corviknight",
+            "confidence": 0.5573,
+            "types": [
+              "flying",
+              "steel"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -816,8 +811,8 @@
       "slot": 2,
       "expected": "basculegion",
       "matched": "basculegion",
-      "confidence": 0.8262,
-      "margin": 0.1813,
+      "confidence": 0.837,
+      "margin": 0.1868,
       "requiredMargin": 0.025,
       "altSpeciesId": "basculegionf",
       "detectedTypes": [
@@ -834,13 +829,13 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 5,
-        "ahashCandCount": 168,
+        "ahashHamExpected": 3,
+        "ahashCandCount": 262,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "basculegion",
-            "confidence": 0.8262,
+            "confidence": 0.837,
             "types": [
               "ghost",
               "water"
@@ -848,74 +843,73 @@
           },
           {
             "speciesId": "basculegionf",
-            "confidence": 0.6449,
+            "confidence": 0.6502,
             "types": [
               "ghost",
               "water"
             ]
           },
           {
-            "speciesId": "venusaur",
-            "confidence": 0.5939,
-            "types": [
-              "grass",
-              "poison"
-            ]
-          },
-          {
-            "speciesId": "hawlucha",
-            "confidence": 0.5835,
-            "types": [
-              "fighting",
-              "flying"
-            ]
-          },
-          {
             "speciesId": "rillaboom",
-            "confidence": 0.5685,
+            "confidence": 0.6035,
             "types": [
               "grass"
             ]
           },
           {
-            "speciesId": "mawile",
-            "confidence": 0.5678,
-            "types": [
-              "fairy",
-              "steel"
-            ]
-          },
-          {
-            "speciesId": "floette",
-            "confidence": 0.5539,
-            "types": [
-              "fairy"
-            ]
-          },
-          {
-            "speciesId": "krookodile",
-            "confidence": 0.5534,
+            "speciesId": "weavile",
+            "confidence": 0.5967,
             "types": [
               "dark",
-              "ground"
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "rhyperior",
+            "confidence": 0.5815,
+            "types": [
+              "ground",
+              "rock"
+            ]
+          },
+          {
+            "speciesId": "regidrago",
+            "confidence": 0.5784,
+            "types": [
+              "dragon"
+            ]
+          },
+          {
+            "speciesId": "zoroark",
+            "confidence": 0.5771,
+            "types": [
+              "dark"
+            ]
+          },
+          {
+            "speciesId": "slowkinggalar",
+            "confidence": 0.5748,
+            "types": [
+              "poison",
+              "psychic"
             ]
           }
         ],
         "typeVetoed": [
-          "venusaur",
-          "hawlucha",
           "rillaboom",
-          "mawile",
-          "floette",
-          "krookodile",
-          "salamence",
+          "weavile",
           "rhyperior",
-          "torterra",
+          "regidrago",
+          "zoroark",
+          "slowkinggalar",
+          "terrakion",
+          "venusaur",
+          "floette",
           "kleavor",
           "salazzle",
-          "aromatisse"
+          "salamence"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -923,10 +917,10 @@
       "slot": 3,
       "expected": "kingambit",
       "matched": "kingambit",
-      "confidence": 0.7047,
-      "margin": 0.1503,
-      "requiredMargin": 0.03,
-      "altSpeciesId": "gourgeistsmall",
+      "confidence": 0.8039,
+      "margin": 0.2105,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "toxtricity",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -938,78 +932,75 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 4,
-        "ahashHamExpected": 21,
-        "ahashCandCount": 40,
+        "ahashRankExpected": 6,
+        "ahashHamExpected": 12,
+        "ahashCandCount": 147,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "kingambit",
-            "confidence": 0.7047,
+            "confidence": 0.8039,
             "types": [
               "dark",
               "steel"
             ]
           },
           {
-            "speciesId": "gourgeistsmall",
-            "confidence": 0.5544,
+            "speciesId": "toxtricity",
+            "confidence": 0.5934,
+            "types": [
+              "electric",
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "aegislash",
+            "confidence": 0.5933,
             "types": [
               "ghost",
+              "steel"
+            ]
+          },
+          {
+            "speciesId": "lycanrocmidnight",
+            "confidence": 0.5894,
+            "types": [
+              "rock"
+            ]
+          },
+          {
+            "speciesId": "hydrapple",
+            "confidence": 0.5824,
+            "types": [
+              "dragon",
               "grass"
             ]
           },
           {
-            "speciesId": "gourgeist",
-            "confidence": 0.5416,
+            "speciesId": "samurott",
+            "confidence": 0.5772,
             "types": [
-              "ghost",
-              "grass"
+              "water"
             ]
           },
           {
-            "speciesId": "gourgeistsuper",
-            "confidence": 0.5409,
+            "speciesId": "dragalge",
+            "confidence": 0.5769,
             "types": [
-              "ghost",
-              "grass"
+              "dragon",
+              "poison"
             ]
           },
           {
-            "speciesId": "gourgeistlarge",
-            "confidence": 0.5341,
+            "speciesId": "luxray",
+            "confidence": 0.5763,
             "types": [
-              "ghost",
-              "grass"
-            ]
-          },
-          {
-            "speciesId": "scrafty",
-            "confidence": 0.525,
-            "types": [
-              "dark",
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "delphox",
-            "confidence": 0.5118,
-            "types": [
-              "fire",
-              "psychic"
-            ]
-          },
-          {
-            "speciesId": "slowkinggalar",
-            "confidence": 0.4997,
-            "types": [
-              "poison",
-              "psychic"
+              "electric"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.03
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1017,10 +1008,10 @@
       "slot": 4,
       "expected": "sneasler",
       "matched": "sneasler",
-      "confidence": 0.8308,
-      "margin": 0.2238,
+      "confidence": 0.8788,
+      "margin": 0.1935,
       "requiredMargin": 0.025,
-      "altSpeciesId": "wyrdeer",
+      "altSpeciesId": "heliolisk",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -1036,77 +1027,75 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 34,
-        "ahashHamExpected": 16,
-        "ahashCandCount": 58,
+        "ahashRankExpected": 26,
+        "ahashHamExpected": 11,
+        "ahashCandCount": 180,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "sneasler",
-            "confidence": 0.8308,
+            "confidence": 0.8788,
             "types": [
               "fighting",
               "poison"
             ]
           },
           {
+            "speciesId": "heliolisk",
+            "confidence": 0.6853,
+            "types": [
+              "electric",
+              "normal"
+            ]
+          },
+          {
             "speciesId": "wyrdeer",
-            "confidence": 0.607,
+            "confidence": 0.6785,
             "types": [
               "normal",
               "psychic"
             ]
           },
           {
-            "speciesId": "empoleon",
-            "confidence": 0.6068,
+            "speciesId": "scolipede",
+            "confidence": 0.6763,
             "types": [
-              "steel",
-              "water"
+              "bug",
+              "poison"
             ]
           },
           {
-            "speciesId": "lucario",
-            "confidence": 0.6062,
+            "speciesId": "chimecho",
+            "confidence": 0.6721,
             "types": [
-              "fighting",
-              "steel"
+              "psychic"
+            ]
+          },
+          {
+            "speciesId": "thievul",
+            "confidence": 0.6637,
+            "types": [
+              "dark"
             ]
           },
           {
             "speciesId": "furfrou",
-            "confidence": 0.6058,
+            "confidence": 0.6501,
             "types": [
               "normal"
             ]
           },
           {
-            "speciesId": "toxtricitylowkey",
-            "confidence": 0.6049,
-            "types": [
-              "electric",
-              "poison"
-            ]
-          },
-          {
             "speciesId": "aurorus",
-            "confidence": 0.6017,
+            "confidence": 0.6429,
             "types": [
               "ice",
               "rock"
             ]
-          },
-          {
-            "speciesId": "scolipede",
-            "confidence": 0.6002,
-            "types": [
-              "bug",
-              "poison"
-            ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1114,8 +1103,8 @@
       "slot": 5,
       "expected": "golisopod",
       "matched": "golisopod",
-      "confidence": 0.8706,
-      "margin": 0.2931,
+      "confidence": 0.9127,
+      "margin": 0.3065,
       "requiredMargin": 0.025,
       "altSpeciesId": "feraligatr",
       "detectedTypes": [
@@ -1132,86 +1121,85 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 9,
-        "ahashCandCount": 111,
+        "ahashHamExpected": 7,
+        "ahashCandCount": 215,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "golisopod",
-            "confidence": 0.8706,
+            "confidence": 0.9127,
             "types": [
               "bug",
               "water"
             ]
           },
           {
-            "speciesId": "slowkinggalar",
-            "confidence": 0.5808,
-            "types": [
-              "poison",
-              "psychic"
-            ]
-          },
-          {
             "speciesId": "feraligatr",
-            "confidence": 0.5774,
+            "confidence": 0.6062,
             "types": [
               "water"
             ]
           },
           {
-            "speciesId": "abomasnow",
-            "confidence": 0.5708,
+            "speciesId": "simipour",
+            "confidence": 0.5928,
             "types": [
-              "grass",
-              "ice"
+              "water"
+            ]
+          },
+          {
+            "speciesId": "snorlax",
+            "confidence": 0.5803,
+            "types": [
+              "normal"
+            ]
+          },
+          {
+            "speciesId": "forretress",
+            "confidence": 0.5752,
+            "types": [
+              "bug",
+              "steel"
             ]
           },
           {
             "speciesId": "aromatisse",
-            "confidence": 0.5698,
+            "confidence": 0.5708,
             "types": [
               "fairy"
             ]
           },
           {
+            "speciesId": "basculegion",
+            "confidence": 0.5665,
+            "types": [
+              "ghost",
+              "water"
+            ]
+          },
+          {
             "speciesId": "bellibolt",
-            "confidence": 0.5446,
+            "confidence": 0.5651,
             "types": [
               "electric"
-            ]
-          },
-          {
-            "speciesId": "machamp",
-            "confidence": 0.5408,
-            "types": [
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "forretress",
-            "confidence": 0.5393,
-            "types": [
-              "bug",
-              "steel"
             ]
           }
         ],
         "typeVetoed": [
-          "slowkinggalar",
-          "abomasnow",
+          "snorlax",
+          "forretress",
           "aromatisse",
           "bellibolt",
+          "abomasnow",
+          "cryogonal",
+          "spiritomb",
+          "weavile",
+          "krookodile",
+          "oranguru",
           "machamp",
-          "forretress",
-          "appletun",
-          "roserade",
-          "zoroark",
-          "malamar",
-          "passimian",
-          "umbreon"
+          "slowkinggalar"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1219,10 +1207,10 @@
       "slot": 0,
       "expected": "chesnaught",
       "matched": "chesnaught",
-      "confidence": 0.7879,
-      "margin": 0.2328,
+      "confidence": 0.7929,
+      "margin": 0.2301,
       "requiredMargin": 0.025,
-      "altSpeciesId": "stunfiskgalar",
+      "altSpeciesId": "simipour",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -1234,87 +1222,87 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 59,
-        "ahashHamExpected": 15,
-        "ahashCandCount": 142,
+        "ahashRankExpected": 1,
+        "ahashHamExpected": 5,
+        "ahashCandCount": 211,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "chesnaught",
-            "confidence": 0.7879,
+            "confidence": 0.7929,
             "types": [
               "fighting",
               "grass"
             ]
           },
           {
-            "speciesId": "stunfiskgalar",
-            "confidence": 0.5551,
+            "speciesId": "simipour",
+            "confidence": 0.5627,
             "types": [
-              "ground",
-              "steel"
+              "water"
             ]
           },
           {
             "speciesId": "rotomwash",
-            "confidence": 0.55,
+            "confidence": 0.5524,
             "types": [
               "electric",
               "water"
             ]
           },
           {
-            "speciesId": "aromatisse",
-            "confidence": 0.55,
+            "speciesId": "pelipper",
+            "confidence": 0.5504,
             "types": [
-              "fairy"
+              "flying",
+              "water"
             ]
           },
           {
             "speciesId": "emboar",
-            "confidence": 0.5436,
+            "confidence": 0.5497,
             "types": [
               "fighting",
               "fire"
             ]
           },
           {
+            "speciesId": "avalugghisui",
+            "confidence": 0.5494,
+            "types": [
+              "ice",
+              "rock"
+            ]
+          },
+          {
             "speciesId": "mamoswine",
-            "confidence": 0.5431,
+            "confidence": 0.5441,
             "types": [
               "ground",
               "ice"
             ]
           },
           {
-            "speciesId": "spiritomb",
-            "confidence": 0.5424,
+            "speciesId": "bellibolt",
+            "confidence": 0.543,
             "types": [
-              "dark",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "samurott",
-            "confidence": 0.5417,
-            "types": [
-              "water"
+              "electric"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
       "fixture": "team-preview-test-2",
       "slot": 1,
       "expected": "mimikyu",
-      "matched": null,
-      "confidence": 0.5974,
-      "margin": 0.0062,
-      "requiredMargin": 0.055,
-      "altSpeciesId": "raichu",
+      "matched": "mimikyu",
+      "confidence": 0.8283,
+      "margin": 0.1537,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "morpeko",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -1326,78 +1314,80 @@
           "score": 0.4638
         }
       ],
-      "reason": "MARGIN_TOO_SMALL",
-      "ok": false,
+      "reason": "ok",
+      "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 61,
-        "ahashHamExpected": 16,
-        "ahashCandCount": 96,
+        "ahashRankExpected": 1,
+        "ahashHamExpected": 5,
+        "ahashCandCount": 192,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
-            "speciesId": "liepard",
-            "confidence": 0.5974,
-            "types": [
-              "dark"
-            ]
-          },
-          {
-            "speciesId": "raichu",
-            "confidence": 0.5913,
-            "types": [
-              "electric"
-            ]
-          },
-          {
-            "speciesId": "thievul",
-            "confidence": 0.588,
-            "types": [
-              "dark"
-            ]
-          },
-          {
             "speciesId": "mimikyu",
-            "confidence": 0.5867,
+            "confidence": 0.8283,
             "types": [
               "fairy",
               "ghost"
             ]
           },
           {
-            "speciesId": "furfrou",
-            "confidence": 0.5828,
-            "types": [
-              "normal"
-            ]
-          },
-          {
             "speciesId": "morpeko",
-            "confidence": 0.5761,
+            "confidence": 0.6746,
             "types": [
               "dark",
               "electric"
             ]
           },
           {
-            "speciesId": "heliolisk",
-            "confidence": 0.5749,
+            "speciesId": "appletun",
+            "confidence": 0.6651,
             "types": [
-              "electric",
-              "normal"
+              "dragon",
+              "grass"
             ]
           },
           {
             "speciesId": "stunfiskgalar",
-            "confidence": 0.5723,
+            "confidence": 0.6512,
             "types": [
               "ground",
               "steel"
             ]
+          },
+          {
+            "speciesId": "squawkabillyyellow",
+            "confidence": 0.6388,
+            "types": [
+              "flying",
+              "normal"
+            ]
+          },
+          {
+            "speciesId": "furfrou",
+            "confidence": 0.6378,
+            "types": [
+              "normal"
+            ]
+          },
+          {
+            "speciesId": "dedenne",
+            "confidence": 0.6355,
+            "types": [
+              "electric",
+              "fairy"
+            ]
+          },
+          {
+            "speciesId": "thievul",
+            "confidence": 0.6342,
+            "types": [
+              "dark"
+            ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.055
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1405,10 +1395,10 @@
       "slot": 2,
       "expected": "ninetalesalola",
       "matched": "ninetalesalola",
-      "confidence": 0.8851,
-      "margin": 0.2807,
+      "confidence": 0.8386,
+      "margin": 0.2315,
       "requiredMargin": 0.025,
-      "altSpeciesId": "pelipper",
+      "altSpeciesId": "regice",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -1424,77 +1414,75 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 191,
-        "ahashHamExpected": 18,
-        "ahashCandCount": 214,
+        "ahashRankExpected": 3,
+        "ahashHamExpected": 7,
+        "ahashCandCount": 255,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "ninetalesalola",
-            "confidence": 0.8851,
+            "confidence": 0.8386,
             "types": [
               "fairy",
               "ice"
             ]
           },
           {
+            "speciesId": "regice",
+            "confidence": 0.6071,
+            "types": [
+              "ice"
+            ]
+          },
+          {
             "speciesId": "pelipper",
-            "confidence": 0.6044,
+            "confidence": 0.6033,
             "types": [
               "flying",
               "water"
             ]
           },
           {
-            "speciesId": "pangoro",
-            "confidence": 0.5619,
-            "types": [
-              "dark",
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "abomasnow",
-            "confidence": 0.5583,
-            "types": [
-              "grass",
-              "ice"
-            ]
-          },
-          {
             "speciesId": "talonflame",
-            "confidence": 0.5575,
+            "confidence": 0.6018,
             "types": [
               "fire",
               "flying"
             ]
           },
           {
-            "speciesId": "slowbro",
-            "confidence": 0.5564,
-            "types": [
-              "psychic",
-              "water"
-            ]
-          },
-          {
             "speciesId": "glalie",
-            "confidence": 0.5478,
+            "confidence": 0.5904,
             "types": [
               "ice"
             ]
           },
           {
-            "speciesId": "avalugghisui",
-            "confidence": 0.5455,
+            "speciesId": "pangoro",
+            "confidence": 0.5876,
             "types": [
-              "ice",
-              "rock"
+              "dark",
+              "fighting"
+            ]
+          },
+          {
+            "speciesId": "vanilluxe",
+            "confidence": 0.5816,
+            "types": [
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "beedrill",
+            "confidence": 0.5803,
+            "types": [
+              "bug",
+              "poison"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1502,10 +1490,10 @@
       "slot": 3,
       "expected": "swampert",
       "matched": "swampert",
-      "confidence": 0.8825,
-      "margin": 0.2733,
+      "confidence": 0.8814,
+      "margin": 0.2235,
       "requiredMargin": 0.025,
-      "altSpeciesId": "azumarill",
+      "altSpeciesId": "feraligatr",
       "detectedTypes": [
         "water"
       ],
@@ -1524,13 +1512,13 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 10,
-        "ahashCandCount": 125,
+        "ahashHamExpected": 1,
+        "ahashCandCount": 257,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "swampert",
-            "confidence": 0.8825,
+            "confidence": 0.8814,
             "types": [
               "ground",
               "water"
@@ -1538,53 +1526,53 @@
           },
           {
             "speciesId": "krookodile",
-            "confidence": 0.6665,
+            "confidence": 0.7048,
             "types": [
               "dark",
               "ground"
             ]
           },
           {
+            "speciesId": "grumpig",
+            "confidence": 0.6634,
+            "types": [
+              "psychic"
+            ]
+          },
+          {
+            "speciesId": "feraligatr",
+            "confidence": 0.6579,
+            "types": [
+              "water"
+            ]
+          },
+          {
             "speciesId": "azumarill",
-            "confidence": 0.6092,
+            "confidence": 0.6464,
             "types": [
               "fairy",
               "water"
             ]
           },
           {
-            "speciesId": "feraligatr",
-            "confidence": 0.608,
+            "speciesId": "emolga",
+            "confidence": 0.6443,
             "types": [
-              "water"
-            ]
-          },
-          {
-            "speciesId": "sharpedo",
-            "confidence": 0.6069,
-            "types": [
-              "dark",
-              "water"
+              "electric",
+              "flying"
             ]
           },
           {
             "speciesId": "baxcalibur",
-            "confidence": 0.6028,
+            "confidence": 0.643,
             "types": [
               "dragon",
               "ice"
             ]
           },
           {
-            "speciesId": "mudsdale",
-            "confidence": 0.6007,
-            "types": [
-              "ground"
-            ]
-          },
-          {
             "speciesId": "heracross",
-            "confidence": 0.581,
+            "confidence": 0.6395,
             "types": [
               "bug",
               "fighting"
@@ -1593,19 +1581,19 @@
         ],
         "typeVetoed": [
           "krookodile",
-          "baxcalibur",
-          "mudsdale",
-          "heracross",
-          "aromatisse",
-          "heliolisk",
-          "overqwil",
+          "grumpig",
           "emolga",
-          "salazzle",
+          "baxcalibur",
+          "heracross",
+          "morpeko",
+          "venusaur",
+          "heliolisk",
           "dragonite",
-          "floette",
-          "squawkabillyyellow"
+          "mudsdale",
+          "incineroar",
+          "bastiodon"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1613,8 +1601,8 @@
       "slot": 4,
       "expected": "typhlosionhisui",
       "matched": "typhlosionhisui",
-      "confidence": 0.8508,
-      "margin": 0.2186,
+      "confidence": 0.8951,
+      "margin": 0.2563,
       "requiredMargin": 0.025,
       "altSpeciesId": "typhlosion",
       "detectedTypes": [
@@ -1630,14 +1618,14 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 18,
-        "ahashHamExpected": 12,
-        "ahashCandCount": 170,
+        "ahashRankExpected": 45,
+        "ahashHamExpected": 11,
+        "ahashCandCount": 226,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "typhlosionhisui",
-            "confidence": 0.8508,
+            "confidence": 0.8951,
             "types": [
               "fire",
               "ghost"
@@ -1645,84 +1633,82 @@
           },
           {
             "speciesId": "ampharos",
-            "confidence": 0.6627,
+            "confidence": 0.6827,
             "types": [
               "electric"
             ]
           },
           {
-            "speciesId": "snorlax",
-            "confidence": 0.6412,
+            "speciesId": "zangoose",
+            "confidence": 0.6408,
             "types": [
               "normal"
             ]
           },
           {
             "speciesId": "typhlosion",
-            "confidence": 0.6322,
+            "confidence": 0.6389,
             "types": [
               "fire"
             ]
           },
           {
-            "speciesId": "krookodile",
-            "confidence": 0.6149,
+            "speciesId": "heliolisk",
+            "confidence": 0.6381,
             "types": [
-              "dark",
-              "ground"
+              "electric",
+              "normal"
             ]
           },
           {
-            "speciesId": "morpeko",
-            "confidence": 0.6088,
+            "speciesId": "snorlax",
+            "confidence": 0.6332,
             "types": [
-              "dark",
-              "electric"
+              "normal"
             ]
           },
           {
-            "speciesId": "dragonite",
-            "confidence": 0.6065,
+            "speciesId": "pawmot",
+            "confidence": 0.6258,
             "types": [
-              "dragon",
-              "flying"
+              "electric",
+              "fighting"
             ]
           },
           {
-            "speciesId": "decidueye",
-            "confidence": 0.6005,
+            "speciesId": "furfrou",
+            "confidence": 0.6195,
             "types": [
-              "ghost",
-              "grass"
+              "normal"
             ]
           }
         ],
         "typeVetoed": [
           "ampharos",
-          "snorlax",
-          "krookodile",
-          "morpeko",
-          "dragonite",
-          "decidueye",
-          "emolga",
-          "squawkabillyyellow",
+          "zangoose",
           "heliolisk",
-          "squawkabilly",
-          "audino",
-          "meganium"
+          "snorlax",
+          "pawmot",
+          "furfrou",
+          "dragonite",
+          "krookodile",
+          "meganium",
+          "slowbrogalar",
+          "decidueye",
+          "perrserker"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
       "fixture": "team-preview-test-2",
       "slot": 5,
       "expected": "greninja",
-      "matched": null,
-      "confidence": 0.5306,
-      "margin": 0.0049,
-      "requiredMargin": 0.08,
-      "altSpeciesId": "azumarill",
+      "matched": "greninja",
+      "confidence": 0.9062,
+      "margin": 0.2944,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "basculegion",
       "detectedTypes": [
         "water"
       ],
@@ -1732,94 +1718,91 @@
           "score": 0.754
         }
       ],
-      "reason": "LOW_CONF",
-      "ok": false,
+      "reason": "ok",
+      "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 41,
-        "ahashHamExpected": 19,
-        "ahashCandCount": 56,
+        "ahashRankExpected": 4,
+        "ahashHamExpected": 9,
+        "ahashCandCount": 227,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
-            "speciesId": "floette",
-            "confidence": 0.6373,
-            "types": [
-              "fairy"
-            ]
-          },
-          {
-            "speciesId": "samurotthisui",
-            "confidence": 0.5306,
+            "speciesId": "greninja",
+            "confidence": 0.9062,
             "types": [
               "dark",
               "water"
             ]
           },
           {
-            "speciesId": "azumarill",
-            "confidence": 0.5257,
+            "speciesId": "basculegion",
+            "confidence": 0.6118,
             "types": [
-              "fairy",
+              "ghost",
               "water"
             ]
           },
           {
-            "speciesId": "qwilfish",
-            "confidence": 0.5197,
+            "speciesId": "pincurchin",
+            "confidence": 0.5948,
+            "types": [
+              "electric"
+            ]
+          },
+          {
+            "speciesId": "vaporeon",
+            "confidence": 0.5892,
+            "types": [
+              "water"
+            ]
+          },
+          {
+            "speciesId": "glaceon",
+            "confidence": 0.5859,
+            "types": [
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "heracross",
+            "confidence": 0.5813,
+            "types": [
+              "bug",
+              "fighting"
+            ]
+          },
+          {
+            "speciesId": "toxapex",
+            "confidence": 0.5747,
             "types": [
               "poison",
               "water"
             ]
           },
           {
-            "speciesId": "sharpedo",
-            "confidence": 0.5189,
+            "speciesId": "banette",
+            "confidence": 0.5715,
             "types": [
-              "dark",
-              "water"
-            ]
-          },
-          {
-            "speciesId": "talonflame",
-            "confidence": 0.5059,
-            "types": [
-              "fire",
-              "flying"
-            ]
-          },
-          {
-            "speciesId": "dragapult",
-            "confidence": 0.5057,
-            "types": [
-              "dragon",
               "ghost"
-            ]
-          },
-          {
-            "speciesId": "basculegion",
-            "confidence": 0.5051,
-            "types": [
-              "ghost",
-              "water"
             ]
           }
         ],
         "typeVetoed": [
-          "floette",
-          "talonflame",
-          "dragapult",
-          "archaludon",
-          "pidgeot",
-          "luxray",
+          "pincurchin",
           "glaceon",
-          "polteageist",
-          "absol",
-          "meganium",
-          "volcarona",
-          "charizard"
+          "heracross",
+          "banette",
+          "regidrago",
+          "rampardos",
+          "floette",
+          "salazzle",
+          "overqwil",
+          "ariados",
+          "vileplume",
+          "latios"
         ],
-        "requiredMargin": 0.08
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1827,8 +1810,8 @@
       "slot": 0,
       "expected": "slowbrogalar",
       "matched": "slowbrogalar",
-      "confidence": 0.7684,
-      "margin": 0.1033,
+      "confidence": 0.8125,
+      "margin": 0.1539,
       "requiredMargin": 0.025,
       "altSpeciesId": "snorlax",
       "detectedTypes": [],
@@ -1842,14 +1825,14 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 70,
-        "ahashHamExpected": 10,
-        "ahashCandCount": 233,
+        "ahashRankExpected": 28,
+        "ahashHamExpected": 7,
+        "ahashCandCount": 267,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "slowbrogalar",
-            "confidence": 0.7684,
+            "confidence": 0.8125,
             "types": [
               "poison",
               "psychic"
@@ -1857,59 +1840,57 @@
           },
           {
             "speciesId": "snorlax",
-            "confidence": 0.6651,
+            "confidence": 0.6586,
             "types": [
               "normal"
             ]
           },
           {
+            "speciesId": "swalot",
+            "confidence": 0.6459,
+            "types": [
+              "poison"
+            ]
+          },
+          {
             "speciesId": "feraligatr",
-            "confidence": 0.6275,
+            "confidence": 0.628,
             "types": [
               "water"
-            ]
-          },
-          {
-            "speciesId": "swampert",
-            "confidence": 0.6251,
-            "types": [
-              "ground",
-              "water"
-            ]
-          },
-          {
-            "speciesId": "aromatisse",
-            "confidence": 0.6184,
-            "types": [
-              "fairy"
-            ]
-          },
-          {
-            "speciesId": "typhlosionhisui",
-            "confidence": 0.6107,
-            "types": [
-              "fire",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "abomasnow",
-            "confidence": 0.6104,
-            "types": [
-              "grass",
-              "ice"
             ]
           },
           {
             "speciesId": "meganium",
-            "confidence": 0.6088,
+            "confidence": 0.6266,
             "types": [
               "grass"
+            ]
+          },
+          {
+            "speciesId": "tsareena",
+            "confidence": 0.625,
+            "types": [
+              "grass"
+            ]
+          },
+          {
+            "speciesId": "grumpig",
+            "confidence": 0.6244,
+            "types": [
+              "psychic"
+            ]
+          },
+          {
+            "speciesId": "typhlosionhisui",
+            "confidence": 0.6239,
+            "types": [
+              "fire",
+              "ghost"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -1917,87 +1898,86 @@
       "slot": 1,
       "expected": "scizor",
       "matched": "scizor",
-      "confidence": 0.7712,
-      "margin": 0.2534,
-      "requiredMargin": 0.025,
-      "altSpeciesId": "mawile",
+      "confidence": 0.7446,
+      "margin": 0.2088,
+      "requiredMargin": 0.03,
+      "altSpeciesId": "porygonz",
       "detectedTypes": [],
       "typeScores": [],
       "reason": "ok",
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 3,
+        "ahashRankExpected": 1,
         "ahashHamExpected": 11,
-        "ahashCandCount": 127,
+        "ahashCandCount": 74,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "scizor",
-            "confidence": 0.7712,
+            "confidence": 0.7446,
             "types": [
               "bug",
               "steel"
             ]
           },
           {
-            "speciesId": "mawile",
-            "confidence": 0.5178,
+            "speciesId": "porygonz",
+            "confidence": 0.5358,
             "types": [
-              "fairy",
-              "steel"
+              "normal"
             ]
           },
           {
-            "speciesId": "weavile",
-            "confidence": 0.5061,
+            "speciesId": "chimecho",
+            "confidence": 0.5005,
             "types": [
-              "dark",
-              "ice"
-            ]
-          },
-          {
-            "speciesId": "umbreon",
-            "confidence": 0.504,
-            "types": [
-              "dark"
-            ]
-          },
-          {
-            "speciesId": "scolipede",
-            "confidence": 0.4909,
-            "types": [
-              "bug",
-              "poison"
-            ]
-          },
-          {
-            "speciesId": "mrmime",
-            "confidence": 0.4895,
-            "types": [
-              "fairy",
               "psychic"
             ]
           },
           {
+            "speciesId": "kleavor",
+            "confidence": 0.4829,
+            "types": [
+              "bug",
+              "rock"
+            ]
+          },
+          {
+            "speciesId": "tyrantrum",
+            "confidence": 0.4652,
+            "types": [
+              "dragon",
+              "rock"
+            ]
+          },
+          {
+            "speciesId": "scovillain",
+            "confidence": 0.4632,
+            "types": [
+              "fire",
+              "grass"
+            ]
+          },
+          {
             "speciesId": "glimmora",
-            "confidence": 0.4816,
+            "confidence": 0.4602,
             "types": [
               "poison",
               "rock"
             ]
           },
           {
-            "speciesId": "kleavor",
-            "confidence": 0.4757,
+            "speciesId": "forretress",
+            "confidence": 0.4464,
             "types": [
               "bug",
-              "rock"
+              "steel"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.03
       }
     },
     {
@@ -2005,8 +1985,8 @@
       "slot": 2,
       "expected": "eelektross",
       "matched": "eelektross",
-      "confidence": 0.8366,
-      "margin": 0.317,
+      "confidence": 0.838,
+      "margin": 0.2737,
       "requiredMargin": 0.025,
       "altSpeciesId": "raichualola",
       "detectedTypes": [
@@ -2022,88 +2002,88 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 1,
-        "ahashHamExpected": 7,
-        "ahashCandCount": 96,
+        "ahashRankExpected": 2,
+        "ahashHamExpected": 9,
+        "ahashCandCount": 173,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "eelektross",
-            "confidence": 0.8366,
+            "confidence": 0.838,
             "types": [
               "electric"
             ]
           },
           {
             "speciesId": "cofagrigus",
-            "confidence": 0.6167,
+            "confidence": 0.6415,
             "types": [
               "ghost"
             ]
           },
           {
-            "speciesId": "kleavor",
-            "confidence": 0.5941,
-            "types": [
-              "bug",
-              "rock"
-            ]
-          },
-          {
-            "speciesId": "mawile",
-            "confidence": 0.5908,
-            "types": [
-              "fairy",
-              "steel"
-            ]
-          },
-          {
-            "speciesId": "hippowdon",
-            "confidence": 0.5834,
-            "types": [
-              "ground"
-            ]
-          },
-          {
             "speciesId": "toucannon",
-            "confidence": 0.542,
+            "confidence": 0.5891,
             "types": [
               "flying",
               "normal"
             ]
           },
           {
-            "speciesId": "toxicroak",
-            "confidence": 0.5319,
+            "speciesId": "krookodile",
+            "confidence": 0.5716,
             "types": [
-              "fighting",
+              "dark",
+              "ground"
+            ]
+          },
+          {
+            "speciesId": "raichualola",
+            "confidence": 0.5642,
+            "types": [
+              "electric",
+              "psychic"
+            ]
+          },
+          {
+            "speciesId": "inteleon",
+            "confidence": 0.5495,
+            "types": [
+              "water"
+            ]
+          },
+          {
+            "speciesId": "scolipede",
+            "confidence": 0.5425,
+            "types": [
+              "bug",
               "poison"
             ]
           },
           {
-            "speciesId": "stunfiskgalar",
-            "confidence": 0.5285,
+            "speciesId": "decidueye",
+            "confidence": 0.5399,
             "types": [
-              "ground",
-              "steel"
+              "ghost",
+              "grass"
             ]
           }
         ],
         "typeVetoed": [
           "cofagrigus",
-          "kleavor",
-          "mawile",
-          "hippowdon",
           "toucannon",
-          "toxicroak",
-          "stunfiskgalar",
-          "toxapex",
+          "krookodile",
+          "inteleon",
           "scolipede",
-          "mamoswine",
-          "simipour",
-          "slowkinggalar"
+          "decidueye",
+          "sinistcha",
+          "malamar",
+          "registeel",
+          "vivillonfancy",
+          "tyranitar",
+          "mawile"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2111,10 +2091,10 @@
       "slot": 3,
       "expected": "salamence",
       "matched": "salamence",
-      "confidence": 0.8239,
-      "margin": 0.2279,
+      "confidence": 0.8345,
+      "margin": 0.2022,
       "requiredMargin": 0.025,
-      "altSpeciesId": "vileplume",
+      "altSpeciesId": "grafaiai",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -2131,77 +2111,77 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 12,
-        "ahashCandCount": 40,
+        "ahashHamExpected": 7,
+        "ahashCandCount": 203,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "salamence",
-            "confidence": 0.8239,
+            "confidence": 0.8345,
             "types": [
               "dragon",
               "flying"
             ]
           },
           {
+            "speciesId": "grafaiai",
+            "confidence": 0.6322,
+            "types": [
+              "normal",
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "metagross",
+            "confidence": 0.6288,
+            "types": [
+              "psychic",
+              "steel"
+            ]
+          },
+          {
+            "speciesId": "rotomwash",
+            "confidence": 0.6236,
+            "types": [
+              "electric",
+              "water"
+            ]
+          },
+          {
             "speciesId": "vileplume",
-            "confidence": 0.596,
+            "confidence": 0.6212,
             "types": [
               "grass",
               "poison"
             ]
           },
           {
-            "speciesId": "charizard",
-            "confidence": 0.5931,
-            "types": [
-              "fire",
-              "flying"
-            ]
-          },
-          {
-            "speciesId": "runerigus",
-            "confidence": 0.5737,
-            "types": [
-              "ghost",
-              "ground"
-            ]
-          },
-          {
-            "speciesId": "pangoro",
-            "confidence": 0.5618,
-            "types": [
-              "dark",
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "qwilfish",
-            "confidence": 0.5595,
-            "types": [
-              "poison",
-              "water"
-            ]
-          },
-          {
-            "speciesId": "avalugghisui",
-            "confidence": 0.5565,
-            "types": [
-              "ice",
-              "rock"
-            ]
-          },
-          {
             "speciesId": "overqwil",
-            "confidence": 0.5531,
+            "confidence": 0.6141,
             "types": [
               "dark",
               "poison"
             ]
+          },
+          {
+            "speciesId": "swampert",
+            "confidence": 0.609,
+            "types": [
+              "ground",
+              "water"
+            ]
+          },
+          {
+            "speciesId": "qwilfish",
+            "confidence": 0.6038,
+            "types": [
+              "poison",
+              "water"
+            ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2209,10 +2189,10 @@
       "slot": 4,
       "expected": "rotomwash",
       "matched": "rotomwash",
-      "confidence": 0.6784,
-      "margin": 0.1497,
-      "requiredMargin": 0.05,
-      "altSpeciesId": "stunfisk",
+      "confidence": 0.9109,
+      "margin": 0.2941,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "rotomheat",
       "detectedTypes": [
         "electric",
         "water"
@@ -2231,89 +2211,89 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 3,
-        "ahashHamExpected": 17,
-        "ahashCandCount": 56,
+        "ahashRankExpected": 1,
+        "ahashHamExpected": 6,
+        "ahashCandCount": 227,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "rotomwash",
-            "confidence": 0.6784,
+            "confidence": 0.9109,
             "types": [
               "electric",
               "water"
             ]
           },
           {
-            "speciesId": "salamence",
-            "confidence": 0.5962,
+            "speciesId": "aegislash",
+            "confidence": 0.655,
             "types": [
-              "dragon",
-              "flying"
-            ]
-          },
-          {
-            "speciesId": "rampardos",
-            "confidence": 0.576,
-            "types": [
-              "rock"
-            ]
-          },
-          {
-            "speciesId": "skeledirge",
-            "confidence": 0.5748,
-            "types": [
-              "fire",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "stunfiskgalar",
-            "confidence": 0.5556,
-            "types": [
-              "ground",
+              "ghost",
               "steel"
             ]
           },
           {
-            "speciesId": "avalugghisui",
-            "confidence": 0.5533,
+            "speciesId": "swampert",
+            "confidence": 0.6519,
             "types": [
-              "ice",
-              "rock"
-            ]
-          },
-          {
-            "speciesId": "runerigus",
-            "confidence": 0.5527,
-            "types": [
-              "ghost",
-              "ground"
-            ]
-          },
-          {
-            "speciesId": "vaporeon",
-            "confidence": 0.5483,
-            "types": [
+              "ground",
               "water"
+            ]
+          },
+          {
+            "speciesId": "appletun",
+            "confidence": 0.6458,
+            "types": [
+              "dragon",
+              "grass"
+            ]
+          },
+          {
+            "speciesId": "taurospaldeaaqua",
+            "confidence": 0.6348,
+            "types": [
+              "fighting",
+              "water"
+            ]
+          },
+          {
+            "speciesId": "falinks",
+            "confidence": 0.6316,
+            "types": [
+              "fighting"
+            ]
+          },
+          {
+            "speciesId": "chimecho",
+            "confidence": 0.6313,
+            "types": [
+              "psychic"
+            ]
+          },
+          {
+            "speciesId": "salamence",
+            "confidence": 0.6257,
+            "types": [
+              "dragon",
+              "flying"
             ]
           }
         ],
         "typeVetoed": [
+          "aegislash",
+          "swampert",
+          "appletun",
+          "taurospaldeaaqua",
+          "falinks",
+          "chimecho",
           "salamence",
-          "rampardos",
-          "skeledirge",
-          "stunfiskgalar",
-          "avalugghisui",
-          "runerigus",
-          "vaporeon",
-          "pangoro",
-          "overqwil",
-          "vileplume",
-          "tsareena",
-          "gyarados"
+          "heatran",
+          "taurospaldeacombat",
+          "kleavor",
+          "cryogonal",
+          "porygonz"
         ],
-        "requiredMargin": 0.05
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2321,10 +2301,10 @@
       "slot": 5,
       "expected": "gallade",
       "matched": "gallade",
-      "confidence": 0.8439,
-      "margin": 0.2713,
+      "confidence": 0.8368,
+      "margin": 0.213,
       "requiredMargin": 0.025,
-      "altSpeciesId": "scolipede",
+      "altSpeciesId": "slowkinggalar",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -2340,76 +2320,76 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 10,
-        "ahashHamExpected": 13,
-        "ahashCandCount": 79,
+        "ahashRankExpected": 8,
+        "ahashHamExpected": 8,
+        "ahashCandCount": 224,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "gallade",
-            "confidence": 0.8439,
+            "confidence": 0.8368,
             "types": [
               "fighting",
               "psychic"
             ]
           },
           {
-            "speciesId": "scolipede",
-            "confidence": 0.5726,
-            "types": [
-              "bug",
-              "poison"
-            ]
-          },
-          {
             "speciesId": "slowkinggalar",
-            "confidence": 0.5689,
+            "confidence": 0.6238,
             "types": [
               "poison",
               "psychic"
             ]
           },
           {
-            "speciesId": "gogoat",
-            "confidence": 0.5581,
+            "speciesId": "hawlucha",
+            "confidence": 0.6215,
             "types": [
-              "grass"
+              "fighting",
+              "flying"
             ]
           },
           {
-            "speciesId": "serperior",
-            "confidence": 0.5278,
+            "speciesId": "scolipede",
+            "confidence": 0.6108,
             "types": [
-              "grass"
+              "bug",
+              "poison"
             ]
           },
           {
             "speciesId": "medicham",
-            "confidence": 0.5221,
+            "confidence": 0.6038,
             "types": [
               "fighting",
               "psychic"
             ]
           },
           {
-            "speciesId": "salazzle",
-            "confidence": 0.5118,
+            "speciesId": "basculegion",
+            "confidence": 0.5999,
             "types": [
-              "fire",
-              "poison"
+              "ghost",
+              "water"
             ]
           },
           {
-            "speciesId": "kingambit",
-            "confidence": 0.5056,
+            "speciesId": "banette",
+            "confidence": 0.5963,
             "types": [
-              "dark",
-              "steel"
+              "ghost"
+            ]
+          },
+          {
+            "speciesId": "simisage",
+            "confidence": 0.5954,
+            "types": [
+              "grass"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2417,10 +2397,10 @@
       "slot": 0,
       "expected": "salamence",
       "matched": "salamence",
-      "confidence": 0.7954,
-      "margin": 0.1892,
+      "confidence": 0.7531,
+      "margin": 0.1757,
       "requiredMargin": 0.025,
-      "altSpeciesId": "charizard",
+      "altSpeciesId": "talonflame",
       "detectedTypes": [
         "flying"
       ],
@@ -2439,89 +2419,90 @@
       "wrongSpecies": false,
       "debug": {
         "ahashRankExpected": 1,
-        "ahashHamExpected": 9,
-        "ahashCandCount": 55,
+        "ahashHamExpected": 6,
+        "ahashCandCount": 233,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "salamence",
-            "confidence": 0.7954,
+            "confidence": 0.7531,
             "types": [
               "dragon",
               "flying"
             ]
           },
           {
+            "speciesId": "metagross",
+            "confidence": 0.6416,
+            "types": [
+              "psychic",
+              "steel"
+            ]
+          },
+          {
+            "speciesId": "grafaiai",
+            "confidence": 0.6394,
+            "types": [
+              "normal",
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "rotomwash",
+            "confidence": 0.6226,
+            "types": [
+              "electric",
+              "water"
+            ]
+          },
+          {
+            "speciesId": "swampert",
+            "confidence": 0.6106,
+            "types": [
+              "ground",
+              "water"
+            ]
+          },
+          {
+            "speciesId": "overqwil",
+            "confidence": 0.6099,
+            "types": [
+              "dark",
+              "poison"
+            ]
+          },
+          {
             "speciesId": "vileplume",
-            "confidence": 0.6117,
+            "confidence": 0.608,
             "types": [
               "grass",
               "poison"
             ]
           },
           {
-            "speciesId": "charizard",
-            "confidence": 0.6061,
+            "speciesId": "venusaur",
+            "confidence": 0.6075,
             "types": [
-              "fire",
-              "flying"
-            ]
-          },
-          {
-            "speciesId": "overqwil",
-            "confidence": 0.5724,
-            "types": [
-              "dark",
+              "grass",
               "poison"
-            ]
-          },
-          {
-            "speciesId": "pangoro",
-            "confidence": 0.5722,
-            "types": [
-              "dark",
-              "fighting"
-            ]
-          },
-          {
-            "speciesId": "rampardos",
-            "confidence": 0.5719,
-            "types": [
-              "rock"
-            ]
-          },
-          {
-            "speciesId": "qwilfish",
-            "confidence": 0.5707,
-            "types": [
-              "poison",
-              "water"
-            ]
-          },
-          {
-            "speciesId": "hawlucha",
-            "confidence": 0.5682,
-            "types": [
-              "fighting",
-              "flying"
             ]
           }
         ],
         "typeVetoed": [
-          "vileplume",
-          "overqwil",
-          "pangoro",
-          "rampardos",
-          "qwilfish",
-          "avalugghisui",
-          "runerigus",
           "metagross",
+          "grafaiai",
           "rotomwash",
-          "sharpedo",
-          "crabominable",
-          "stunfiskgalar"
+          "swampert",
+          "overqwil",
+          "vileplume",
+          "venusaur",
+          "bastiodon",
+          "qwilfish",
+          "incineroar",
+          "greninja",
+          "vaporeon"
         ],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2529,8 +2510,8 @@
       "slot": 1,
       "expected": "rillaboom",
       "matched": "rillaboom",
-      "confidence": 0.7958,
-      "margin": 0.2173,
+      "confidence": 0.8019,
+      "margin": 0.2046,
       "requiredMargin": 0.025,
       "altSpeciesId": "kleavor",
       "detectedTypes": [],
@@ -2539,71 +2520,69 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 14,
-        "ahashHamExpected": 9,
-        "ahashCandCount": 187,
+        "ahashRankExpected": 1,
+        "ahashHamExpected": 6,
+        "ahashCandCount": 199,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "rillaboom",
-            "confidence": 0.7958,
+            "confidence": 0.8019,
             "types": [
               "grass"
             ]
           },
           {
             "speciesId": "kleavor",
-            "confidence": 0.5785,
+            "confidence": 0.5973,
             "types": [
               "bug",
               "rock"
             ]
           },
           {
+            "speciesId": "regidrago",
+            "confidence": 0.5772,
+            "types": [
+              "dragon"
+            ]
+          },
+          {
             "speciesId": "arcaninehisui",
-            "confidence": 0.5728,
+            "confidence": 0.5652,
             "types": [
               "fire",
               "rock"
             ]
           },
           {
-            "speciesId": "perrserker",
-            "confidence": 0.571,
+            "speciesId": "bellibolt",
+            "confidence": 0.564,
             "types": [
-              "steel"
+              "electric"
             ]
           },
           {
-            "speciesId": "weavile",
-            "confidence": 0.5525,
+            "speciesId": "toucannon",
+            "confidence": 0.5544,
             "types": [
-              "dark",
-              "ice"
-            ]
-          },
-          {
-            "speciesId": "emboar",
-            "confidence": 0.5396,
-            "types": [
-              "fighting",
-              "fire"
-            ]
-          },
-          {
-            "speciesId": "stunfiskgalar",
-            "confidence": 0.5383,
-            "types": [
-              "ground",
-              "steel"
+              "flying",
+              "normal"
             ]
           },
           {
             "speciesId": "taurospaldeablaze",
-            "confidence": 0.5358,
+            "confidence": 0.5536,
             "types": [
               "fighting",
               "fire"
+            ]
+          },
+          {
+            "speciesId": "taurospaldeacombat",
+            "confidence": 0.5473,
+            "types": [
+              "fighting"
             ]
           }
         ],
@@ -2616,10 +2595,10 @@
       "slot": 2,
       "expected": "kingambit",
       "matched": "kingambit",
-      "confidence": 0.7602,
-      "margin": 0.1657,
+      "confidence": 0.8136,
+      "margin": 0.1829,
       "requiredMargin": 0.025,
-      "altSpeciesId": "excadrill",
+      "altSpeciesId": "aegislash",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -2631,88 +2610,88 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 42,
-        "ahashHamExpected": 12,
-        "ahashCandCount": 171,
+        "ahashRankExpected": 26,
+        "ahashHamExpected": 8,
+        "ahashCandCount": 257,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "kingambit",
-            "confidence": 0.7602,
+            "confidence": 0.8136,
             "types": [
               "dark",
               "steel"
-            ]
-          },
-          {
-            "speciesId": "excadrill",
-            "confidence": 0.5945,
-            "types": [
-              "ground",
-              "steel"
-            ]
-          },
-          {
-            "speciesId": "scrafty",
-            "confidence": 0.594,
-            "types": [
-              "dark",
-              "fighting"
             ]
           },
           {
             "speciesId": "aegislash",
-            "confidence": 0.593,
+            "confidence": 0.6307,
             "types": [
               "ghost",
               "steel"
             ]
           },
           {
-            "speciesId": "hydrapple",
-            "confidence": 0.5872,
+            "speciesId": "samurott",
+            "confidence": 0.6227,
             "types": [
-              "dragon",
-              "grass"
+              "water"
             ]
           },
           {
-            "speciesId": "scolipede",
-            "confidence": 0.5866,
+            "speciesId": "toxtricity",
+            "confidence": 0.6152,
             "types": [
-              "bug",
+              "electric",
               "poison"
             ]
           },
           {
             "speciesId": "weavile",
-            "confidence": 0.5842,
+            "confidence": 0.6097,
             "types": [
               "dark",
               "ice"
             ]
           },
           {
-            "speciesId": "liepard",
-            "confidence": 0.5785,
+            "speciesId": "excadrill",
+            "confidence": 0.6088,
             "types": [
-              "dark"
+              "ground",
+              "steel"
+            ]
+          },
+          {
+            "speciesId": "dragalge",
+            "confidence": 0.6044,
+            "types": [
+              "dragon",
+              "poison"
+            ]
+          },
+          {
+            "speciesId": "scolipede",
+            "confidence": 0.6033,
+            "types": [
+              "bug",
+              "poison"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     },
     {
       "fixture": "team-preview-test-4",
       "slot": 3,
       "expected": "sylveon",
-      "matched": null,
-      "confidence": 0.6383,
-      "margin": 0.0384,
-      "requiredMargin": 0.05,
-      "altSpeciesId": "azumarill",
+      "matched": "sylveon",
+      "confidence": 0.8355,
+      "margin": 0.1806,
+      "requiredMargin": 0.025,
+      "altSpeciesId": "morpeko",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -2720,78 +2699,78 @@
           "score": 0.4628
         }
       ],
-      "reason": "MARGIN_TOO_SMALL",
-      "ok": false,
+      "reason": "ok",
+      "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 35,
-        "ahashHamExpected": 14,
-        "ahashCandCount": 104,
+        "ahashRankExpected": 8,
+        "ahashHamExpected": 6,
+        "ahashCandCount": 254,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "sylveon",
-            "confidence": 0.6383,
+            "confidence": 0.8355,
             "types": [
               "fairy"
             ]
           },
           {
-            "speciesId": "azumarill",
-            "confidence": 0.5999,
+            "speciesId": "morpeko",
+            "confidence": 0.655,
             "types": [
-              "fairy",
-              "water"
+              "dark",
+              "electric"
             ]
           },
           {
-            "speciesId": "furfrou",
-            "confidence": 0.5962,
+            "speciesId": "baxcalibur",
+            "confidence": 0.6532,
+            "types": [
+              "dragon",
+              "ice"
+            ]
+          },
+          {
+            "speciesId": "aromatisse",
+            "confidence": 0.6411,
+            "types": [
+              "fairy"
+            ]
+          },
+          {
+            "speciesId": "audino",
+            "confidence": 0.6373,
             "types": [
               "normal"
             ]
           },
           {
-            "speciesId": "polteageist",
-            "confidence": 0.5864,
-            "types": [
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "aromatisse",
-            "confidence": 0.585,
-            "types": [
-              "fairy"
-            ]
-          },
-          {
-            "speciesId": "typhlosionhisui",
-            "confidence": 0.5724,
-            "types": [
-              "fire",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "malamar",
-            "confidence": 0.5724,
-            "types": [
-              "dark",
-              "psychic"
-            ]
-          },
-          {
-            "speciesId": "primarina",
-            "confidence": 0.5668,
+            "speciesId": "azumarill",
+            "confidence": 0.6362,
             "types": [
               "fairy",
               "water"
             ]
+          },
+          {
+            "speciesId": "squawkabilly",
+            "confidence": 0.6352,
+            "types": [
+              "flying",
+              "normal"
+            ]
+          },
+          {
+            "speciesId": "perrserker",
+            "confidence": 0.6317,
+            "types": [
+              "steel"
+            ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.05
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2799,9 +2778,9 @@
       "slot": 4,
       "expected": "rotomwash",
       "matched": "rotomwash",
-      "confidence": 0.6792,
-      "margin": 0.1741,
-      "requiredMargin": 0.05,
+      "confidence": 0.9038,
+      "margin": 0.2871,
+      "requiredMargin": 0.025,
       "altSpeciesId": "rotomheat",
       "detectedTypes": [
         "electric",
@@ -2821,89 +2800,88 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 3,
-        "ahashHamExpected": 17,
-        "ahashCandCount": 56,
+        "ahashRankExpected": 1,
+        "ahashHamExpected": 6,
+        "ahashCandCount": 227,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "rotomwash",
-            "confidence": 0.6792,
+            "confidence": 0.9038,
             "types": [
               "electric",
               "water"
             ]
           },
           {
+            "speciesId": "swampert",
+            "confidence": 0.6519,
+            "types": [
+              "ground",
+              "water"
+            ]
+          },
+          {
+            "speciesId": "appletun",
+            "confidence": 0.6481,
+            "types": [
+              "dragon",
+              "grass"
+            ]
+          },
+          {
+            "speciesId": "taurospaldeaaqua",
+            "confidence": 0.6351,
+            "types": [
+              "fighting",
+              "water"
+            ]
+          },
+          {
+            "speciesId": "chimecho",
+            "confidence": 0.6337,
+            "types": [
+              "psychic"
+            ]
+          },
+          {
             "speciesId": "salamence",
-            "confidence": 0.6014,
+            "confidence": 0.6333,
             "types": [
               "dragon",
               "flying"
             ]
           },
           {
-            "speciesId": "rampardos",
-            "confidence": 0.587,
+            "speciesId": "falinks",
+            "confidence": 0.6273,
             "types": [
-              "rock"
+              "fighting"
             ]
           },
           {
-            "speciesId": "skeledirge",
-            "confidence": 0.5726,
+            "speciesId": "taurospaldeacombat",
+            "confidence": 0.6253,
             "types": [
-              "fire",
-              "ghost"
-            ]
-          },
-          {
-            "speciesId": "stunfiskgalar",
-            "confidence": 0.5586,
-            "types": [
-              "ground",
-              "steel"
-            ]
-          },
-          {
-            "speciesId": "runerigus",
-            "confidence": 0.5571,
-            "types": [
-              "ghost",
-              "ground"
-            ]
-          },
-          {
-            "speciesId": "avalugghisui",
-            "confidence": 0.5544,
-            "types": [
-              "ice",
-              "rock"
-            ]
-          },
-          {
-            "speciesId": "vaporeon",
-            "confidence": 0.5529,
-            "types": [
-              "water"
+              "fighting"
             ]
           }
         ],
         "typeVetoed": [
+          "swampert",
+          "appletun",
+          "taurospaldeaaqua",
+          "chimecho",
           "salamence",
-          "rampardos",
-          "skeledirge",
-          "stunfiskgalar",
-          "runerigus",
-          "avalugghisui",
-          "vaporeon",
-          "pangoro",
-          "tsareena",
-          "vileplume",
+          "falinks",
+          "taurospaldeacombat",
           "tauros",
-          "gyarados"
+          "hippowdon",
+          "heatran",
+          "grafaiai",
+          "avalugghisui"
         ],
-        "requiredMargin": 0.05
+        "requiredMargin": 0.0
       }
     },
     {
@@ -2911,10 +2889,10 @@
       "slot": 5,
       "expected": "sneasler",
       "matched": "sneasler",
-      "confidence": 0.8271,
-      "margin": 0.1994,
+      "confidence": 0.8873,
+      "margin": 0.1811,
       "requiredMargin": 0.025,
-      "altSpeciesId": "scolipede",
+      "altSpeciesId": "chimecho",
       "detectedTypes": [],
       "typeScores": [
         {
@@ -2930,77 +2908,77 @@
       "ok": true,
       "wrongSpecies": false,
       "debug": {
-        "ahashRankExpected": 27,
-        "ahashHamExpected": 17,
-        "ahashCandCount": 48,
+        "ahashRankExpected": 25,
+        "ahashHamExpected": 8,
+        "ahashCandCount": 239,
         "expectedInAhashCands": true,
         "topCandidates": [
           {
             "speciesId": "sneasler",
-            "confidence": 0.8271,
+            "confidence": 0.8873,
             "types": [
               "fighting",
               "poison"
             ]
           },
           {
+            "speciesId": "chimecho",
+            "confidence": 0.7063,
+            "types": [
+              "psychic"
+            ]
+          },
+          {
             "speciesId": "scolipede",
-            "confidence": 0.6277,
+            "confidence": 0.6991,
             "types": [
               "bug",
               "poison"
             ]
           },
           {
-            "speciesId": "aurorus",
-            "confidence": 0.6187,
+            "speciesId": "heliolisk",
+            "confidence": 0.6847,
             "types": [
-              "ice",
-              "rock"
-            ]
-          },
-          {
-            "speciesId": "chimecho",
-            "confidence": 0.5995,
-            "types": [
-              "psychic"
-            ]
-          },
-          {
-            "speciesId": "overqwil",
-            "confidence": 0.5879,
-            "types": [
-              "dark",
-              "poison"
+              "electric",
+              "normal"
             ]
           },
           {
             "speciesId": "lucario",
-            "confidence": 0.5728,
+            "confidence": 0.6572,
             "types": [
               "fighting",
               "steel"
             ]
           },
           {
-            "speciesId": "empoleon",
-            "confidence": 0.5724,
+            "speciesId": "aurorus",
+            "confidence": 0.6539,
             "types": [
-              "steel",
-              "water"
+              "ice",
+              "rock"
             ]
           },
           {
-            "speciesId": "toxtricitylowkey",
-            "confidence": 0.565,
+            "speciesId": "sableye",
+            "confidence": 0.6517,
             "types": [
-              "electric",
-              "poison"
+              "dark",
+              "ghost"
+            ]
+          },
+          {
+            "speciesId": "morpeko",
+            "confidence": 0.6503,
+            "types": [
+              "dark",
+              "electric"
             ]
           }
         ],
         "typeVetoed": [],
-        "requiredMargin": 0.025
+        "requiredMargin": 0.0
       }
     }
   ]

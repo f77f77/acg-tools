@@ -37,7 +37,7 @@ try:
 except ImportError as e:
     raise SystemExit("Need numpy") from e
 
-from lib_sprite_sheet import crop_template, load_atlas
+from lib_sprite_sheet import load_atlas, unpack_cell
 
 ROOT = Path(__file__).resolve().parents[1]
 SPRITES_DIR = ROOT / "public/sprites"
@@ -339,11 +339,18 @@ def is_maroon(arr: np.ndarray) -> np.ndarray:
 def suppress_card_background(crop: Image.Image) -> Image.Image:
     """Zero near-maroon red-card pixels (and thin bottom UI bar)."""
     arr = np.asarray(crop.convert("RGB")).copy()
+    height = arr.shape[0]
+    compact = height < TEMPLATE_SIZE
+    # A small sprite may touch the bar. Measure the original pixels there,
+    # before removing the red card background, as in suppressCardBackground.
+    source = arr.copy() if compact else arr
     arr[is_maroon(arr)] = 0
-    dark = arr.sum(axis=2) < 45
-    for y in range(arr.shape[0] - 1, max(0, arr.shape[0] - 12), -1):
-        if dark[y].mean() > 0.55:
-            arr[y, :] = 0
+    dark = source.sum(axis=2) < 45
+    band = max(1, math.floor(height * 0.1 + 0.5)) if compact else 12
+    for y in range(height - 1, height - band - 1, -1):
+        if dark[y].mean() <= 0.55:
+            break
+        arr[y, :] = 0
     return Image.fromarray(arr)
 
 
@@ -383,35 +390,41 @@ def prep_query(crop: Image.Image) -> tuple[np.ndarray, np.ndarray]:
     q = exclude_type_gender_bleed(crop)
     q = suppress_card_background(q)
     q = content_aware_square(q)
-    rgb = q.convert("RGB").resize((TEMPLATE_SIZE, TEMPLATE_SIZE), Image.Resampling.LANCZOS)
+    rgb = q.convert("RGB").resize((TEMPLATE_SIZE, TEMPLATE_SIZE), Image.Resampling.BILINEAR)
     arr = np.asarray(rgb, dtype=np.float32)
     gray = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
     return gray, arr
 
 
-def iter_query_variants(gray0: np.ndarray):
+def iter_query_variants(gray0: np.ndarray, *, compact: bool = False):
     """Yield gray HxW variants at MATCH_SCALES × MATCH_SHIFTS."""
     yield gray0
-    gimg = Image.fromarray(np.clip(gray0, 0, 255).astype(np.uint8), mode="L")
+    gimg = Image.fromarray(np.clip(gray0, 0, 255).astype(np.uint8))
     for sc in MATCH_SCALES:
         nw = max(1, int(round(TEMPLATE_SIZE * sc)))
         r = gimg.resize((nw, nw), Image.Resampling.BILINEAR)
+        span = abs(nw - TEMPLATE_SIZE)
+        center = span // 2
+        seen = set()
         for dy in MATCH_SHIFTS:
             for dx in MATCH_SHIFTS:
                 if abs(sc - 1.0) < 1e-6 and dx == 0 and dy == 0:
                     continue
-                if nw >= TEMPLATE_SIZE:
-                    x = max(0, min((nw - TEMPLATE_SIZE) // 2 + dx, nw - TEMPLATE_SIZE))
-                    y = max(0, min((nw - TEMPLATE_SIZE) // 2 + dy, nw - TEMPLATE_SIZE))
-                    yield np.asarray(r.crop((x, y, x + TEMPLATE_SIZE, y + TEMPLATE_SIZE)), dtype=np.float32)
-                else:
-                    ox = (TEMPLATE_SIZE - nw) // 2 + dx
-                    oy = (TEMPLATE_SIZE - nw) // 2 + dy
-                    if ox < 0 or oy < 0 or ox + nw > TEMPLATE_SIZE or oy + nw > TEMPLATE_SIZE:
+                x, y = center + dx, center + dy
+                if not compact:
+                    if nw < TEMPLATE_SIZE and not (0 <= x <= span and 0 <= y <= span):
                         continue
-                    canvas = np.zeros((TEMPLATE_SIZE, TEMPLATE_SIZE), dtype=np.float32)
-                    canvas[oy : oy + nw, ox : ox + nw] = np.asarray(r, dtype=np.float32)
-                    yield canvas
+                    x, y = max(0, min(x, span)), max(0, min(y, span))
+                    # Clamped offsets can repeat. Keep the first integer crop, even
+                    # at 1x where the initial unquantized gray0 is also evaluated.
+                    if (x, y) in seen:
+                        continue
+                    seen.add((x, y))
+                # Pillow pads out-of-bounds crops with black. Small previews
+                # need these clipped shifts even at the original scale.
+                if nw < TEMPLATE_SIZE:
+                    x, y = -x, -y
+                yield np.asarray(r.crop((x, y, x + TEMPLATE_SIZE, y + TEMPLATE_SIZE)), dtype=np.float32)
 
 
 def hue_hist(rgb: np.ndarray, bins: int = HUE_BINS) -> np.ndarray:
@@ -482,7 +495,13 @@ def load_templates(tmpl_dir: Path, type_map: dict[str, set[str]]) -> list[dict]:
             if not sid or not dex_key or dex_key in seen or entry.get("sameSpriteAs"):
                 continue
             seen.add(dex_key)
-            im = crop_template(sheet, entry)
+            im = unpack_cell(sheet, entry)
+            if im.size != (TEMPLATE_SIZE, TEMPLATE_SIZE):
+                # Match imageDataFromSheetCell. Tight trimming followed by
+                # letterboxing loses the vertical offset of wide sprites.
+                im = content_aware_square(im, pad=2).resize(
+                    (TEMPLATE_SIZE, TEMPLATE_SIZE), Image.Resampling.BILINEAR
+                )
             g, mask = to_gray_and_mask(im)
             rgb = to_rgb_letterbox(im)
             templates.append(
@@ -672,6 +691,7 @@ def match_slot(
     detected_types: list[str],
     templates: list[dict],
     *,
+    compact: bool = False,
     expected: str | None = None,
     debug: bool = False,
     soft_types: list[str] | None = None,
@@ -691,7 +711,7 @@ def match_slot(
 
     q_hue = hue_hist(rgb0)
     best: dict[str, dict] = {}
-    for g in iter_query_variants(gray0):
+    for g in iter_query_variants(gray0, compact=compact):
         qmask = (g > 12).astype(np.float32)
         h = average_hash(g)
         for t in cands:
@@ -879,6 +899,11 @@ def main() -> int:
     args = ap.parse_args()
     debug = bool(args.debug)
 
+    missing = [fx["path"].name for fx in FIXTURES if not fx["path"].is_file()]
+    if missing:
+        print(f"Missing team preview fixtures: {', '.join(missing)}", file=sys.stderr)
+        return 2
+
     tmpl_dir = ROOT / "public/templates"
     type_map = load_pokemon_types()
     templates = load_templates(tmpl_dir, type_map)
@@ -918,17 +943,14 @@ def main() -> int:
     )
     print(
         f"Guards: thr={CONFIDENCE_THRESHOLD} dynMargin "
-        f"(≥0.75→0.025,≥0.68→0.03,≥0.60→0.05,≥0.54→0.055,else {MIN_MARGIN}) "
-        f"aHash top{AHASH_TOP_K}|≤{AHASH_MAX_HAM} hue×{HUE_PENALTY}@{HUE_DIST_THR} "
-        f"type hard≥{TYPE_MATCH_THR} cropRightExclude={MATCH_CROP_RIGHT_EXCLUDE_FRAC}"
+        f"(>=0.75:0.025,>=0.68:0.03,>=0.60:0.05,>=0.54:0.055,else {MIN_MARGIN}) "
+        f"aHash top{AHASH_TOP_K}|<={AHASH_MAX_HAM} hue*{HUE_PENALTY}@{HUE_DIST_THR} "
+        f"type hard>={TYPE_MATCH_THR} cropRightExclude={MATCH_CROP_RIGHT_EXCLUDE_FRAC}"
     )
     print(f"Match: crop-cleanup + bg-suppress + content-recenter + scales={MATCH_SCALES} shifts={MATCH_SHIFTS}")
 
     for fx in FIXTURES:
         src = fx["path"]
-        if not src.exists():
-            print(f"SKIP missing {src}")
-            continue
         im = Image.open(src).convert("RGB")
         print(f"\n=== {fx['label']} ({src.relative_to(ROOT)}) ===")
         print(f"{'slot':<4} {'expected':<14} {'matched':<14} {'conf':>6} {'margin':>6} types            ok")
@@ -940,7 +962,8 @@ def main() -> int:
             det = hard_detected_types(scored_types)
             soft = [tid for tid, sc in scored_types if sc >= TYPE_SOFT_THR]
             result = match_slot(
-                gray0, rgb0, det, templates, expected=expected, debug=debug, soft_types=soft
+                gray0, rgb0, det, templates, compact=crop.height < TEMPLATE_SIZE,
+                expected=expected, debug=debug, soft_types=soft
             )
             best_id = result["speciesId"]
             best_c = float(result["confidence"])
@@ -1045,17 +1068,16 @@ def main() -> int:
         "",
         "- ENEMY_PANEL / THUMB_CROP / CARD_GAP_FRAC / yellow square geometry **unchanged**.",
         "- Prefer `speciesId=null` (未識別) over wrong-species false positives.",
-        "- Type hard second gate: uncertain/low-conf type OCR → no veto; when types known "
-        f"(score≥{TYPE_MATCH_THR}), candidate types from `pokemon.json` must be a **superset** "
-        "of detected set (e.g. Flying → reject Incineroar).",
+        f"- Primary type veto at score ≥{TYPE_MATCH_THR}, with aliases and a dominant visual match override. "
+        "Additional icons help rank the remaining candidates.",
         f"- aHash TopK={AHASH_TOP_K} (fixture-tuned; prefer null over wrong species).",
         f"- Dynamic margin: {margin_rule}.",
         f"- Match-crop cleanup: zero right {MATCH_CROP_RIGHT_EXCLUDE_FRAC} of yellow (type bleed); type icons still read from card top-right.",
         "- Coarse hue filter is conservative (×0.85) so shinies without shiny templates are not hard-killed.",
         "- `recognize.ts` mirrors this pipeline (`cardRect` → type crop + `thumbRectInSlot` match).",
         f"- Result: **correct {accuracy}, wrong={wrong}, null={null_n}**.",
-        "- Atlas: official full-roster `sprite_sheet.png` + `sprite_poke.css` → "
-        f"{len(templates)} dex-keyed in-memory crops (no per-species PNG dump).",
+        "- Atlas: `sprite_poke.png` + `atlas.json` → "
+        f"{len(templates)} distinct templates. Shared sprites require manual form confirmation.",
         "- Formal fixtures: `team-preview-live-latest.jpg` (= test-1) plus test-2~4. "
         "live-latest enemy: Froslass, Garchomp, Basculegion-M, Kingambit, Sneasler, "
         "Golisopod. test-2: Chesnaught, Mimikyu, Alolan Ninetales, Swampert, "
@@ -1128,8 +1150,8 @@ def main() -> int:
         out_dbg_md.write_text("\n".join(md), encoding="utf-8")
         print(f"Wrote {out_dbg_md.relative_to(ROOT)}")
 
-    if wrong or total != 30 or correct < 29:
-        print("Recognition regression: expected at least 29/30 correct and zero wrong species")
+    if total != 30 or not all(row["ok"] for row in all_rows):
+        print("Recognition regression: expected 30/30 correct and zero wrong species")
         return 2
     return 0
 
