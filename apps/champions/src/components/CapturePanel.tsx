@@ -79,6 +79,7 @@ export interface CapturePanelHandle {
 }
 
 const VIDEO_STALL_MS = 2000;
+const RECONNECT_WINDOW_MS = 30_000;
 const CAMERA_DISCONNECTED = '鏡頭已中斷，請重新連接並從「來源」開啟鏡頭';
 
 export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function CapturePanel(
@@ -113,6 +114,8 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   const streamRef = useRef<MediaStream | null>(null);
   const videoReadyRef = useRef(false);
   const videoRequestRef = useRef<AbortController | null>(null);
+  const captureCardId = useRef('');
+  const [waitingForCard, setWaitingForCard] = useState('');
   const deviceRefresh = useRef(0);
   const audioRequestRef = useRef<AbortController | null>(null);
   const audioStreamRef = useRef<MediaStream | null>(null);
@@ -168,6 +171,8 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   }, []);
 
   const disconnect = useCallback(() => {
+    setWaitingForCard('');
+    captureCardId.current = '';
     videoRequestRef.current?.abort();
     videoRequestRef.current = null;
     const stream = streamRef.current;
@@ -202,8 +207,10 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
     };
     const onEnded = () => {
       if (streamRef.current !== stream) return;
+      const card = presentedStreamRef.current === stream ? captureCardId.current : '';
       disconnect();
-      setError(CAMERA_DISCONNECTED);
+      setWaitingForCard(card);
+      setError(card ? null : CAMERA_DISCONNECTED);
     };
     const update = (event?: Event) => {
       if (streamRef.current !== stream) return;
@@ -277,6 +284,9 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
     if (revision !== deviceRefresh.current) return;
     setAudioDevices(audioList);
     const activeId = streamRef.current?.getVideoTracks()[0]?.getSettings().deviceId;
+    if (activeId && videoList.some((device) => device.deviceId === activeId && isPreferredCaptureDevice(device.label))) {
+      captureCardId.current = activeId;
+    }
     const videoId = activeId || pickPreferredDeviceId(videoList, loadSavedDeviceId());
     const videoGroup = videoList.find((device) => device.deviceId === videoId)?.groupId;
     setAudioDeviceId((prev) =>
@@ -308,6 +318,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
   }, [refreshDevices, stopListen]);
 
   function onDeviceChange(id: string) {
+    setWaitingForCard('');
     setDeviceId(id);
     saveDeviceId(id);
   }
@@ -350,14 +361,15 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
     console.info('[fixtures] loaded', label);
   }
 
-  async function connect() {
+  const connect = useCallback(async (requestedId: string) => {
     if (videoRequestRef.current || streamRef.current) return;
+    setWaitingForCard('');
     const request = new AbortController();
     videoRequestRef.current = request;
     setConnecting(true);
     setError(null);
     try {
-      const stream = await openVideoStream(deviceId || undefined, request.signal);
+      const stream = await openVideoStream(requestedId || undefined, request.signal);
       const video = videoRef.current;
       if (request.signal.aborted || !video) {
         stopStream(stream);
@@ -365,6 +377,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
       }
       streamRef.current = stream;
       const track = stream.getVideoTracks()[0];
+      if (track && isPreferredCaptureDevice(track.label)) captureCardId.current = track.getSettings().deviceId || '';
       const videoDeviceKey = await battleVideoDeviceKey(track?.getSettings().deviceId);
       if (request.signal.aborted) return;
       if (track?.readyState !== 'live') {
@@ -389,7 +402,49 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
         setConnecting(false);
       }
     }
-  }
+  }, [disconnect, refreshDevices]);
+
+  useEffect(() => {
+    if (!waitingForCard) return;
+    let stopped = false;
+    let sawRemoval = false;
+    let checking = false;
+    const deadline = performance.now() + RECONNECT_WINDOW_MS;
+    const check = async () => {
+      if (stopped || checking || document.hidden) return;
+      checking = true;
+      try {
+        // A failed enumeration or an ended track alone does not prove a USB removal.
+        const inputs = await navigator.mediaDevices.enumerateDevices();
+        if (stopped || document.hidden || performance.now() >= deadline) return;
+        const card = inputs.find((input) => input.kind === 'videoinput' && input.deviceId === waitingForCard);
+        if (!card) sawRemoval = true;
+        else if (sawRemoval && isPreferredCaptureDevice(card.label)) {
+          stopped = true;
+          void connect(waitingForCard);
+        }
+      } catch {
+        // A device list can be temporarily unavailable during USB changes.
+      } finally {
+        checking = false;
+      }
+    };
+    const expire = window.setTimeout(() => {
+      if (stopped) return;
+      stopped = true;
+      setWaitingForCard('');
+      setError(CAMERA_DISCONNECTED);
+    }, RECONNECT_WINDOW_MS);
+    const poll = window.setInterval(check, 1000);
+    navigator.mediaDevices.addEventListener('devicechange', check);
+    void check();
+    return () => {
+      stopped = true;
+      window.clearInterval(poll);
+      window.clearTimeout(expire);
+      navigator.mediaDevices.removeEventListener('devicechange', check);
+    };
+  }, [waitingForCard, connect]);
 
   function failListen(message: string) {
     stopListen();
@@ -617,7 +672,7 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
               {connecting ? (
                 <button type="button" className="btn btn--ghost" onClick={disconnect}>取消連接</button>
               ) : !live ? (
-                <button type="button" className="btn btn--ghost" onClick={() => void connect()}>
+                <button type="button" className="btn btn--ghost" onClick={() => void connect(deviceId)}>
                   開啟鏡頭
                 </button>
               ) : (
@@ -809,6 +864,12 @@ export const CapturePanel = forwardRef<CapturePanelHandle, Props>(function Captu
         </button>
       </div>
       <div role="status">
+        {waitingForCard && (
+          <p className="capture-signal">
+            擷取卡已中斷，30 秒內插回同一張卡會自動重連。
+            <button type="button" className="btn btn--ghost" onClick={disconnect}>取消重連</button>
+          </p>
+        )}
         {error && <p className="error-text">{error}</p>}
         {frameStatus === 'interrupted' && (
           <p className="error-text">
