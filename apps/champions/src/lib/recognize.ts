@@ -1224,6 +1224,22 @@ function* iterQueryVariants(gray: Float32Array, compact: boolean): Generator<Flo
   }
 }
 
+// Check before recentering. A thin card edge can otherwise be enlarged into a false match.
+function hasSpriteDetail({ data, width, height }: ImageData): boolean {
+  const left = Math.floor(width / 8);
+  const top = Math.floor(height / 8);
+  const first = (top * width + left) * 4;
+  for (let y = top; y < height - top; y++) {
+    for (let x = left; x < width - left; x++) {
+      const i = (y * width + x) * 4;
+      if (Math.abs(data[i] - data[first]) > 12 ||
+          Math.abs(data[i + 1] - data[first + 1]) > 12 ||
+          Math.abs(data[i + 2] - data[first + 2]) > 12) return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Crop yellow square → suppress maroon BG → content-aware recenter → 64×64.
  * Square crop resizes without stretch (aspect already 1:1).
@@ -1231,7 +1247,7 @@ function* iterQueryVariants(gray: Float32Array, compact: boolean): Generator<Flo
 function cropResizeToTemplate(
   src: CanvasRenderingContext2D,
   rect: { x: number; y: number; width: number; height: number },
-): { imageData: ImageData; dataUrl: string; gray: Float32Array; rgb: Float32Array; hue: Float32Array } {
+): { hasDetail: boolean; dataUrl: string; gray: Float32Array; hue: Float32Array } {
   const tmp = document.createElement('canvas');
   tmp.width = TEMPLATE_SIZE;
   tmp.height = TEMPLATE_SIZE;
@@ -1240,10 +1256,9 @@ function cropResizeToTemplate(
     const empty = src.createImageData(TEMPLATE_SIZE, TEMPLATE_SIZE);
     const rgb = toRgbFloat(empty);
     return {
-      imageData: empty,
+      hasDetail: false,
       dataUrl: '',
       gray: toGray(empty),
-      rgb,
       hue: hueHistFromRgbFloat(rgb),
     };
   }
@@ -1253,6 +1268,7 @@ function cropResizeToTemplate(
     Math.max(1, rect.width),
     Math.max(1, rect.height),
   );
+  const hasDetail = hasSpriteDetail(raw);
   const cleaned = excludeTypeGenderBleed(raw);
   const suppressed = suppressCardBackground(cleaned);
   const recentered = contentAwareSquare(suppressed);
@@ -1265,10 +1281,9 @@ function cropResizeToTemplate(
   const imageData = tctx.getImageData(0, 0, TEMPLATE_SIZE, TEMPLATE_SIZE);
   const rgb = toRgbFloat(imageData);
   return {
-    imageData,
+    hasDetail,
     dataUrl: tmp.toDataURL('image/png'),
     gray: grayFromImageData(imageData),
-    rgb,
     hue: hueHistFromRgbFloat(rgb),
   };
 }
@@ -1636,7 +1651,12 @@ export async function recognizeEnemyTeamFromCanvas(
         signal?.throwIfAborted();
         const detectedTypes = detected.hard;
         const tRect = thumbRectInSlot(card);
-        const { imageData, dataUrl, gray, hue } = cropResizeToTemplate(ctx, tRect);
+        const { hasDetail, dataUrl, gray, hue } = cropResizeToTemplate(ctx, tRect);
+        if (!hasDetail) {
+          results.push({ slot, confidence: 0, speciesId: null, speciesNameZh: null, species: null,
+            thumbnailDataUrl: dataUrl, rejectReason: 'blank-thumbnail' });
+          continue;
+        }
         const hash = averageHashGray(gray);
         const matched = await matchTemplate(
           hash, gray, hue, pauseIfNeeded, detectedTypes, detected.soft, tRect.height < TEMPLATE_SIZE, detected.pairedType,

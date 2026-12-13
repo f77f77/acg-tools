@@ -9,7 +9,7 @@ import { calcStat, speedFromInvestment } from './lib/speedCalc';
 import { hydrateAllyTeam, serializeAllyTeam } from './lib/allyTeamStorage';
 import { useSharedAllyTeam } from './lib/useSharedAllyTeam';
 import { loadBattleSession, refreshBattleTeam, saveBattleSession, type BattlePreview } from './lib/battleSession';
-import { lineupsDiffer, retainAlignedLineup } from './lib/battleLineup';
+import { lineupsDiffer, positionsAgree, retainAlignedLineup } from './lib/battleLineup';
 import {
   recognizeEnemyTeamFromCanvas,
   CONFIDENCE_THRESHOLD,
@@ -628,9 +628,12 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
         const slots = species.map((record) => record?.key ?? null);
         const liveSlots = source === 'video' ? slots : null;
         const previousPreview = lastLivePreview.current;
-        if (fresh && liveSlots && previousPreview && previewWasInterrupted.current && !liveSlots.some((key, slot) =>
+        const resumed = fresh && liveSlots && previousPreview && previewWasInterrupted.current && !liveSlots.some((key, slot) =>
           key && previousPreview.slots[slot] && key !== previousPreview.slots[slot],
-        )) {
+        ) ? previousPreview.slots : null;
+        const canFill = (slot: number) => resumed?.[slot] === null && slots[slot] !== null &&
+          !enemyTeam[slot].identified && enemyEdits.current[slot] === editsAtStart[slot];
+        if (resumed && (!positionsAgree(resumed, slots) || !slots.some((_, slot) => canFill(slot)))) {
           previewWasInterrupted.current = false;
           setStatus('擷取已恢復，已保留目前對戰。');
           return;
@@ -638,7 +641,7 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
         const next = await Promise.all(species.map(async (sp, i): Promise<PokemonSet> => {
           const result = results[i];
           const confidence = result?.confidence ?? 0;
-          if (!sp) {
+          if (!sp || (resumed && !canFill(i))) {
             return {
               ...emptySlot(i, 'enemy'),
               confidence,
@@ -658,6 +661,19 @@ export default function App({ startupRoster }: { startupRoster: Promise<boolean>
           });
         }));
         if (id !== requestId.current) return;
+        if (resumed) {
+          // Recheck edits after loading usage data. Only patch newly visible slots.
+          const fill = next.map((pokemon, slot) => pokemon.identified && canFill(slot));
+          const completed = resumed.map((key, slot) => fill[slot] ? slots[slot] : key);
+          replaceLivePreview({ slots: completed, deviceKey: videoDeviceKeyRef.current });
+          if (!recognizedSlots || completed.filter(Boolean).length >= recognizedSlots.filter(Boolean).length) {
+            setRecognizedSlots(completed);
+          }
+          setEnemyTeam((prev) => prev.map((pokemon, slot) => fill[slot] ? next[slot] : pokemon));
+          const count = fill.filter(Boolean).length;
+          setStatus(count ? `擷取已恢復，補回 ${count} 格，已保留目前對戰。` : '擷取已恢復，已保留目前對戰。');
+          return;
+        }
         const newRound = fresh || (recognizedSlots !== null && lineupsDiffer(recognizedSlots, slots));
         const confirmedSlots = !newRound && recognizedSlots ? retainAlignedLineup(recognizedSlots, slots) : slots;
         if (liveSlots) replaceLivePreview({ slots: confirmedSlots, deviceKey: videoDeviceKeyRef.current });

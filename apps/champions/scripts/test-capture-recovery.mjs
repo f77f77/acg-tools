@@ -371,19 +371,27 @@ try {
     }, muted);
     await waitForStatus(muted ? '畫面中斷' : '擷取中');
   }
-  async function setVideoImage(filename, fill = '#000', { neutralTitle = false, markFrame = false } = {}) {
-    await page.evaluate(async (filename, fill, neutralTitle, markFrame) => {
+  async function setVideoImage(filename, fill = '#000', { neutralTitle = false, markFrame = false, maskSprites = false } = {}) {
+    await page.evaluate(async (filename, fill, neutralTitle, markFrame, maskSprites) => {
       const test = window.captureTest;
       if (filename) {
         const image = new Image();
         image.src = new URL(`fixtures/${filename}`, document.baseURI).href;
         await image.decode();
-        if (neutralTitle || markFrame) {
+        if (neutralTitle || markFrame || maskSprites) {
           const copy = document.createElement('canvas');
           copy.width = image.naturalWidth;
           copy.height = image.naturalHeight;
           const context = copy.getContext('2d');
           context.drawImage(image, 0, 0);
+          if (maskSprites) {
+            const pitch = 0.699 / 6;
+            context.fillStyle = '#613149';
+            for (const slot of [1, 5]) {
+              context.fillRect(copy.width * 0.832, copy.height * (0.137 + pitch * (slot + 0.03)),
+                copy.width * 0.074, copy.height * pitch * 0.94);
+            }
+          }
           if (neutralTitle) {
             context.fillStyle = '#202020';
             context.fillRect(copy.width * 0.44, 0, copy.width * 0.12, copy.height * 0.07);
@@ -402,7 +410,7 @@ try {
         test.captureFill = fill;
       }
       test.drawCapture();
-    }, filename, fill, neutralTitle, markFrame);
+    }, filename, fill, neutralTitle, markFrame, maskSprites);
   }
   const winds = '.speed-axis__tw input';
   const scarf = '.panel--enemy .pkmn-card:nth-child(5) button.scarf-toggle';
@@ -477,6 +485,12 @@ try {
   assert.deepEqual(await readWinds(), [false, false], 'An observed departure allows the same team to start a new battle');
   console.log('After leaving preview, the same lineup starts a new battle without a colored title');
 
+  await setVideoImage(null, '#90bfd9');
+  await waitForAutoPhase('待命');
+  await setVideoImage('team-preview-live-latest.jpg', undefined, { maskSprites: true });
+  await waitForAutoPhase('已鎖定');
+  assert.deepEqual(await team(), originalTeam.with(1, '').with(5, ''));
+
   async function reopenAfterTrackEnds(nextDeviceId) {
     await page.$eval(captureVideo, (video, nextDeviceId) => {
       const track = video.srcObject.getVideoTracks()[0];
@@ -495,6 +509,17 @@ try {
   await setWinds();
   await page.$eval('.panel--speed .ally-icon-strip__btn:first-child', (button) => button.click());
   const previousComparison = await page.$eval('.speed-context', (node) => node.textContent);
+  const partialTeam = await team();
+  await setMuted(true);
+  await waitForAutoPhase('待命');
+  await setVideoImage('team-preview-live-latest.jpg');
+  await setMuted(false);
+  await waitForAutoPhase('已鎖定');
+  assert.deepEqual(await team(), partialTeam.with(1, originalTeam[1]).with(5, originalTeam[5]), 'Resume fills only missing slots');
+  assert.deepEqual(await readWinds(), [true, true]);
+  assert.equal(await page.$eval(newScarf, (button) => button.getAttribute('aria-pressed')), 'true');
+  assert.equal(await page.$eval('.speed-context', (node) => node.textContent), previousComparison);
+  console.log('A clear resumed preview completes a partial scan without replacing edits or speed settings');
   const previousTeam = await team();
 
   await reopenAfterTrackEnds();

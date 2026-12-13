@@ -15,15 +15,18 @@ export function lineupsDiffer(previous: Lineup, current: Lineup): boolean {
 }
 
 /** Carry prior matches forward only when the rescan corroborates their positions. */
-export function retainAlignedLineup(previous: Lineup, current: (string | null)[]): (string | null)[] {
+export function positionsAgree(previous: Lineup, current: Lineup): boolean {
   let matched = 0;
   for (const [slot, key] of current.entries()) {
     if (key === null) continue;
     if (previous[slot] === key) matched++;
-    else if (previous[slot] !== null || previous.includes(key)) return current;
+    else if (previous[slot] !== null || previous.includes(key)) return false;
   }
   const known = previous.filter(Boolean).length;
   // Independently observed matches must outnumber the unconfirmed previous positions.
-  if (matched * 2 <= known) return current;
-  return current.map((key, slot) => key ?? previous[slot]);
+  return matched * 2 > known;
+}
+
+export function retainAlignedLineup(previous: Lineup, current: (string | null)[]): (string | null)[] {
+  return positionsAgree(previous, current) ? current.map((key, slot) => key ?? previous[slot]) : current;
 }
