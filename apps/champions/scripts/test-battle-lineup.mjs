@@ -1,8 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { lineupsDiffer, retainAlignedLineup } from '../src/lib/battleLineup.ts';
+import { lineupsDiffer, previousTeamOrder, retainAlignedLineup } from '../src/lib/battleLineup.ts';
 
 const full = ['froslass', 'garchomp', 'basculegion', 'kingambit', 'sneasler', 'golisopod'];
+
+test('only complete, uniquely matched teams can transfer assumptions across positions', () => {
+  assert.deepEqual(previousTeamOrder(full, full), [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(previousTeamOrder(full, [...full.slice(2), ...full.slice(0, 2)]), [2, 3, 4, 5, 0, 1]);
+  for (const other of [full.slice(1), full.with(0, null), full.with(0, full[1]), full.with(0, 'heatran')]) {
+    assert.equal(previousTeamOrder(other, full), null);
+    assert.equal(previousTeamOrder(full, other), null);
+  }
+  const duplicate = full.with(0, full[1]);
+  assert.equal(previousTeamOrder(duplicate, duplicate), null);
+});
 
 test('reordering a complete lineup or recognizing only a subset preserves the battle', () => {
   assert.equal(lineupsDiffer(full, [...full].reverse()), false);

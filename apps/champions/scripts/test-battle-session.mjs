@@ -58,9 +58,9 @@ try {
     await manual.click(recognize);
     await manual.waitForFunction(() => document.querySelector('.capture-result').textContent.includes('辨認 6/6'));
   }
-  async function scanMaskedImage(filename, coveredSlots, expectedStatus) {
+  async function scanEditedImage(filename, coveredSlots, expectedStatus, swap = false) {
     const oldSource = await manual.$eval('.capture-preview__still', ({ src }) => src);
-    await manual.$eval('input[type=file]', async (input, filename, coveredSlots) => {
+    await manual.$eval('input[type=file]', async (input, filename, coveredSlots, swap) => {
       const image = new Image();
       image.src = new URL(`fixtures/${filename}`, document.baseURI).href;
       await image.decode();
@@ -71,6 +71,14 @@ try {
       context.drawImage(image, 0, 0);
       // Hide the selected sprites while leaving the card bands and type icons visible.
       const pitch = 0.699 / 6;
+      if (swap) {
+        const x = Math.round(canvas.width * 0.81);
+        const w = canvas.width - x;
+        const h = Math.round(canvas.height * pitch);
+        const y = Math.round(canvas.height * (0.137 + pitch));
+        context.drawImage(image, x, y, w, h, x, y + h, w, h);
+        context.drawImage(image, x, y + h, w, h, x, y, w, h);
+      }
       context.fillStyle = '#613149';
       for (const slot of coveredSlots) {
         context.fillRect(canvas.width * 0.832, canvas.height * (0.137 + pitch * (slot + 0.03)),
@@ -81,7 +89,7 @@ try {
       files.items.add(new File([blob], 'partly-covered.png', { type: 'image/png' }));
       input.files = files.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
-    }, filename, coveredSlots);
+    }, filename, coveredSlots, swap);
     await manual.waitForFunction((oldSource) => {
       const image = document.querySelector('.capture-preview__still');
       return image?.src !== oldSource && image?.complete && image?.naturalWidth;
@@ -110,7 +118,7 @@ try {
   assert.equal(await manual.$eval(scarf, (button) => button.getAttribute('aria-pressed')), 'true');
 
   await manual.select(form, 'garchomp-mega');
-  await scanMaskedImage('team-preview-live-latest.jpg', [1, 2], '辨認 4/6 · 沿用 2 格');
+  await scanEditedImage('team-preview-live-latest.jpg', [1, 2], '辨認 4/6 · 沿用 2 格');
   assert.deepEqual(await readTeam(manual), originalEnemyTeam);
   assert.equal(await manual.$eval(form, (field) => field.value), 'garchomp-mega');
   assert.equal(await manual.$eval(scarf, (button) => button.getAttribute('aria-pressed')), 'true');
@@ -118,8 +126,31 @@ try {
   assert.equal(await readRoom(manual), true);
   console.log('An aligned 4/6 rescan preserves both obscured Pokémon, their Mega and Scarf assumptions, and the field');
 
+  const speedLabels = (await readEnemyRanges(manual)).sort();
+  assert.equal(speedLabels.length, 6);
+  await scanImage(fixture);
+  assert.deepEqual((await readEnemyRanges(manual)).sort(), speedLabels, 'Same-order rescan preserves all six speed ranges');
+  await scanEditedImage('team-preview-live-latest.jpg', [], '辨認 6/6', true);
+  assert.deepEqual(await readTeam(manual), originalEnemyTeam.with(1, originalEnemyTeam[2]).with(2, originalEnemyTeam[1]));
+  const movedSettings = () => manual.$$eval('.panel--enemy .pkmn-card', cards => [
+    cards[1].querySelector('.scarf-toggle')?.getAttribute('aria-pressed'),
+    cards[2].querySelector('.pkmn-card__form-select')?.value,
+  ]);
+  assert.deepEqual(await movedSettings(), ['true', 'garchomp-mega']);
+  assert.deepEqual((await readEnemyRanges(manual)).sort(), speedLabels);
+  await manual.reload({ waitUntil: 'networkidle0' });
+  assert.deepEqual(await movedSettings(), ['true', 'garchomp-mega']);
+  assert.deepEqual((await readEnemyRanges(manual)).sort(), speedLabels);
+  await scanImage(fixture);
+  assert.equal(await manual.$eval(form, (field) => field.value), 'garchomp-mega');
+  assert.equal(await manual.$eval(scarf, (button) => button.getAttribute('aria-pressed')), 'true');
+  assert.deepEqual(await readWinds(manual), [true, true]);
+  assert.equal(await readRoom(manual), true);
+  assert.equal(await readComparison(manual), currentComparison);
+  console.log('Reordering a complete team and reloading preserves the correct Mega, Scarf and speed ranges');
+
   const differentTeam = ['chesnaught', 'mimikyu', 'ninetalesalola', 'swampert', 'typhlosionhisui', 'greninja'];
-  await scanMaskedImage('team-preview-test-2.jpg', [2], '辨認 5/6 · 新一局');
+  await scanEditedImage('team-preview-test-2.jpg', [2], '辨認 5/6 · 新一局');
   assert.deepEqual(await readTeam(manual), differentTeam.map((key, slot) => slot === 2 ? '' : key));
   assert.deepEqual(await readWinds(manual), [false, false], 'Manual recognition of a different lineup resets both Tailwinds');
   assert.equal(await readRoom(manual), false);

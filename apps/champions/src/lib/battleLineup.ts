@@ -1,5 +1,13 @@
 type Lineup = readonly (string | null)[];
 
+/** Previous slot for each new position, only for a complete, unambiguous match. */
+export function previousTeamOrder(previous: Lineup, current: Lineup): number[] | null {
+  if (previous.length !== 6 || current.length !== 6 || previous.includes(null) ||
+      new Set(previous).size !== 6 || new Set(current).size !== 6) return null;
+  const order = current.map(key => previous.indexOf(key));
+  return order.includes(-1) ? null : order;
+}
+
 /** The recognized species prove a new team once they cannot fit in the previous team's unknown slots. */
 export function lineupsDiffer(previous: Lineup, current: Lineup): boolean {
   const remaining = previous.filter((key): key is string => key !== null);
