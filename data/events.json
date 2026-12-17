@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -199,6 +199,29 @@
       "sample": false
     },
     {
+      "id": "d7500937a51256c5",
+      "title": "Ani-One® POP™ ×《哥斯拉》期間限定店 @ 旺角 T.O.P",
+      "status": "進行中",
+      "notionStatus": "進行中",
+      "category": "快閃店",
+      "ips": [
+        "哥斯拉"
+      ],
+      "date": "2026-12-01",
+      "endDate": "2027-01-03",
+      "timeNote": "2026-12-01～2027-01-03　12:00–21:00",
+      "place": "旺角 T.O.P 1 樓舞台",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20T.O.P%201%20%E6%A8%93%E8%88%9E%E5%8F%B0",
+      "price": "免費入場",
+      "ticketUrl": "",
+      "ticketNote": "免費入場",
+      "source": "https://asiapopups.com/hongkong/events/anione-pop-godzilla-top-2026/",
+      "notes": "2026-12-17 補建（昨日待判斷項目）。Ani-One® POP™ 官方期間限定店，與 T.O.P「潮玩聖誕派對」同期舉行；5 樓空中花園設 4 米高哥斯拉巨型充氣裝置。限定店售立體造型鍵帽、解壓按鍵吊飾及香港限定精品。來源：Asi…",
+      "featured": false,
+      "verifiedAt": "2026-12-17",
+      "sample": false
+    },
+    {
       "id": "ec68e150b176d797",
       "title": "SUNRISEPOP《藥師少女的獨語》期間限定店 @ C.T.A by GOK SIK",
       "status": "進行中",
@@ -292,17 +315,17 @@
       "category": "電影",
       "ips": [],
       "date": "2026-12-10",
-      "endDate": "2026-12-18",
-      "timeNote": "2026-12-10 核實（amccinemas 獨立片名「完美解決特典場」）：12/10（四）太古城 14:20 $100、元朗 YOHO 18:45 $100、apm 4DX 14:40 $170；12/11（五）太古城 14:25 $100、元朗 YOHO 18:50 $100、apm 4DX 14:40 $170。共 6 場、3 間戲院。\n2026-12-11 核實（amccinemas）：今日 12/11 太古城 14:25、YOHO 18:50、apm 4DX 14:40 仍列出；另新增 12/13（日）元朗 YOHO 18:30 $100、B+ cinema MOKO 19:00 $100。檔期延至 12/13，維持進行中。\n2026-12-12 核實（amccinemas）：獨立片名頁現列「共 7 場」：12/13 YOHO 18:30 $100、MOKO 19:00 $100；新增加場 12/14（一）apm 4DX 14:40 $170、YOHO 18:45 $100；12/15（二）apm 4DX 14:40 $150、YOHO 18:35 $85；12/16（三）apm 09:00 $60。結束日由 12/13 延至 12/16，維持進行中。百老匯官頁仍未找到此獨立片名。\n2026-12-15 核實：新增加場 12/18（五）MOViE MOViE Cityplaza 09:00 $60（amccinemas、百老匯官頁均列出）。結束日由 12/16 延至 12/18。",
-      "place": "MOViE MOViE Cityplaza 太古城、MY CINEMA YOHO MALL 元朗、B+ cinema apm 觀塘 4DX、12/13 加場：MY CINEMA YOHO MALL、B+ cinema MOKO；12/14–12/16 加場：B+ cinema apm 4DX／apm、MY CINEMA YOHO MALL；12/18 加場：MOViE MOViE Cityplaza 太古城。發行：新映影片",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81MY%20CINEMA%20YOHO%20MALL%20%E5%85%83%E6%9C%97%E3%80%81B%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%204DX%E3%80%8112%2F13%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMY%20CINEMA%20YOHO%20MALL%E3%80%81B%2B%20cinema%20MOKO%EF%BC%9B12%2F14%E2%80%9312%2F16%20%E5%8A%A0%E5%A0%B4%EF%BC%9AB%2B%20cinema%20apm%204DX%EF%BC%8Fapm%E3%80%81MY%20CINEMA%20YOHO%20MALL%EF%BC%9B12%2F18%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
+      "endDate": "2026-12-20",
+      "timeNote": "2026-12-10 核實（amccinemas 獨立片名「完美解決特典場」）：12/10（四）太古城 14:20 $100、元朗 YOHO 18:45 $100、apm 4DX 14:40 $170；12/11（五）太古城 14:25 $100、元朗 YOHO 18:50 $100、apm 4DX 14:40 $170。共 6 場、3 間戲院。\n2026-12-11 核實（amccinemas）：今日 12/11 太古城 14:25、YOHO 18:50、apm 4DX 14:40 仍列出；另新增 12/13（日）元朗 YOHO 18:30 $100、B+ cinema MOKO 19:00 $100。檔期延至 12/13，維持進行中。\n2026-12-12 核實（amccinemas）：獨立片名頁現列「共 7 場」：12/13 YOHO 18:30 $100、MOKO 19:00 $100；新增加場 12/14（一）apm 4DX 14:40 $170、YOHO 18:45 $100；12/15（二）apm 4DX 14:40 $150、YOHO 18:35 $85；12/16（三）apm 09:00 $60。結束日由 12/13 延至 12/16，維持進行中。百老匯官頁仍未找到此獨立片名。\n2026-12-15 核實：新增加場 12/18（五）MOViE MOViE Cityplaza 09:00 $60（amccinemas、百老匯官頁均列出）。結束日由 12/16 延至 12/18。\n2026-12-17 核實（amccinemas「共 3 場」）：12/18（五）MOViE MOViE Cityplaza 09:00 $60；新增加場 12/19（六）、12/20（日）B+ cinema apm 觀塘 09:00 $60。結束日延至 12/20。",
+      "place": "MOViE MOViE Cityplaza 太古城、MY CINEMA YOHO MALL 元朗、B+ cinema apm 觀塘 4DX、12/13 加場：MY CINEMA YOHO MALL、B+ cinema MOKO；12/14–12/16 加場：B+ cinema apm 4DX／apm、MY CINEMA YOHO MALL；12/18 加場：MOViE MOViE Cityplaza 太古城；12/19、12/20 加場：B+ cinema apm 觀塘。發行：新映影片",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81MY%20CINEMA%20YOHO%20MALL%20%E5%85%83%E6%9C%97%E3%80%81B%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%204DX%E3%80%8112%2F13%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMY%20CINEMA%20YOHO%20MALL%E3%80%81B%2B%20cinema%20MOKO%EF%BC%9B12%2F14%E2%80%9312%2F16%20%E5%8A%A0%E5%A0%B4%EF%BC%9AB%2B%20cinema%20apm%204DX%EF%BC%8Fapm%E3%80%81MY%20CINEMA%20YOHO%20MALL%EF%BC%9B12%2F18%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%EF%BC%9B12%2F19%E3%80%8112%2F20%20%E5%8A%A0%E5%A0%B4%EF%BC%9AB%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
       "price": "HK$100（太古城、YOHO）；apm 4DX HK$170",
       "ticketUrl": "",
       "ticketNote": "",
       "source": "https://amccinemas.com.hk/zh/電影/電影-名偵探光之美少女-不可思議庭園與2人的秘密-完美解決特典場/",
       "notes": "2026-12-10 新建（特典場另開獨立列）。amccinemas 有獨立片名《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場，列出 12/10–12/11 共 6 場。ACGEvent 2026-11-12（更新 1…",
       "featured": false,
-      "verifiedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17",
       "sample": false
     },
     {
@@ -350,6 +373,29 @@
       "sample": false
     },
     {
+      "id": "f20c92adfabb0d40",
+      "title": "ULTRAMAN「人間體」展覽（超人 60 周年藝術展）@ BELOWGROUND 置地廣場",
+      "status": "進行中",
+      "notionStatus": "進行中",
+      "category": "展覽",
+      "ips": [
+        "超人"
+      ],
+      "date": "2026-12-15",
+      "endDate": "2026-12-29",
+      "timeNote": "2026-12-15～2026-12-29　11:00–20:00",
+      "place": "BELOWGROUND（中環置地廣場地庫，皇后大道中 15 號）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=BELOWGROUND%EF%BC%88%E4%B8%AD%E7%92%B0%E7%BD%AE%E5%9C%B0%E5%BB%A3%E5%A0%B4%E5%9C%B0%E5%BA%AB%EF%BC%8C%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD%2015%20%E8%99%9F%EF%BC%89",
+      "price": "免費入場；展覽限定商品經 Klook 預購",
+      "ticketUrl": "",
+      "ticketNote": "免費入場",
+      "source": "https://asiapopups.com/hongkong/events/ultraman-ningentai-hk-2026/",
+      "notes": "2026-12-17 補建（昨日待判斷項目）。NINGENTAI Ultraman 60th Anniversary Hong Kong Artist Show：超人 60 周年藝術展，主辦 Count To Ten，四位香港當代藝術家以…",
+      "featured": false,
+      "verifiedAt": "2026-12-17",
+      "sample": false
+    },
+    {
       "id": "62d49e731c2c5155",
       "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》聖誕特典場",
       "status": "即將開始",
@@ -367,7 +413,30 @@
       "source": "https://www.instagram.com/mcl_cinemas/p/DgrNJHkJcYz/",
       "notes": "2026-12-09 新建（特典場另開獨立列）。MCL Cinemas Instagram（約今日稍早）公布《劇場版 百變小櫻之再見MAGIC咭》限定「聖誕特典場」，12/19 及 12/20 舉行；入場即送限量聖誕特典套裝，一次過收藏角…",
       "featured": false,
-      "verifiedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17",
+      "sample": false
+    },
+    {
+      "id": "4f789615094f79f4",
+      "title": "SUNRISEPOP ×《世界計畫 繽紛舞台！ feat. 初音未來》期間限定店 @ C.T.A by GOK SIK",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "快閃店",
+      "ips": [
+        "Project Sekai"
+      ],
+      "date": "2026-12-18",
+      "endDate": "2027-01-04",
+      "timeNote": "2026-12-18～2027-01-04　12:00–21:00",
+      "place": "中環威靈頓街 30 號 C.T.A by GOK SIK",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E7%92%B0%E5%A8%81%E9%9D%88%E9%A0%93%E8%A1%97%2030%20%E8%99%9F%20C.T.A%20by%20GOK%20SIK",
+      "price": "免費入場",
+      "ticketUrl": "",
+      "ticketNote": "免費入場",
+      "source": "https://asiapopups.com/hongkong/events/sunrisepop-prosekai-central-2026/",
+      "notes": "2026-12-17 補建。SUNRISEPOP 期間限定店，接替同場地 12/17 完結嘅 SUNRISEPOP《藥師少女的獨語》期間限定店。《世界計畫》首次香港官方線下聯乘，集合 Leo/need、MORE MORE JUMP!、Vi…",
+      "featured": false,
+      "verifiedAt": "2026-12-17",
       "sample": false
     },
     {
@@ -478,7 +547,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1714",
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
-      "verifiedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17",
       "sample": false
     },
     {
@@ -562,13 +631,13 @@
       "timeNote": "2027-01-07（四）香港公映；場次未公布。《心之共鳴》將同步上映 4DX。前作《樂園追放》4K 修復版同日上映，已另列；12/12 德福優先特典場亦已另列。",
       "place": "全港院線（場次未公布）　發行：新映影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%A8%E6%B8%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
-      "price": "未公布",
+      "price": "未公布。首週（2027-01-07 至 01-13）正場入場特典：院線別 A3 主視覺海報（英皇 A 款、MCL B 款、百老匯 C 款、其他院線 D 款）；4DX 正場另有 4DX 版主視覺 A3 海報",
       "ticketUrl": "https://m.wmoov.com/movie/showtimes/74418",
       "ticketNote": "公映場次未公布。前作 4K 優先特典場 12/4 12:00 開售，見獨立列。",
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-11-21 新建。wmoov details/74418（資料更新 11/20）標 2027/1/7 公映，片長／級別待定，日語中文字幕；showtimes/74418 仍無場次。2014 年《樂園追放》完全新作續篇，水島精二執…",
       "featured": false,
-      "verifiedAt": "2026-12-02",
+      "verifiedAt": "2026-12-17",
       "sample": false
     },
     {
@@ -583,13 +652,13 @@
       "timeNote": "2027-01-07（四）香港限定上映（2014 年劇場版 4K 修復）。場次未公布。12/12 優先特典場已另開獨立列，現見德福／the sky／圍方／GALA 共 4 場。",
       "place": "全港院線（場次未公布）　發行：新映影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%A8%E6%B8%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
-      "price": "未公布；優先特典場劃一 $120（見獨立列）",
+      "price": "未公布；優先特典場劃一 $120（見獨立列）。首週（2027-01-07 至 01-13）正場入場特典：「安吉拉前進！」A3 海報 1 張",
       "ticketUrl": "https://acgevent.com/archives/40553",
       "ticketNote": "公映場次未公布。優先特典場 12/4 12:00 開售，見獨立列。",
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-12-02 新建。新映 11/19 左右宣布前作《樂園追放》4K 修復版與續篇《心之共鳴》同於 2027-01-07 香港上映。此列只記 2014 年原作 4K。MCL 列優先場片長 104 分鐘。IP 欄無對應選項，未加新選項…",
       "featured": false,
-      "verifiedAt": "2026-12-05",
+      "verifiedAt": "2026-12-17",
       "sample": false
     },
     {
@@ -882,6 +951,27 @@
       "sample": false
     },
     {
+      "id": "22e5776236a518bc",
+      "title": "開運リラックマ POP-UP SHOP @ Nicoa – The ANGLE（觀塘）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "快閃店",
+      "ips": [],
+      "date": "2027-01-30",
+      "endDate": "2027-02-21",
+      "timeNote": "2027-01-30～2027-02-21（San-X 官方列為預定）。營業時間未公布。",
+      "place": "Nicoa – The ANGLE（九龍觀塘巧明街 98 號）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nicoa%20%E2%80%93%20The%20ANGLE%EF%BC%88%E4%B9%9D%E9%BE%8D%E8%A7%80%E5%A1%98%E5%B7%A7%E6%98%8E%E8%A1%97%2098%20%E8%99%9F%EF%BC%89",
+      "price": "免費入場",
+      "ticketUrl": "",
+      "ticketNote": "免費入場",
+      "source": "https://www.san-x.co.jp/ja/blog/2026-12-post-0724460/",
+      "notes": "2026-12-17 新建。San-X 官方網誌 2026-12-16 公布「開運リラックマ」海外限定 POP-UP SHOP，配合 2026 年 11 月起世界各地舉行嘅 San-X Universe ～Happiness to you…",
+      "featured": false,
+      "verifiedAt": "2026-12-17",
+      "sample": false
+    },
+    {
       "id": "353ad185d83d35ed",
       "title": "劇場版 藥師少女的獨語 亡妃的秘寶",
       "status": "即將開始",
@@ -913,16 +1003,16 @@
       ],
       "date": "2027-02-27",
       "endDate": "2027-02-27",
-      "timeNote": "2027-02-27（六）香港 P'Artiste，設日場及夜場；各場開演時間未公布。",
-      "place": "旺角 P'Artiste",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20P'Artiste",
-      "price": "票價未公布",
+      "timeNote": "2027-02-27（六）香港 P'Artiste，設日場及夜場：日場 12:30 入場／13:00 開演；夜場 17:30 入場／18:00 開演。設普通話及粵語翻譯。",
+      "place": "旺角 P'Artiste（九龍旺角奶路臣街38號）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20P'Artiste%EF%BC%88%E4%B9%9D%E9%BE%8D%E6%97%BA%E8%A7%92%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%9738%E8%99%9F%EF%BC%89",
+      "price": "VIP HK$999（全場指定座位）；持票可參加握手會，並獲親筆簽名明信片（寫收件人名字）及香港限定應援毛巾",
       "ticketUrl": "",
       "ticketNote": "香港門票 12/18（五）於 uutix 及 bilibili 會員購同步發售：日場 12:00、夜場 12:30（HKT）。日本先行 12/10 日本時間 13:00 起以電郵預約。",
       "source": "https://x.com/KainichiE/status/2130875158273651194",
       "notes": "2026-12-11 新建。本人 X（2026-12-10 12:00 HKT）公布 2027-02-27 香港 P'Artiste 舉行 MINI LIVE & FAN MEETING。主辦海日娛樂傳媒（Kainichi）同日公布香港開…",
       "featured": false,
-      "verifiedAt": "2026-12-11",
+      "verifiedAt": "2026-12-17",
       "sample": false
     },
     {
