@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -222,27 +222,6 @@
       "sample": false
     },
     {
-      "id": "ec68e150b176d797",
-      "title": "SUNRISEPOP《藥師少女的獨語》期間限定店 @ C.T.A by GOK SIK",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "快閃店",
-      "ips": [],
-      "date": "2026-12-03",
-      "endDate": "2026-12-17",
-      "timeNote": "2026-12-03～12-17　11:00–21:00",
-      "place": "中環威靈頓街 30 號 C.T.A by GOK SIK 4 樓全層",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E7%92%B0%E5%A8%81%E9%9D%88%E9%A0%93%E8%A1%97%2030%20%E8%99%9F%20C.T.A%20by%20GOK%20SIK%204%20%E6%A8%93%E5%85%A8%E5%B1%A4",
-      "price": "免費入場",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://www.taghobby.com/archives/965778",
-      "notes": "2026-12-08 補建漏報。SUNRISEPOP 期間限定店 12/3 登陸中環 C.T.A 4 樓全層（前為意志薄弱狗期間限定店場地，已封存），以《藥師少女的獨語》為重點：SUNRISEPOP 獨家「繁花綻放系列」、香港首發「晴天娃…",
-      "featured": false,
-      "verifiedAt": "2026-12-08",
-      "sample": false
-    },
-    {
       "id": "a7c065915fc069ac",
       "title": "《小魔女DoReMi》25週年紀念展香港站",
       "status": "進行中",
@@ -287,27 +266,6 @@
       "sample": false
     },
     {
-      "id": "085a4a9936a46c7e",
-      "title": "劇場版 百變小櫻之再見MAGIC咭（首次香港戲院上映）",
-      "status": "已完結",
-      "notionStatus": "進行中",
-      "category": "電影",
-      "ips": [],
-      "date": "2026-12-10",
-      "endDate": "2026-12-10",
-      "timeNote": "2026-12-10（四）港澳上映；粵語重新配音（百老匯官頁已確認粵語／中文字幕，片長 89 分）；映後加映《包喺基路仔身上！》（院線頁未寫，仍以木棉花公告為準）。2026-12-08 核實：12/10 場次已公布並可預售（MCL、百老匯多院粵語場；百老匯另見 12/11）。",
-      "place": "全港院線（MCL、百老匯等已公布 12/10 場次）　發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%A8%E6%B8%AF%E9%99%A2%E7%B7%9A%EF%BC%88MCL%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%E7%AD%89%E5%B7%B2%E5%85%AC%E5%B8%83%2012%2F10%20%E5%A0%B4%E6%AC%A1%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
-      "price": "約 $45–$110（視院線／時段）",
-      "ticketUrl": "https://m.wmoov.com/movie/showtimes/73499",
-      "ticketNote": "未公布（院線／hkmovie6）",
-      "source": "https://m.wmoov.com/movie/details/73499",
-      "notes": "2000 年第二部劇場版；香港以前只曾喺翡翠台播放，從未上映戲院；10-06 WMOOV 標暫定 12-10 上映，戲院未公布；木棉花預告見 https://acgevent.com/archives/40040。2026-11-12 核…",
-      "featured": false,
-      "verifiedAt": "2026-12-10",
-      "sample": false
-    },
-    {
       "id": "62e2eecb04f7415b",
       "title": "特典場｜《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場",
       "status": "進行中",
@@ -325,7 +283,7 @@
       "source": "https://amccinemas.com.hk/zh/電影/電影-名偵探光之美少女-不可思議庭園與2人的秘密-完美解決特典場/",
       "notes": "2026-12-10 新建（特典場另開獨立列）。amccinemas 有獨立片名《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場，列出 12/10–12/11 共 6 場。ACGEvent 2026-11-12（更新 1…",
       "featured": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
@@ -398,29 +356,29 @@
     {
       "id": "62d49e731c2c5155",
       "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》聖誕特典場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
       "date": "2026-12-18",
       "endDate": "2026-12-20",
       "timeNote": "聖誕特典場 12/18–12/20。木棉花香港／英皇公布場次（X 轉載 2026-12-08 場次表）：12/18（五）英皇戲院Plus+ 大圍圍方 15:30、英皇戲院康城 15:40；12/19（六）英皇戲院 屯門新都商場 11:15、Festival Grand Cinema 14:00（另有澳門 Galaxy 12:30，不入表）；12/20（日）MCL 德福戲院 13:10。戲票 12/14（一）中午 12:00 起陸續開賣。入場送限量聖誕特典套裝（角色聖誕卡＋小櫻明信片一套 2 款）。MCL Instagram 只寫 12/19 及 12/20；HKMovie6 獨立片名頁標上映日期 2026-12-18，與場次表 12/18 起一致。\n2026-12-15 核實：已開賣。英皇場次（KinoHK）：12/18 大圍圍方 15:30、康城 15:40；12/19 屯門新都 11:15，均 $125。百老匯新增：12/19 PREMIERE ELEMENTS 10:00 $115（餘 6/58）；12/20 GALA 朗豪坊 11:50 $115（餘 130/202）。",
-      "place": "12/18 英皇戲院Plus+ 大圍圍方、英皇戲院康城；12/19 英皇屯門新都商場、MCL Festival Grand Cinema、百老匯 PREMIERE ELEMENTS 圓方；12/20 MCL 德福戲院、百老匯 GALA CINEMA 朗豪坊。正片發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F18%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E5%BA%B7%E5%9F%8E%EF%BC%9B12%2F19%20%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%E3%80%81MCL%20Festival%20Grand%20Cinema%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%9B12%2F20%20MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
+      "place": "12/18 英皇戲院Plus+ 大圍圍方、英皇戲院康城；12/19 英皇屯門新都商場、MCL Festival Grand Cinema、百老匯 PREMIERE ELEMENTS 圓方；12/20 MCL 德福戲院、百老匯 GALA CINEMA 朗豪坊、百老匯 PREMIERE ELEMENTS 圓方（12/20 加場 10:00、12:20）。正片發行：木棉花香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F18%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E5%BA%B7%E5%9F%8E%EF%BC%9B12%2F19%20%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%E3%80%81MCL%20Festival%20Grand%20Cinema%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%9B12%2F20%20MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%8812%2F20%20%E5%8A%A0%E5%A0%B4%2010%3A00%E3%80%8112%3A20%EF%BC%89%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "英皇 $125；百老匯 $115。特典：限量聖誕特典套裝（角色聖誕卡＋小櫻明信片）",
       "ticketUrl": "https://www.cinema.com.hk/hk/movie/1697",
       "ticketNote": "預售 12/14 12:00 起，MCL",
       "source": "https://www.instagram.com/mcl_cinemas/p/DgrNJHkJcYz/",
       "notes": "2026-12-09 新建（特典場另開獨立列）。MCL Cinemas Instagram（約今日稍早）公布《劇場版 百變小櫻之再見MAGIC咭》限定「聖誕特典場」，12/19 及 12/20 舉行；入場即送限量聖誕特典套裝，一次過收藏角…",
       "featured": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
       "id": "4f789615094f79f4",
       "title": "SUNRISEPOP ×《世界計畫 繽紛舞台！ feat. 初音未來》期間限定店 @ C.T.A by GOK SIK",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "快閃店",
       "ips": [
         "Project Sekai"
@@ -436,7 +394,7 @@
       "source": "https://asiapopups.com/hongkong/events/sunrisepop-prosekai-central-2026/",
       "notes": "2026-12-17 補建。SUNRISEPOP 期間限定店，接替同場地 12/17 完結嘅 SUNRISEPOP《藥師少女的獨語》期間限定店。《世界計畫》首次香港官方線下聯乘，集合 Leo/need、MORE MORE JUMP!、Vi…",
       "featured": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
@@ -478,7 +436,7 @@
       "source": "https://amccinemas.com.hk/zh/電影/hakui-koyori-1st-live-dream-spark-live-viewing-in-cinemas/",
       "notes": "2026-12-16 新建。hololive 所屬博衣こより首個個人演唱會「Dream Spark」（東京ガーデンシアター）官方戲院直播 Live Viewing in Cinemas：Live Viewing Entertainment…",
       "featured": false,
-      "verifiedAt": "2026-12-16",
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
@@ -547,7 +505,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1714",
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
@@ -620,6 +578,27 @@
       "sample": false
     },
     {
+      "id": "a40b41f8a1e3fd46",
+      "title": "最終樂章 吹響吧！上低音號 前篇（香港上映）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-07",
+      "endDate": "2027-01-07",
+      "timeNote": "2027-01-07（四）香港上映；場次未公布。",
+      "place": "上映戲院待定。香港發行：Hong Kong Movie（m6／@hkmovie6）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E6%98%A0%E6%88%B2%E9%99%A2%E5%BE%85%E5%AE%9A%E3%80%82%E9%A6%99%E6%B8%AF%E7%99%BC%E8%A1%8C%EF%BC%9AHong%20Kong%20Movie%EF%BC%88m6%EF%BC%8F%40hkmovie6%EF%BC%89",
+      "price": "待定",
+      "ticketUrl": "https://wmoov.com/movie/details/74763",
+      "ticketNote": "",
+      "source": "https://acgevent.com/archives/41902",
+      "notes": "2026-12-18 新建。ACGEvent 2026-12-17（Threads 12-16）轉載：京都動畫製作、《吹響吧！上低音號》系列完結作前篇，2027年1月7日香港上映；香港發行標示 @hkmovie6。m6 Threads 宣…",
+      "featured": false,
+      "verifiedAt": "2026-12-18",
+      "sample": false
+    },
+    {
       "id": "e589ba23bc7aca99",
       "title": "樂園追放 心之共鳴",
       "status": "即將開始",
@@ -659,6 +638,27 @@
       "notes": "2026-12-02 新建。新映 11/19 左右宣布前作《樂園追放》4K 修復版與續篇《心之共鳴》同於 2027-01-07 香港上映。此列只記 2014 年原作 4K。MCL 列優先場片長 104 分鐘。IP 欄無對應選項，未加新選項…",
       "featured": false,
       "verifiedAt": "2026-12-17",
+      "sample": false
+    },
+    {
+      "id": "b98ed13e6805c417",
+      "title": "遊戲王：次元的黑暗面（港澳復刻上映）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-07",
+      "endDate": "2027-01-07",
+      "timeNote": "2027-01-07（四）香港及澳門復刻上映；場次未公布。",
+      "place": "場次戲院未公布。發行：羚邦娛樂",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A0%B4%E6%AC%A1%E6%88%B2%E9%99%A2%E6%9C%AA%E5%85%AC%E5%B8%83%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E7%BE%9A%E9%82%A6%E5%A8%9B%E6%A8%82",
+      "price": "待定。指定戲院購票入場可獲香港獨家及日本直送限定特典（詳情待發行商及戲院公布）",
+      "ticketUrl": "",
+      "ticketNote": "",
+      "source": "https://acgevent.com/archives/41890",
+      "notes": "2026-12-18 新建。ACGEvent 2026-12-17：《遊戲王》漫畫連載 30 週年，羚邦娛樂將於 2027 年 1 月 7 日在香港及澳門復刻上映動畫電影《遊戲王：次元的黑暗面》（2016 年作品）。日語（中英文字幕），I…",
+      "featured": false,
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
@@ -1057,6 +1057,27 @@
       "notes": "2026-11-21 新建。wmoov details/74414（資料更新 11/20）標 2027/3/18 公映，片長 2 小時 9 分（129 分），級別待定，日語中文字幕；showtimes/74414 仍無場次。TYPE-MO…",
       "featured": false,
       "verifiedAt": "2026-11-21",
+      "sample": false
+    },
+    {
+      "id": "49660f46e04511e8",
+      "title": "紫月杏朱彩 Azusa Shizuki Fan Meeting 2027 in Hong Kong",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [],
+      "date": "2027-03-20",
+      "endDate": "2027-03-20",
+      "timeNote": "2027-03-20（六）午場 12:00 開場｜12:30 開演（預定）；夜場 17:30 開場｜18:00 開演（預定）。全座位制。",
+      "place": "P'Artiste@麥花臣場館（九龍旺角奶路臣街38號地庫）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=P'Artiste%40%E9%BA%A5%E8%8A%B1%E8%87%A3%E5%A0%B4%E9%A4%A8%EF%BC%88%E4%B9%9D%E9%BE%8D%E6%97%BA%E8%A7%92%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%9738%E8%99%9F%E5%9C%B0%E5%BA%AB%EF%BC%89",
+      "price": "VIP HK$880（To簽色紙親手遞交＋紀念票根）；GA HK$580（紀念票根）",
+      "ticketUrl": "",
+      "ticketNote": "2026-12-24（四）18:00 起於 art-mate、嗶哩嗶哩會員購開售；購票頁後續公佈",
+      "source": "https://x.com/EUPD_official/status/2133411875530416385",
+      "notes": "2026-12-18 新建。聯合主辦 Euphoric Production X（2026-12-17 12:00 HKT）公布紫月杏朱彩首次香港粉絲見面會，本人 X 同日亦有公佈。聯合主辦：Takumi、森羅萬象、EUPHORIC PR…",
+      "featured": false,
+      "verifiedAt": "2026-12-18",
       "sample": false
     },
     {
