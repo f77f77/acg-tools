@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -283,7 +283,7 @@
       "source": "https://amccinemas.com.hk/zh/電影/電影-名偵探光之美少女-不可思議庭園與2人的秘密-完美解決特典場/",
       "notes": "2026-12-10 新建（特典場另開獨立列）。amccinemas 有獨立片名《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場，列出 12/10–12/11 共 6 場。ACGEvent 2026-11-12（更新 1…",
       "featured": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
@@ -363,15 +363,15 @@
       "date": "2026-12-18",
       "endDate": "2026-12-20",
       "timeNote": "聖誕特典場 12/18–12/20。木棉花香港／英皇公布場次（X 轉載 2026-12-08 場次表）：12/18（五）英皇戲院Plus+ 大圍圍方 15:30、英皇戲院康城 15:40；12/19（六）英皇戲院 屯門新都商場 11:15、Festival Grand Cinema 14:00（另有澳門 Galaxy 12:30，不入表）；12/20（日）MCL 德福戲院 13:10。戲票 12/14（一）中午 12:00 起陸續開賣。入場送限量聖誕特典套裝（角色聖誕卡＋小櫻明信片一套 2 款）。MCL Instagram 只寫 12/19 及 12/20；HKMovie6 獨立片名頁標上映日期 2026-12-18，與場次表 12/18 起一致。\n2026-12-15 核實：已開賣。英皇場次（KinoHK）：12/18 大圍圍方 15:30、康城 15:40；12/19 屯門新都 11:15，均 $125。百老匯新增：12/19 PREMIERE ELEMENTS 10:00 $115（餘 6/58）；12/20 GALA 朗豪坊 11:50 $115（餘 130/202）。",
-      "place": "12/18 英皇戲院Plus+ 大圍圍方、英皇戲院康城；12/19 英皇屯門新都商場、MCL Festival Grand Cinema、百老匯 PREMIERE ELEMENTS 圓方；12/20 MCL 德福戲院、百老匯 GALA CINEMA 朗豪坊、百老匯 PREMIERE ELEMENTS 圓方（12/20 加場 10:00、12:20）。正片發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F18%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E5%BA%B7%E5%9F%8E%EF%BC%9B12%2F19%20%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%E3%80%81MCL%20Festival%20Grand%20Cinema%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%9B12%2F20%20MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%8812%2F20%20%E5%8A%A0%E5%A0%B4%2010%3A00%E3%80%8112%3A20%EF%BC%89%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
+      "place": "12/18 英皇戲院Plus+ 大圍圍方、英皇戲院康城；12/19 英皇屯門新都商場、MCL Festival Grand Cinema、百老匯 PREMIERE ELEMENTS 圓方；12/20 MCL 德福戲院、百老匯 GALA CINEMA 朗豪坊。正片發行：木棉花香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F18%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E5%BA%B7%E5%9F%8E%EF%BC%9B12%2F19%20%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%E3%80%81MCL%20Festival%20Grand%20Cinema%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%9B12%2F20%20MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
       "price": "英皇 $125；百老匯 $115。特典：限量聖誕特典套裝（角色聖誕卡＋小櫻明信片）",
       "ticketUrl": "https://www.cinema.com.hk/hk/movie/1697",
       "ticketNote": "預售 12/14 12:00 起，MCL",
       "source": "https://www.instagram.com/mcl_cinemas/p/DgrNJHkJcYz/",
       "notes": "2026-12-09 新建（特典場另開獨立列）。MCL Cinemas Instagram（約今日稍早）公布《劇場版 百變小櫻之再見MAGIC咭》限定「聖誕特典場」，12/19 及 12/20 舉行；入場即送限量聖誕特典套裝，一次過收藏角…",
       "featured": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
@@ -400,8 +400,8 @@
     {
       "id": "152945d3d87c85a0",
       "title": "久保田未夢 香港 Fan Meeting 2026",
-      "status": "進行中",
-      "notionStatus": "即將開始",
+      "status": "已完結",
+      "notionStatus": "進行中",
       "category": "見面會",
       "ips": [],
       "date": "2026-12-19",
@@ -415,7 +415,7 @@
       "source": "https://iris.dive2ent.com/news/detail.php?id=1136921",
       "notes": "2026-11-04 新建；i☆Ris 成員；主辦黑眼圈文化（@PandaE_C）／NonStop Hong Kong；票務詳情官方稱11月上旬公布。 2026-11-18 核實：主辦 @PandaE_C 11/17 公布票務，uutix…",
       "featured": false,
-      "verifiedAt": "2026-11-18",
+      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
@@ -505,7 +505,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1714",
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
@@ -972,6 +972,27 @@
       "sample": false
     },
     {
+      "id": "256fe7be9f74ba6c",
+      "title": "北谷洋 HIROSHI KITADANI ASIA TOUR 2027 “NAKAMA NO SHIRUSHI” IN HONG KONG",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "演唱會",
+      "ips": [],
+      "date": "2027-02-18",
+      "endDate": "2027-02-18",
+      "timeNote": "2027-02-18（四）20:00 開演",
+      "place": "PORTAL（九龍新蒲崗彩虹道 212 號 THE BURROW 1 樓）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=PORTAL%EF%BC%88%E4%B9%9D%E9%BE%8D%E6%96%B0%E8%92%B2%E5%B4%97%E5%BD%A9%E8%99%B9%E9%81%93%20212%20%E8%99%9F%20THE%20BURROW%201%20%E6%A8%93%EF%BC%89",
+      "price": "VIP HK$980／普通票 HK$680（全企位，不設劃位）；VIP 優先訂購連手續費 HK$1,020",
+      "ticketUrl": "",
+      "ticketNote": "VIP 優先訂購抽選 2026-12-17 至 12-19 23:59；公開發售 2026-12-28（一）12:00 於 KKTIX，首日每帳號限購 3 張。",
+      "source": "https://acgevent.com/archives/41928",
+      "notes": "2026-12-19 新建（昨日 ACGEvent 已報道，補建）。《ONE PIECE》初代片頭曲〈ウィーアー！〉等主題曲歌手、JAM Project 成員北谷洋（きただにひろし）首次個人亞洲巡演香港站。VIP 可優先入場、VIP 區觀…",
+      "featured": false,
+      "verifiedAt": "2026-12-19",
+      "sample": false
+    },
+    {
       "id": "353ad185d83d35ed",
       "title": "劇場版 藥師少女的獨語 亡妃的秘寶",
       "status": "即將開始",
@@ -1036,6 +1057,27 @@
       "notes": "2026-12-12 新建（看板漏列）。art-mate 節目頁：主辦 Takumi Production、森羅萬象、EUPHORIC PRODUCTION。結那為聲優、歌手，代表作《Love Live! Superstar!!》維恩·瑪…",
       "featured": false,
       "verifiedAt": "2026-12-12",
+      "sample": false
+    },
+    {
+      "id": "9f756813e558944d",
+      "title": "田中ちえ美 香港粉絲見面會（2027）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [],
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "timeNote": "2027-03-06（六）晝場 12:30 入場／13:00 開演；夜場 17:00 入場／17:30 開演",
+      "place": "將軍澳數據技術中心 Peta+Exa+Zette",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B0%87%E8%BB%8D%E6%BE%B3%E6%95%B8%E6%93%9A%E6%8A%80%E8%A1%93%E4%B8%AD%E5%BF%83%20Peta%2BExa%2BZette",
+      "price": "VIP HK$980（親手遞交 To簽明信片、見送會及印刷簽名特典明信片）／普通 HK$480（見送會及印刷簽名特典明信片）",
+      "ticketUrl": "",
+      "ticketNote": "暫定 2026-12-24（四）晝場 12:00、夜場 12:10 透過 UUTIX 及小電視（嗶哩嗶哩）售票，僅限會員購買；以售票平台公布為準。VIP 須於 2027-02-15 23:59 前提交 To簽登記。",
+      "source": "https://acgevent.com/archives/41953",
+      "notes": "2026-12-19 新建。ACGEvent 2026-12-18 報道：《Love Live! 虹咲學園學園偶像同好會》天王寺璃奈聲優田中ちえ美，2027-03-06（六）於將軍澳數據技術中心舉行香港粉絲見面會，分晝場及夜場；主辦公開兩…",
+      "featured": false,
+      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
