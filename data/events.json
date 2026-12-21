@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -268,7 +268,7 @@
     {
       "id": "62e2eecb04f7415b",
       "title": "特典場｜《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場",
-      "status": "進行中",
+      "status": "已完結",
       "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
@@ -356,7 +356,7 @@
     {
       "id": "62d49e731c2c5155",
       "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》聖誕特典場",
-      "status": "進行中",
+      "status": "已完結",
       "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
@@ -395,27 +395,6 @@
       "notes": "2026-12-17 補建。SUNRISEPOP 期間限定店，接替同場地 12/17 完結嘅 SUNRISEPOP《藥師少女的獨語》期間限定店。《世界計畫》首次香港官方線下聯乘，集合 Leo/need、MORE MORE JUMP!、Vi…",
       "featured": false,
       "verifiedAt": "2026-12-18",
-      "sample": false
-    },
-    {
-      "id": "152945d3d87c85a0",
-      "title": "久保田未夢 香港 Fan Meeting 2026",
-      "status": "已完結",
-      "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [],
-      "date": "2026-12-19",
-      "endDate": "2026-12-19",
-      "timeNote": "2026-12-19（六）；第1部 10:20入場／11:00開演；第2部 15:50入場／16:30開演",
-      "place": "尖沙咀 香港諾富特世紀酒店 Plaza Room",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B0%96%E6%B2%99%E5%92%80%20%E9%A6%99%E6%B8%AF%E8%AB%BE%E5%AF%8C%E7%89%B9%E4%B8%96%E7%B4%80%E9%85%92%E5%BA%97%20Plaza%20Room",
-      "price": "VIP HK$980（2shot 即影即有合照＋手寫簽名生寫＋紀念票根＋印簽明信片）／普通 HK$580（紀念票根＋印簽明信片＋見送會）；共通特典心形徽章；購兩場可視為全通另有限定全通特典。不設 Mini Live。",
-      "ticketUrl": "https://www.uutix.com/detail?pId=4058",
-      "ticketNote": "uutix 先到先得；第1部今日 12:00 HKT、第2部 12:10 HKT 開售；每個帳號每場最多 2 張",
-      "source": "https://iris.dive2ent.com/news/detail.php?id=1136921",
-      "notes": "2026-11-04 新建；i☆Ris 成員；主辦黑眼圈文化（@PandaE_C）／NonStop Hong Kong；票務詳情官方稱11月上旬公布。 2026-11-18 核實：主辦 @PandaE_C 11/17 公布票務，uutix…",
-      "featured": false,
-      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
@@ -506,6 +485,27 @@
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
       "verifiedAt": "2026-12-19",
+      "sample": false
+    },
+    {
+      "id": "82841edba8b9ed15",
+      "title": "賽馬娘 Pretty Derby 5th Anniversary animate Fair「ALL JAPAN STAGE」開催記念 Gratte @ animate cafe 香港",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "店內活動",
+      "ips": [],
+      "date": "2026-12-26",
+      "endDate": "2027-01-17",
+      "timeNote": "2026-12-26（六）～2027-01-17（日）",
+      "place": "animate cafe 香港（同期 animate 香港有 Fair）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20cafe%20%E9%A6%99%E6%B8%AF%EF%BC%88%E5%90%8C%E6%9C%9F%20animate%20%E9%A6%99%E6%B8%AF%E6%9C%89%20Fair%EF%BC%89",
+      "price": "免費入場（店內活動）；Gratte 印製飲品、糖霜曲奇（共 47 款），加購特典亞加力杯墊（共 47 款）",
+      "ticketUrl": "",
+      "ticketNote": "店內活動，無需門票",
+      "source": "https://x.com/animatecafe_HK/status/2133834656558801269",
+      "notes": "2026-12-20 新建。animate cafe 香港 2026-12-18 16:00 HKT 公布。同期 animate 香港 Fair：購買賽馬娘商品每滿 HK$50 隨機送特典明信片 1 張（共 5 款）。IP 欄無「賽馬娘」…",
+      "featured": false,
+      "verifiedAt": "2026-12-20",
       "sample": false
     },
     {
@@ -928,6 +928,27 @@
       "sample": false
     },
     {
+      "id": "9a0b33a1756eddab",
+      "title": "『晚安、明天見，親愛的真白。』4卷發售記念 Gratte @ animate cafe 香港",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "店內活動",
+      "ips": [],
+      "date": "2027-01-23",
+      "endDate": "2027-02-14",
+      "timeNote": "2027-01-23（六）～2027-02-14（日）",
+      "place": "animate cafe 香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20cafe%20%E9%A6%99%E6%B8%AF",
+      "price": "免費入場（店內活動）；Gratte 印製飲品、糖霜曲奇（共 10 款），加購特典亞加力杯墊（共 10 款）",
+      "ticketUrl": "",
+      "ticketNote": "店內活動，無需門票",
+      "source": "https://x.com/animatecafe_HK/status/2133804463227830663",
+      "notes": "2026-12-20 新建。animate cafe 香港 2026-12-18 14:00 HKT 公布『おやすみまたね ましろくん／晚安、明天見，親愛的真白。』4卷發售記念 Gratte，紀念商品同期登場。IP 欄無對應選項，未加新選…",
+      "featured": false,
+      "verifiedAt": "2026-12-20",
+      "sample": false
+    },
+    {
       "id": "670f4e808a77da1a",
       "title": "milet Asia Tour 2027 - Hong Kong",
       "status": "即將開始",
@@ -948,6 +969,30 @@
       "notes": "主辦 Clockenflap；留意 IG @clockenflap",
       "featured": false,
       "verifiedAt": "2026-09-30",
+      "sample": false
+    },
+    {
+      "id": "6ab7056767be0fa7",
+      "title": "小原莉子香港粉絲見面會（2027）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [
+        "BanG Dream!",
+        "RAISE A SUILEN"
+      ],
+      "date": "2027-01-30",
+      "endDate": "2027-01-30",
+      "timeNote": "2027-01-30（六）日場 11:30 入場／12:00 開演；夜場 16:30 入場／17:00 開演。日場、夜場須分別購票。",
+      "place": "旺角 P'Artiste",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20P'Artiste",
+      "price": "VIP HK$980（特典手渡會，預先簽名色紙上寫暱稱並親手遞交）／普通票 HK$480（送別會）；票價未包括稅項及手續費",
+      "ticketUrl": "",
+      "ticketNote": "2026-12-24（四）uutix 開售：日場 12:00、夜場 12:10（香港時間）",
+      "source": "https://x.com/MiraiStageHK/status/2134136723655606767",
+      "notes": "2026-12-20 新建。《BanG Dream!》朝日六花／RAISE A SUILEN 小原莉子首次香港個人粉絲見面會。主辦 MiraiStageHK 2026-12-19 12:00 HKT 公布：2027-01-30（六）旺角…",
+      "featured": false,
+      "verifiedAt": "2026-12-20",
       "sample": false
     },
     {
