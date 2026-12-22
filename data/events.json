@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -266,27 +266,6 @@
       "sample": false
     },
     {
-      "id": "62e2eecb04f7415b",
-      "title": "特典場｜《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場",
-      "status": "已完結",
-      "notionStatus": "進行中",
-      "category": "電影",
-      "ips": [],
-      "date": "2026-12-10",
-      "endDate": "2026-12-20",
-      "timeNote": "2026-12-10 核實（amccinemas 獨立片名「完美解決特典場」）：12/10（四）太古城 14:20 $100、元朗 YOHO 18:45 $100、apm 4DX 14:40 $170；12/11（五）太古城 14:25 $100、元朗 YOHO 18:50 $100、apm 4DX 14:40 $170。共 6 場、3 間戲院。\n2026-12-11 核實（amccinemas）：今日 12/11 太古城 14:25、YOHO 18:50、apm 4DX 14:40 仍列出；另新增 12/13（日）元朗 YOHO 18:30 $100、B+ cinema MOKO 19:00 $100。檔期延至 12/13，維持進行中。\n2026-12-12 核實（amccinemas）：獨立片名頁現列「共 7 場」：12/13 YOHO 18:30 $100、MOKO 19:00 $100；新增加場 12/14（一）apm 4DX 14:40 $170、YOHO 18:45 $100；12/15（二）apm 4DX 14:40 $150、YOHO 18:35 $85；12/16（三）apm 09:00 $60。結束日由 12/13 延至 12/16，維持進行中。百老匯官頁仍未找到此獨立片名。\n2026-12-15 核實：新增加場 12/18（五）MOViE MOViE Cityplaza 09:00 $60（amccinemas、百老匯官頁均列出）。結束日由 12/16 延至 12/18。\n2026-12-17 核實（amccinemas「共 3 場」）：12/18（五）MOViE MOViE Cityplaza 09:00 $60；新增加場 12/19（六）、12/20（日）B+ cinema apm 觀塘 09:00 $60。結束日延至 12/20。",
-      "place": "MOViE MOViE Cityplaza 太古城、MY CINEMA YOHO MALL 元朗、B+ cinema apm 觀塘 4DX、12/13 加場：MY CINEMA YOHO MALL、B+ cinema MOKO；12/14–12/16 加場：B+ cinema apm 4DX／apm、MY CINEMA YOHO MALL；12/18 加場：MOViE MOViE Cityplaza 太古城；12/19、12/20 加場：B+ cinema apm 觀塘。發行：新映影片",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%E3%80%81MY%20CINEMA%20YOHO%20MALL%20%E5%85%83%E6%9C%97%E3%80%81B%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%204DX%E3%80%8112%2F13%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMY%20CINEMA%20YOHO%20MALL%E3%80%81B%2B%20cinema%20MOKO%EF%BC%9B12%2F14%E2%80%9312%2F16%20%E5%8A%A0%E5%A0%B4%EF%BC%9AB%2B%20cinema%20apm%204DX%EF%BC%8Fapm%E3%80%81MY%20CINEMA%20YOHO%20MALL%EF%BC%9B12%2F18%20%E5%8A%A0%E5%A0%B4%EF%BC%9AMOViE%20MOViE%20Cityplaza%20%E5%A4%AA%E5%8F%A4%E5%9F%8E%EF%BC%9B12%2F19%E3%80%8112%2F20%20%E5%8A%A0%E5%A0%B4%EF%BC%9AB%2B%20cinema%20apm%20%E8%A7%80%E5%A1%98%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
-      "price": "HK$100（太古城、YOHO）；apm 4DX HK$170",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://amccinemas.com.hk/zh/電影/電影-名偵探光之美少女-不可思議庭園與2人的秘密-完美解決特典場/",
-      "notes": "2026-12-10 新建（特典場另開獨立列）。amccinemas 有獨立片名《電影 名偵探光之美少女！不可思議庭園與2人的秘密》完美解決特典場，列出 12/10–12/11 共 6 場。ACGEvent 2026-11-12（更新 1…",
-      "featured": false,
-      "verifiedAt": "2026-12-19",
-      "sample": false
-    },
-    {
       "id": "e4d811bae195f985",
       "title": "新田惠海 “Emoment” 香港生日見面會開催紀念 Gratte & anipuri @ animate cafe 香港",
       "status": "進行中",
@@ -354,27 +333,6 @@
       "sample": false
     },
     {
-      "id": "62d49e731c2c5155",
-      "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》聖誕特典場",
-      "status": "已完結",
-      "notionStatus": "進行中",
-      "category": "電影",
-      "ips": [],
-      "date": "2026-12-18",
-      "endDate": "2026-12-20",
-      "timeNote": "聖誕特典場 12/18–12/20。木棉花香港／英皇公布場次（X 轉載 2026-12-08 場次表）：12/18（五）英皇戲院Plus+ 大圍圍方 15:30、英皇戲院康城 15:40；12/19（六）英皇戲院 屯門新都商場 11:15、Festival Grand Cinema 14:00（另有澳門 Galaxy 12:30，不入表）；12/20（日）MCL 德福戲院 13:10。戲票 12/14（一）中午 12:00 起陸續開賣。入場送限量聖誕特典套裝（角色聖誕卡＋小櫻明信片一套 2 款）。MCL Instagram 只寫 12/19 及 12/20；HKMovie6 獨立片名頁標上映日期 2026-12-18，與場次表 12/18 起一致。\n2026-12-15 核實：已開賣。英皇場次（KinoHK）：12/18 大圍圍方 15:30、康城 15:40；12/19 屯門新都 11:15，均 $125。百老匯新增：12/19 PREMIERE ELEMENTS 10:00 $115（餘 6/58）；12/20 GALA 朗豪坊 11:50 $115（餘 130/202）。",
-      "place": "12/18 英皇戲院Plus+ 大圍圍方、英皇戲院康城；12/19 英皇屯門新都商場、MCL Festival Grand Cinema、百老匯 PREMIERE ELEMENTS 圓方；12/20 MCL 德福戲院、百老匯 GALA CINEMA 朗豪坊。正片發行：木棉花香港",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=12%2F18%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2Plus%2B%20%E5%A4%A7%E5%9C%8D%E5%9C%8D%E6%96%B9%E3%80%81%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%E5%BA%B7%E5%9F%8E%EF%BC%9B12%2F19%20%E8%8B%B1%E7%9A%87%E5%B1%AF%E9%96%80%E6%96%B0%E9%83%BD%E5%95%86%E5%A0%B4%E3%80%81MCL%20Festival%20Grand%20Cinema%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%9B12%2F20%20MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%82%E6%AD%A3%E7%89%87%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
-      "price": "英皇 $125；百老匯 $115。特典：限量聖誕特典套裝（角色聖誕卡＋小櫻明信片）",
-      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1697",
-      "ticketNote": "預售 12/14 12:00 起，MCL",
-      "source": "https://www.instagram.com/mcl_cinemas/p/DgrNJHkJcYz/",
-      "notes": "2026-12-09 新建（特典場另開獨立列）。MCL Cinemas Instagram（約今日稍早）公布《劇場版 百變小櫻之再見MAGIC咭》限定「聖誕特典場」，12/19 及 12/20 舉行；入場即送限量聖誕特典套裝，一次過收藏角…",
-      "featured": false,
-      "verifiedAt": "2026-12-19",
-      "sample": false
-    },
-    {
       "id": "4f789615094f79f4",
       "title": "SUNRISEPOP ×《世界計畫 繽紛舞台！ feat. 初音未來》期間限定店 @ C.T.A by GOK SIK",
       "status": "進行中",
@@ -398,10 +356,31 @@
       "sample": false
     },
     {
+      "id": "cf0dc335203a26c7",
+      "title": "《Fate/Grand Order》迦勒底補給站 × Gratte @ animate cafe 香港",
+      "status": "進行中",
+      "notionStatus": "進行中",
+      "category": "店內活動",
+      "ips": [],
+      "date": "2026-12-21",
+      "endDate": "2027-01-17",
+      "timeNote": "2026-12-21（一）～2027-01-17（日）",
+      "place": "animate cafe 香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20cafe%20%E9%A6%99%E6%B8%AF",
+      "price": "免費入場（店內活動）；14 位從者主題補給曲奇（糖霜曲奇）及 Gratte 印製飲品；凡購任一份餐飲可加購 1 個隨機從者亞加力杯墊",
+      "ticketUrl": "",
+      "ticketNote": "店內活動，無需門票",
+      "source": "https://x.com/animatecafe_HK/status/2130603379516932490",
+      "notes": "2026-12-21 新建。animate cafe 香港 2026-12-09 18:00 HKT 公布《FGO》繁中版【2026冬日祭－迦勒底補給站】聯乘 Gratte，2026-12-21～2027-01-17。2026-12-18…",
+      "featured": false,
+      "verifiedAt": "2026-12-21",
+      "sample": false
+    },
+    {
       "id": "38443a733f424f76",
       "title": "Hakui Koyori 1st Live \"Dream Spark\" Live Viewing in Cinemas（香港 英皇）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "LIVE VIEWING",
       "ips": [],
       "date": "2026-12-22",
@@ -415,7 +394,30 @@
       "source": "https://amccinemas.com.hk/zh/電影/hakui-koyori-1st-live-dream-spark-live-viewing-in-cinemas/",
       "notes": "2026-12-16 新建。hololive 所屬博衣こより首個個人演唱會「Dream Spark」（東京ガーデンシアター）官方戲院直播 Live Viewing in Cinemas：Live Viewing Entertainment…",
       "featured": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22",
+      "sample": false
+    },
+    {
+      "id": "d756f21207eb1d3f",
+      "title": "特典場｜《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場（日語版）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [
+        "CHIIKAWA"
+      ],
+      "date": "2026-12-24",
+      "endDate": "2026-12-27",
+      "timeNote": "百老匯「即將上映」列出獨立片名《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場 (日語版)，標 26-12-2026 上映（2026-12-14 更正，原記 29-12-2026）。場次、時間、票價及特典內容尚未列出。\n2026-12-15 核實：12/26（六）PREMIERE ELEMENTS 圓方 13:00、K11 ART HOUSE 19:50；12/27（日）PREMIERE ELEMENTS 圓方 13:00。均 $130、日語。\n2026-12-16 核實：新增 12/26（六）MCL K11 ART HOUSE 13:30 $130（剩餘約 24%）。\n2026-12-22 核實：新增 12/24（四）MCL K11 ART HOUSE 14:00 $130（剩餘約 60%）。",
+      "place": "MCL K11 ART HOUSE（12/24 14:00；12/26 13:30、19:50）；百老匯 PREMIERE ELEMENTS 圓方（12/26、12/27 13:00）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20K11%20ART%20HOUSE%EF%BC%8812%2F24%2014%3A00%EF%BC%9B12%2F26%2013%3A30%E3%80%8119%3A50%EF%BC%89%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%8812%2F26%E3%80%8112%2F27%2013%3A00%EF%BC%89",
+      "price": "$130",
+      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1714",
+      "ticketNote": "百老匯院線；已預售",
+      "source": "https://www.cinema.com.hk/hk/movie/1714",
+      "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
+      "featured": false,
+      "verifiedAt": "2026-12-22",
       "sample": false
     },
     {
@@ -462,29 +464,6 @@
       "notes": "2026-12-13 新建（特典場另開獨立列；補報漏報）。英皇戲院 IG／Hong Kong Movie（m6）IG 12/9 公布《劇場版 BanG Dream! It’s MyGO!!!!!》重映馬拉松特典場，英皇獨家，12/11 1…",
       "featured": false,
       "verifiedAt": "2026-12-16",
-      "sample": false
-    },
-    {
-      "id": "d756f21207eb1d3f",
-      "title": "特典場｜《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場（日語版）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
-      "category": "電影",
-      "ips": [
-        "CHIIKAWA"
-      ],
-      "date": "2026-12-26",
-      "endDate": "2026-12-27",
-      "timeNote": "百老匯「即將上映」列出獨立片名《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場 (日語版)，標 26-12-2026 上映（2026-12-14 更正，原記 29-12-2026）。場次、時間、票價及特典內容尚未列出。\n2026-12-15 核實：12/26（六）PREMIERE ELEMENTS 圓方 13:00、K11 ART HOUSE 19:50；12/27（日）PREMIERE ELEMENTS 圓方 13:00。均 $130、日語。\n2026-12-16 核實：新增 12/26（六）MCL K11 ART HOUSE 13:30 $130（剩餘約 24%）。",
-      "place": "百老匯 PREMIERE ELEMENTS 圓方（12/26、12/27 13:00）；MCL K11 ART HOUSE（12/26 13:30、19:50）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%8812%2F26%E3%80%8112%2F27%2013%3A00%EF%BC%89%EF%BC%9BMCL%20K11%20ART%20HOUSE%EF%BC%8812%2F26%2013%3A30%E3%80%8119%3A50%EF%BC%89",
-      "price": "$130",
-      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1714",
-      "ticketNote": "百老匯院線；已預售",
-      "source": "https://www.cinema.com.hk/hk/movie/1714",
-      "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
-      "featured": false,
-      "verifiedAt": "2026-12-19",
       "sample": false
     },
     {
@@ -552,6 +531,29 @@
       "notes": "2026-11-08 新建。主辦喜樂現場。內容含現場訪談、遊戲互動、Mini Live及TO簽。IP 欄用既有「Love Live!」選項（Aqours 松浦果南）。",
       "featured": false,
       "verifiedAt": "2026-11-08",
+      "sample": false
+    },
+    {
+      "id": "bbeb98a161f3213c",
+      "title": "特典場｜【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場（日語版）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [
+        "CHIIKAWA"
+      ],
+      "date": "2027-01-02",
+      "endDate": "2027-01-02",
+      "timeNote": "百老匯「即將上映」列表 2026-12-22 新見獨立片名，openingDate 2027-01-02。官頁暫無場次（shows 為空），未開售。",
+      "place": "百老匯院線（戲院、場次未公布）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E6%88%B2%E9%99%A2%E3%80%81%E5%A0%B4%E6%AC%A1%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89",
+      "price": "未公布",
+      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1731",
+      "ticketNote": "百老匯院線；場次及預售未公布",
+      "source": "https://www.cinema.com.hk/hk/movie/1731",
+      "notes": "2026-12-22 新建（特典場另開獨立列）。百老匯官頁 movie/1731 片名「【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 (日語版)」，屬性標「特典場」，日語、中英文字幕，I 級，片長 99…",
+      "featured": false,
+      "verifiedAt": "2026-12-22",
       "sample": false
     },
     {
@@ -796,6 +798,27 @@
       "sample": false
     },
     {
+      "id": "f12f851c192bb116",
+      "title": "《超時空輝耀姬！》1st Anniversary Pop-Up Event Hong Kong @ 朗豪坊",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "快閃店",
+      "ips": [],
+      "date": "2027-01-12",
+      "endDate": "2027-02-01",
+      "timeNote": "2027-01-12～02-01；Stage 1：1/12–1/22，Stage 2：1/23–2/1。每日 11:30–21:00",
+      "place": "旺角朗豪坊 12 樓",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%E6%9C%97%E8%B1%AA%E5%9D%8A%2012%20%E6%A8%93",
+      "price": "未公布入場安排",
+      "ticketUrl": "",
+      "ticketNote": "期間限定店；限定版預售／入場安排待官方後續公告",
+      "source": "https://x.com/neofilmshk/status/2134952018892427320",
+      "notes": "2026-12-22 新建。新映影片主辦《超時空輝耀姬！》首個官方一週年期間限定店，香港首度。新映 X 2026-12-21 18:00 HKT 公布：2027-01-12～02-01 分兩階段登陸旺角朗豪坊 12 樓，每日 11:30–…",
+      "featured": false,
+      "verifiedAt": "2026-12-22",
+      "sample": false
+    },
+    {
       "id": "c4879668a60d4fee",
       "title": "MYTH & ROID Tour 2026-2027 \"I know your fire\" in Hong Kong",
       "status": "即將開始",
@@ -816,6 +839,27 @@
       "notes": "MYTH & ROID（Re:ゼロ／OVERLORD／幼女戰記 主題曲）。2026-10-26 新建。",
       "featured": false,
       "verifiedAt": "2026-10-26",
+      "sample": false
+    },
+    {
+      "id": "a0d25b28869d9e26",
+      "title": "最終樂章 吹響吧！上低音號 後篇（香港上映）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-14",
+      "endDate": "2027-01-14",
+      "timeNote": "HK Movie6 上映日期 2027年1月14日；片長 127 分鐘；I 級",
+      "place": "香港戲院（場次待公布）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%E6%88%B2%E9%99%A2%EF%BC%88%E5%A0%B4%E6%AC%A1%E5%BE%85%E5%85%AC%E5%B8%83%EF%BC%89",
+      "price": "未公布",
+      "ticketUrl": "https://hkmovie6.com/movie/03fe5434-bfdb-4ab4-a41c-1c3b653911da",
+      "ticketNote": "場次及預售待戲院公布",
+      "source": "https://hkmovie6.com/movie/03fe5434-bfdb-4ab4-a41c-1c3b653911da",
+      "notes": "2026-12-22 新建。前篇看板備註寫「後篇據報同樣於 1 月內上映，未見確切日期」。HK Movie6 後篇頁今日列上映日期 2027年1月14日，發行商標示 識電影有限公司，京都動畫系列完結作後篇。前篇 2027-01-07 香港…",
+      "featured": false,
+      "verifiedAt": "2026-12-22",
       "sample": false
     },
     {
@@ -993,6 +1037,52 @@
       "notes": "2026-12-20 新建。《BanG Dream!》朝日六花／RAISE A SUILEN 小原莉子首次香港個人粉絲見面會。主辦 MiraiStageHK 2026-12-19 12:00 HKT 公布：2027-01-30（六）旺角…",
       "featured": false,
       "verifiedAt": "2026-12-20",
+      "sample": false
+    },
+    {
+      "id": "3787bc1f2a5874b7",
+      "title": "希水しお 香港粉絲見面會（2027）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [
+        "偶像大師閃耀色彩"
+      ],
+      "date": "2027-01-30",
+      "endDate": "2027-01-30",
+      "timeNote": "2027-01-30（六）；場次時間未公布",
+      "place": "牛頭角 Chamame Livehouse（茶豆）（觀塘道 368 號波頓科創中心 1 樓 A 室）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E9%A0%AD%E8%A7%92%20Chamame%20Livehouse%EF%BC%88%E8%8C%B6%E8%B1%86%EF%BC%89%EF%BC%88%E8%A7%80%E5%A1%98%E9%81%93%20368%20%E8%99%9F%E6%B3%A2%E9%A0%93%E7%A7%91%E5%89%B5%E4%B8%AD%E5%BF%83%201%20%E6%A8%93%20A%20%E5%AE%A4%EF%BC%89",
+      "price": "未公布",
+      "ticketUrl": "",
+      "ticketNote": "活動及票務詳情待公布",
+      "source": "https://acgevent.com/archives/41981",
+      "notes": "2026-12-21 新建。《偶像大師 閃耀色彩》三峰結華聲優希水しお香港粉絲見面會，主辦黑眼圈文化。ACGEvent 2026-12-20 報道，希水しお本人亦於 X 確認。昨日列為新見未入表，今日補建。",
+      "featured": false,
+      "verifiedAt": "2026-12-21",
+      "sample": false
+    },
+    {
+      "id": "793c87f56237ecca",
+      "title": "月音こな 香港粉絲見面會 2027 ～月貓遊戲時刻～",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [
+        "Love Live! 蓮之空"
+      ],
+      "date": "2027-01-30",
+      "endDate": "2027-01-30",
+      "timeNote": "2027-01-30（六）第一場 13:30 入場／14:00 開演；第二場 18:00 入場／18:30 開演",
+      "place": "PORTAL（新蒲崗彩虹道212號 The Burrow 1樓）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=PORTAL%EF%BC%88%E6%96%B0%E8%92%B2%E5%B4%97%E5%BD%A9%E8%99%B9%E9%81%93212%E8%99%9F%20The%20Burrow%201%E6%A8%93%EF%BC%89",
+      "price": "VIP HK$1,059（紀念票根＋特典海報＋To簽亞加力透卡手渡會）／普通票 HK$699（紀念票根＋特典海報）；每張另收 HK$10 手續費。同時出席兩場可於第二場憑兩張票根領特製福字",
+      "ticketUrl": "https://www.pineapplestudio.top/tickets/cmwd6jq44007z319ora7gc8cz",
+      "ticketNote": "大菠蘿Studio 官方售票頁；公開發售 2026-12-20 第一場 19:00、第二場 19:10 起，先到先得，每人每場限購 2 張。2026-12-22 售票頁顯示「售賣中」、可立即購買",
+      "source": "https://acgevent.com/archives/41996",
+      "notes": "2026-12-22 新建（補建漏報）。《Love Live! 蓮之空女學院學園偶像俱樂部》藤島慈聲優月音こな首次香港粉絲見面會「TSUKINE KONA HONGKONG FANMEETING 2027 ~月貓遊戲時刻~」，主辦大菠蘿S…",
+      "featured": false,
+      "verifiedAt": "2026-12-22",
       "sample": false
     },
     {
