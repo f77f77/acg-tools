@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -377,27 +377,6 @@
       "sample": false
     },
     {
-      "id": "38443a733f424f76",
-      "title": "Hakui Koyori 1st Live \"Dream Spark\" Live Viewing in Cinemas（香港 英皇）",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "LIVE VIEWING",
-      "ips": [],
-      "date": "2026-12-22",
-      "endDate": "2026-12-22",
-      "timeNote": "2026-12-22（二）17:15 HKT（東京現場公演 18:30 JST 直播）；約 150 分鐘。",
-      "place": "英皇戲院 銅鑼灣時代廣場（一院獨家）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%20%E9%8A%85%E9%91%BC%E7%81%A3%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4%EF%BC%88%E4%B8%80%E9%99%A2%E7%8D%A8%E5%AE%B6%EF%BC%89",
-      "price": "HK$360（預售中）",
-      "ticketUrl": "https://kinohk.com/movie/hakuikoyori1stlivedreamsparkliveviewingincinemas",
-      "ticketNote": "",
-      "source": "https://amccinemas.com.hk/zh/電影/hakui-koyori-1st-live-dream-spark-live-viewing-in-cinemas/",
-      "notes": "2026-12-16 新建。hololive 所屬博衣こより首個個人演唱會「Dream Spark」（東京ガーデンシアター）官方戲院直播 Live Viewing in Cinemas：Live Viewing Entertainment…",
-      "featured": false,
-      "verifiedAt": "2026-12-22",
-      "sample": false
-    },
-    {
       "id": "d756f21207eb1d3f",
       "title": "特典場｜《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場（日語版）",
       "status": "即將開始",
@@ -534,6 +513,29 @@
       "sample": false
     },
     {
+      "id": "dde5b89f80c54b63",
+      "title": "特典場｜【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場（粵語版）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [
+        "CHIIKAWA"
+      ],
+      "date": "2027-01-01",
+      "endDate": "2027-01-01",
+      "timeNote": "2027-01-01（五）17:00，MCL K11 ART HOUSE White Box/4院，$140，粵語。",
+      "place": "MCL K11 ART HOUSE（尖東站）White Box/4院",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20K11%20ART%20HOUSE%EF%BC%88%E5%B0%96%E6%9D%B1%E7%AB%99%EF%BC%89White%20Box%2F4%E9%99%A2",
+      "price": "$140",
+      "ticketUrl": "https://www.mclcinema.com/NowShowing.aspx",
+      "ticketNote": "MCL 現正發售",
+      "source": "https://www.mclcinema.com/NowShowing.aspx",
+      "notes": "2026-12-23 新建（特典場另開獨立列）。MCL 現正發售列表獨立片名「【 2027新一年 】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 粵語版」（MovieSet 15142），粵語、中英文字幕，I 級，片長…",
+      "featured": false,
+      "verifiedAt": "2026-12-23",
+      "sample": false
+    },
+    {
       "id": "bbeb98a161f3213c",
       "title": "特典場｜【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場（日語版）",
       "status": "即將開始",
@@ -542,18 +544,18 @@
       "ips": [
         "CHIIKAWA"
       ],
-      "date": "2027-01-02",
+      "date": "2027-01-01",
       "endDate": "2027-01-02",
-      "timeNote": "百老匯「即將上映」列表 2026-12-22 新見獨立片名，openingDate 2027-01-02。官頁暫無場次（shows 為空），未開售。",
-      "place": "百老匯院線（戲院、場次未公布）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E6%88%B2%E9%99%A2%E3%80%81%E5%A0%B4%E6%AC%A1%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89",
-      "price": "未公布",
+      "timeNote": "日語版：2027-01-01（五）MCL K11 ART HOUSE 16:30 $140；2027-01-02（六）百老匯 GALA CINEMA 朗豪坊 12:30、PREMIERE ELEMENTS 圓方 15:20，均 $140。",
+      "place": "MCL K11 ART HOUSE（2027-01-01 16:30）；百老匯 GALA CINEMA 朗豪坊（2027-01-02 12:30）、PREMIERE ELEMENTS 圓方（2027-01-02 15:20）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20K11%20ART%20HOUSE%EF%BC%882027-01-01%2016%3A30%EF%BC%89%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%EF%BC%882027-01-02%2012%3A30%EF%BC%89%E3%80%81PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%882027-01-02%2015%3A20%EF%BC%89",
+      "price": "$140",
       "ticketUrl": "https://www.cinema.com.hk/hk/movie/1731",
-      "ticketNote": "百老匯院線；場次及預售未公布",
+      "ticketNote": "百老匯及 MCL 已開售",
       "source": "https://www.cinema.com.hk/hk/movie/1731",
       "notes": "2026-12-22 新建（特典場另開獨立列）。百老匯官頁 movie/1731 片名「【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 (日語版)」，屬性標「特典場」，日語、中英文字幕，I 級，片長 99…",
       "featured": false,
-      "verifiedAt": "2026-12-22",
+      "verifiedAt": "2026-12-23",
       "sample": false
     },
     {
@@ -577,6 +579,48 @@
       "notes": "2026-11-18 補建漏報（官方 10 月下旬宣布、ACGEvent 11/6 報抽選已開；抽選／付款期已過）。主辦 EUPHORIC PRODUCTION HK／Neon Lit Music，特別協力 Bushiroad Music…",
       "featured": false,
       "verifiedAt": "2026-11-18",
+      "sample": false
+    },
+    {
+      "id": "7f7106f71a7fa388",
+      "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》小櫻海報特典場",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-03",
+      "endDate": "2027-01-03",
+      "timeNote": "百老匯即將上映獨立片名，openingDate 2027-01-03。官頁暫無場次（shows 為空），未開售。",
+      "place": "百老匯院線（戲院、場次未公布）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E6%88%B2%E9%99%A2%E3%80%81%E5%A0%B4%E6%AC%A1%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89",
+      "price": "未公布",
+      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1729",
+      "ticketNote": "百老匯院線；場次及預售未公布",
+      "source": "https://www.cinema.com.hk/hk/movie/1729",
+      "notes": "2026-12-23 新建（特典場另開獨立列）。百老匯官頁 movie/1729 片名「劇場版 百變小櫻之再見MAGIC咭 小櫻海報特典場」，屬性標「特典場」，粵語、中英文字幕，I 級，片長 93 分鐘，上映日 2027-01-03。頁面…",
+      "featured": false,
+      "verifiedAt": "2026-12-23",
+      "sample": false
+    },
+    {
+      "id": "6ad9f55e41e112a7",
+      "title": "藍色恐懼（4K數碼修復版）(bcSunday) 香港上映",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-03",
+      "endDate": "2027-01-20",
+      "timeNote": "2027-01-03（日）電影中心 21:30 3院 $100；2027-01-11（一）PALACE ifc 19:35 1院 $100；2027-01-20（三）PREMIERE ELEMENTS THX 19:30 $100。日語，中英文字幕。",
+      "place": "百老匯 電影中心（2027-01-03）；PALACE ifc（2027-01-11）；PREMIERE ELEMENTS THX（2027-01-20）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%20%E9%9B%BB%E5%BD%B1%E4%B8%AD%E5%BF%83%EF%BC%882027-01-03%EF%BC%89%EF%BC%9BPALACE%20ifc%EF%BC%882027-01-11%EF%BC%89%EF%BC%9BPREMIERE%20ELEMENTS%20THX%EF%BC%882027-01-20%EF%BC%89",
+      "price": "$100",
+      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1733",
+      "ticketNote": "百老匯院線預售中",
+      "source": "https://www.cinema.com.hk/hk/movie/1733",
+      "notes": "2026-12-23 新建。百老匯即將上映列出「藍色恐懼（4K數碼修復版） (bcSunday)」，今敏動畫電影 4K 修復，日語、中英文字幕，82 分鐘，openingDate 2027-01-03。頁面建立 2026-12-21 13…",
+      "featured": false,
+      "verifiedAt": "2026-12-23",
       "sample": false
     },
     {
