@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -379,8 +379,8 @@
     {
       "id": "d756f21207eb1d3f",
       "title": "特典場｜《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場（日語版）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [
         "CHIIKAWA"
@@ -396,7 +396,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1714",
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
-      "verifiedAt": "2026-12-22",
+      "verifiedAt": "2026-12-24",
       "sample": false
     },
     {
@@ -578,7 +578,7 @@
       "source": "https://bang-dream.com/events/mygo_9th_hongkong/",
       "notes": "2026-11-18 補建漏報（官方 10 月下旬宣布、ACGEvent 11/6 報抽選已開；抽選／付款期已過）。主辦 EUPHORIC PRODUCTION HK／Neon Lit Music，特別協力 Bushiroad Music…",
       "featured": false,
-      "verifiedAt": "2026-11-18",
+      "verifiedAt": "2026-12-24",
       "sample": false
     },
     {
@@ -1312,16 +1312,16 @@
       ],
       "date": "2027-04-10",
       "endDate": "2027-04-10",
-      "timeNote": "時間未公布",
-      "place": "未公布",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AA%E5%85%AC%E5%B8%83",
-      "price": "未公布",
+      "timeNote": "2027-04-10（六）午場 12:30 入場／13:00 開演；夜場 17:00 入場／17:30 開演",
+      "place": "香港荃灣帝盛酒店・荃福樓宴會廳",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%E8%8D%83%E7%81%A3%E5%B8%9D%E7%9B%9B%E9%85%92%E5%BA%97%E3%83%BB%E8%8D%83%E7%A6%8F%E6%A8%93%E5%AE%B4%E6%9C%83%E5%BB%B3",
+      "price": "VIP HK$980（To簽生寫手渡會）／普通票 HK$380",
       "ticketUrl": "",
-      "ticketNote": "各地詳情將於日後公布",
-      "source": "https://acgevent.com/archives/40353",
-      "notes": "2026-11-08 新建。聲優於 YouTube 直播公布海外粉絲見面會：2027-03-13 台北、2027-04-10 香港。場地／票務未公布。另有 2027-06-05 亞巡『evila』香港站分列。",
+      "ticketNote": "2026-12-26（六）UUTIX 及 bilibili 會員購公開發售：午場 12:00、夜場 12:10（香港時間）",
+      "source": "https://acgevent.com/archives/42039",
+      "notes": "2026-11-08 新建。聲優於 YouTube 直播公布海外粉絲見面會：2027-03-13 台北、2027-04-10 香港。場地／票務未公布。另有 2027-06-05 亞巡『evila』香港站分列。 2026-12-24 核實（…",
       "featured": false,
-      "verifiedAt": "2026-11-08",
+      "verifiedAt": "2026-12-24",
       "sample": false
     },
     {
