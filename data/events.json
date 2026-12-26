@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -396,7 +396,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1714",
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
-      "verifiedAt": "2026-12-24",
+      "verifiedAt": "2026-12-26",
       "sample": false
     },
     {
@@ -448,8 +448,8 @@
     {
       "id": "82841edba8b9ed15",
       "title": "賽馬娘 Pretty Derby 5th Anniversary animate Fair「ALL JAPAN STAGE」開催記念 Gratte @ animate cafe 香港",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "店內活動",
       "ips": [],
       "date": "2026-12-26",
@@ -463,7 +463,7 @@
       "source": "https://x.com/animatecafe_HK/status/2133834656558801269",
       "notes": "2026-12-20 新建。animate cafe 香港 2026-12-18 16:00 HKT 公布。同期 animate 香港 Fair：購買賽馬娘商品每滿 HK$50 隨機送特典明信片 1 張（共 5 款）。IP 欄無「賽馬娘」…",
       "featured": false,
-      "verifiedAt": "2026-12-20",
+      "verifiedAt": "2026-12-26",
       "sample": false
     },
     {
@@ -683,7 +683,7 @@
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-11-21 新建。wmoov details/74418（資料更新 11/20）標 2027/1/7 公映，片長／級別待定，日語中文字幕；showtimes/74418 仍無場次。2014 年《樂園追放》完全新作續篇，水島精二執…",
       "featured": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-26",
       "sample": false
     },
     {
@@ -1009,6 +1009,48 @@
       "notes": "2026-12-22 新建。前篇看板備註寫「後篇據報同樣於 1 月內上映，未見確切日期」。HK Movie6 後篇頁今日列上映日期 2027年1月14日，發行商標示 識電影有限公司，京都動畫系列完結作後篇。前篇 2027-01-07 香港…",
       "featured": false,
       "verifiedAt": "2026-12-22",
+      "sample": false
+    },
+    {
+      "id": "c747e1ed09c6873e",
+      "title": "特典場｜《凡人修仙傳：溫天仁篇》Ani-Mi 香港放映會",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "timeNote": "2027-01-16（六）晚場；MCL 公告內文 19:40、海報 19:20，時間待確認。國語配音、繁體中文字幕。特典套票 2026-12-29（二）12:00 開售。",
+      "place": "啟德 MCL AIRSIDE 戲院 5 樓",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%95%9F%E5%BE%B7%20MCL%20AIRSIDE%20%E6%88%B2%E9%99%A2%205%20%E6%A8%93",
+      "price": "特典套票 HK$150（網上／App 另收 HK$10 手續費）。每張送韓立亞克力工牌一張，兩款隨機。",
+      "ticketUrl": "",
+      "ticketNote": "12/29 12:00 票房、MCL 網站及 App 開售。不設優惠，不可用換票證。",
+      "source": "https://anihk.com/news/ani-mi-hong-kong-link-click-mortal-journey-screenings",
+      "notes": "2026-12-26 補建。ANIHK 2026-12-24 報道：Ani-Mi × MCL 於 2027-01-16 晚上在啟德 MCL AIRSIDE 放映。12/24 已公布，12/25 日更未入表，今日補建獨立列。中國動畫作品，屬…",
+      "featured": false,
+      "verifiedAt": "2026-12-26",
+      "sample": false
+    },
+    {
+      "id": "ca8666e1169b07a3",
+      "title": "特典場｜《時光代理人 第三季 Part One 總集篇》Ani-Mi 香港放映會",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "timeNote": "2027-01-16（六）13:45、16:20 兩場；國語配音、繁體中文字幕。特典套票 2026-12-29（二）12:00 開售。",
+      "place": "啟德 MCL AIRSIDE 戲院 5 樓",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%95%9F%E5%BE%B7%20MCL%20AIRSIDE%20%E6%88%B2%E9%99%A2%205%20%E6%A8%93",
+      "price": "特典套票 HK$350（網上／App 另收 HK$10 手續費）。每張送打卡棒、單插立牌、雙閃徽章、軟碟造型亞克力各一件，款式隨機。",
+      "ticketUrl": "",
+      "ticketNote": "12/29 12:00 票房、MCL 網站及 App 開售。不設優惠，不可用換票證。",
+      "source": "https://anihk.com/news/ani-mi-hong-kong-link-click-mortal-journey-screenings",
+      "notes": "2026-12-26 補建。ANIHK 2026-12-24 報道：Ani-Mi × MCL 於 2027-01-16 在啟德 MCL AIRSIDE 舉行放映會。12/24 已公布，12/25 日更未入表，今日補建獨立列。中國動畫作品，…",
+      "featured": false,
+      "verifiedAt": "2026-12-26",
       "sample": false
     },
     {
@@ -1383,6 +1425,29 @@
       "notes": "2026-12-19 新建。ACGEvent 2026-12-18 報道：《Love Live! 虹咲學園學園偶像同好會》天王寺璃奈聲優田中ちえ美，2027-03-06（六）於將軍澳數據技術中心舉行香港粉絲見面會，分晝場及夜場；主辦公開兩…",
       "featured": false,
       "verifiedAt": "2026-12-19",
+      "sample": false
+    },
+    {
+      "id": "706da7d335225a03",
+      "title": "野中心菜2027香港粉絲見面會",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "見面會",
+      "ips": [
+        "Love Live! 蓮之空"
+      ],
+      "date": "2027-03-13",
+      "endDate": "2027-03-13",
+      "timeNote": "2027-03-13（六）；場次時間未公布",
+      "place": "荃灣帝盛酒店宴會廳",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8D%83%E7%81%A3%E5%B8%9D%E7%9B%9B%E9%85%92%E5%BA%97%E5%AE%B4%E6%9C%83%E5%BB%B3",
+      "price": "未公布",
+      "ticketUrl": "",
+      "ticketNote": "正式海報、活動安排及票務詳情稍後公布",
+      "source": "https://acgevent.com/archives/41995",
+      "notes": "2026-12-26 新建。ACGEvent 2026-12-25 報道：《LoveLive! 蓮之空女學院學園偶像俱樂部》村野沙耶香聲優野中ここな（野中心菜），將於 2027-03-13（六）在荃灣帝盛酒店宴會廳舉行個人香港粉絲見面會，…",
+      "featured": false,
+      "verifiedAt": "2026-12-26",
       "sample": false
     },
     {
