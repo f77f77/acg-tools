@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -396,30 +396,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1714",
       "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
       "featured": false,
-      "verifiedAt": "2026-12-26",
-      "sample": false
-    },
-    {
-      "id": "a210162d74b173f6",
-      "title": "Rainbow Gala 34（同人誌即賣會）",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "展會",
-      "ips": [
-        "多 IP"
-      ],
-      "date": "2026-12-25",
-      "endDate": "2026-12-26",
-      "timeNote": "2026-12-25～12-26　12:00–19:00（最後入場 18:30）。超過 1,100 個參展單位、20 條同人主題街。VIP／握手券 11/21 起發售，標準門票 11/28 起預售。",
-      "place": "亞洲國際博覽館 Hall 3–8（同人主會場 Hall 6&8；排隊區 Hall 3）；Cosplay 攝影區 Hall 2",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%9E%E6%B4%B2%E5%9C%8B%E9%9A%9B%E5%8D%9A%E8%A6%BD%E9%A4%A8%20Hall%203%E2%80%938%EF%BC%88%E5%90%8C%E4%BA%BA%E4%B8%BB%E6%9C%83%E5%A0%B4%20Hall%206%268%EF%BC%9B%E6%8E%92%E9%9A%8A%E5%8D%80%20Hall%203%EF%BC%89%EF%BC%9BCosplay%20%E6%94%9D%E5%BD%B1%E5%8D%80%20Hall%202",
-      "price": "標準門票 HK$85（預售）／HK$90（現場）；VIP 優先入場 HK$170；全日舞台優先觀賞區＋嘉賓握手券 HK$250（須另購入場門票）",
-      "ticketUrl": "https://www.art-mate.net/",
-      "ticketNote": "獨家售票平台 art-mate；11/21 起 VIP／握手券，11/28 起標準門票預售",
-      "source": "https://www.rainbow-gala.com/34/main.html",
-      "notes": "2026-11-29 補建。此屆原曾入表，其後於 11/26 因「封存日 10/29 滿 28 日」被刪，屬提前封存後誤刪，現按官方頁面重建。官方：https://www.rainbow-gala.com/34/main.html ；亞博…",
-      "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27",
       "sample": false
     },
     {
@@ -469,15 +446,15 @@
     {
       "id": "411ab7b9e8546617",
       "title": "Project SEKAI COLORFUL LIVE 6th - Crossing - 現場直播＜神戶公演＞（香港 MCL）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "LIVE VIEWING",
       "ips": [
         "Project Sekai"
       ],
       "date": "2026-12-27",
       "endDate": "2026-12-27",
-      "timeNote": "2026-12-27（日）神戶公演現場直播。日間場：入場 10:45／直播 11:00；夜間場：入場 16:45／直播 17:00。日語、無字幕。2026-12-08 核實（MCL 官網）：日間場 德福 剩約 4%、MOVIE TOWN 剩約 44%、K11 剩約 41%；夜間場 德福 剩約 2%、MOVIE TOWN 剩約 31%、K11 剩約 28%。",
+      "timeNote": "2026-12-27（日）神戶公演現場直播。日間場：入場 10:45／直播 11:00；夜間場：入場 16:45／直播 17:00。日語、無字幕。2026-12-08 核實（MCL 官網）：日間場 德福 剩約 4%、MOVIE TOWN 剩約 44%、K11 剩約 41%；夜間場 德福 剩約 2%、MOVIE TOWN 剩約 31%、K11 剩約 28%。\n2026-12-27 核實（KinoHK）：日間德福少量；夜間德福滿座。其餘場次未標滿座。",
       "place": "MCL 德福戲院、MOVIE TOWN、K11 Art House",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81MOVIE%20TOWN%E3%80%81K11%20Art%20House",
       "price": "$280。入場觀眾可獲日本直送特典紀念票一份（日間／夜間場同款，僅限直播當日憑票換領）",
@@ -486,14 +463,14 @@
       "source": "https://acgevent.com/archives/40585",
       "notes": "2026-12-08 新建（補建漏報）。ACGEvent 11/16（更新 11/27）：香港 MCL 公布 Project SEKAI COLORFUL LIVE 6th – Crossing 神戶公演（12/27）及橫濱公演（2027…",
       "featured": false,
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-27",
       "sample": false
     },
     {
       "id": "370e518fd8d94fcc",
       "title": "諏訪ななか Fan Meeting in HongKong 2026",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "見面會",
       "ips": [
         "Love Live!"
@@ -507,9 +484,9 @@
       "ticketUrl": "",
       "ticketNote": "uutix／bilibili會員購；11/6 午場 12:00、晚場 12:30 起售。VIP 購票須填 TO簽暱稱，付款後不能修改。",
       "source": "https://acgevent.com/archives/40365",
-      "notes": "2026-11-08 新建。主辦喜樂現場。內容含現場訪談、遊戲互動、Mini Live及TO簽。IP 欄用既有「Love Live!」選項（Aqours 松浦果南）。",
+      "notes": "2026-11-08 新建。主辦喜樂現場。內容含現場訪談、遊戲互動、Mini Live及TO簽。IP 欄用既有「Love Live!」選項（Aqours 松浦果南）。 2026-12-27 核實：今日舉行（逸東酒店 2樓 Maggie［玉…",
       "featured": false,
-      "verifiedAt": "2026-11-08",
+      "verifiedAt": "2026-12-27",
       "sample": false
     },
     {
