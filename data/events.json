@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -266,29 +266,6 @@
       "sample": false
     },
     {
-      "id": "e4d811bae195f985",
-      "title": "新田惠海 “Emoment” 香港生日見面會開催紀念 Gratte & anipuri @ animate cafe 香港",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "店內活動",
-      "ips": [
-        "Love Live!"
-      ],
-      "date": "2026-12-10",
-      "endDate": "2026-12-27",
-      "timeNote": "2026-12-10～2026-12-27。門市時間以 animate 香港為準。",
-      "place": "animate cafe 香港（Gratte）／animate 香港（anipuri）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20cafe%20%E9%A6%99%E6%B8%AF%EF%BC%88Gratte%EF%BC%89%EF%BC%8Fanimate%20%E9%A6%99%E6%B8%AF%EF%BC%88anipuri%EF%BC%89",
-      "price": "免費入場（店內活動）；Gratte 特典紙杯墊（Q版款式由新田惠海親自設計），另有 anipuri 聯乘。",
-      "ticketUrl": "",
-      "ticketNote": "店內活動，無需門票",
-      "source": "https://x.com/nittaemi85/status/2130234076103881053",
-      "notes": "2026-12-13 補建。animate cafe 香港公布香港限定企劃「新田惠海 “Emoment” 香港生日見面會」開催紀念 Gratte 特典紙杯墊，期間 12/10（四）～12/27（日）；主辦 FULL FUN 滿分娛樂 Th…",
-      "featured": false,
-      "verifiedAt": "2026-12-13",
-      "sample": false
-    },
-    {
       "id": "3d88992b2b319baf",
       "title": "MegaHouse X'mas Festival @ 東港城",
       "status": "進行中",
@@ -377,29 +354,6 @@
       "sample": false
     },
     {
-      "id": "d756f21207eb1d3f",
-      "title": "特典場｜《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場（日語版）",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "電影",
-      "ips": [
-        "CHIIKAWA"
-      ],
-      "date": "2026-12-24",
-      "endDate": "2026-12-27",
-      "timeNote": "百老匯「即將上映」列出獨立片名《劇場版 CHIIKAWA 人魚島的秘密》【聖誕限定】特典場 (日語版)，標 26-12-2026 上映（2026-12-14 更正，原記 29-12-2026）。場次、時間、票價及特典內容尚未列出。\n2026-12-15 核實：12/26（六）PREMIERE ELEMENTS 圓方 13:00、K11 ART HOUSE 19:50；12/27（日）PREMIERE ELEMENTS 圓方 13:00。均 $130、日語。\n2026-12-16 核實：新增 12/26（六）MCL K11 ART HOUSE 13:30 $130（剩餘約 24%）。\n2026-12-22 核實：新增 12/24（四）MCL K11 ART HOUSE 14:00 $130（剩餘約 60%）。",
-      "place": "MCL K11 ART HOUSE（12/24 14:00；12/26 13:30、19:50）；百老匯 PREMIERE ELEMENTS 圓方（12/26、12/27 13:00）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20K11%20ART%20HOUSE%EF%BC%8812%2F24%2014%3A00%EF%BC%9B12%2F26%2013%3A30%E3%80%8119%3A50%EF%BC%89%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%8812%2F26%E3%80%8112%2F27%2013%3A00%EF%BC%89",
-      "price": "$130",
-      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1714",
-      "ticketNote": "百老匯院線；已預售",
-      "source": "https://www.cinema.com.hk/hk/movie/1714",
-      "notes": "2026-12-12 新建（特典場另開獨立列）。百老匯官頁 movie/1714 及即將上映列表已有此獨立片名，日期 29-12-2026；官頁暫無場次。正片《劇場版 CHIIKAWA 人魚島的秘密》香港 2026-08-06 上映，已於…",
-      "featured": false,
-      "verifiedAt": "2026-12-27",
-      "sample": false
-    },
-    {
       "id": "1dcccfca78969d68",
       "title": "特典場｜劇場版 BanG Dream! It's MyGO!!!!! 重映馬拉松特典場",
       "status": "進行中",
@@ -444,49 +398,26 @@
       "sample": false
     },
     {
-      "id": "411ab7b9e8546617",
-      "title": "Project SEKAI COLORFUL LIVE 6th - Crossing - 現場直播＜神戶公演＞（香港 MCL）",
+      "id": "5f2b10b9a9b8ca90",
+      "title": "BanG Dream! Ave Mujica prima aurora × Gratte @ animate cafe 香港",
       "status": "進行中",
       "notionStatus": "進行中",
-      "category": "LIVE VIEWING",
+      "category": "店內活動",
       "ips": [
-        "Project Sekai"
+        "BanG Dream! Ave Mujica"
       ],
-      "date": "2026-12-27",
-      "endDate": "2026-12-27",
-      "timeNote": "2026-12-27（日）神戶公演現場直播。日間場：入場 10:45／直播 11:00；夜間場：入場 16:45／直播 17:00。日語、無字幕。2026-12-08 核實（MCL 官網）：日間場 德福 剩約 4%、MOVIE TOWN 剩約 44%、K11 剩約 41%；夜間場 德福 剩約 2%、MOVIE TOWN 剩約 31%、K11 剩約 28%。\n2026-12-27 核實（KinoHK）：日間德福少量；夜間德福滿座。其餘場次未標滿座。",
-      "place": "MCL 德福戲院、MOVIE TOWN、K11 Art House",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E5%BE%B7%E7%A6%8F%E6%88%B2%E9%99%A2%E3%80%81MOVIE%20TOWN%E3%80%81K11%20Art%20House",
-      "price": "$280。入場觀眾可獲日本直送特典紀念票一份（日間／夜間場同款，僅限直播當日憑票換領）",
+      "date": "2026-12-26",
+      "endDate": "2027-01-24",
+      "timeNote": "2026-12-26（六）～2027-01-24（日）",
+      "place": "animate cafe 香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20cafe%20%E9%A6%99%E6%B8%AF",
+      "price": "免費入場（店內活動）；Gratte 印製飲品・糖霜曲奇共 10 款；可加購特典亞加力杯墊（共 10 款）；相關消費每滿 HK$50 隨機送特典插畫卡 1 張（共 5 款）",
       "ticketUrl": "",
-      "ticketNote": "神戶公演戲票 11/30 13:00 率先預售（ACGEvent）。MCL 另公布 2027-02-28（日）橫濱公演直播。",
-      "source": "https://acgevent.com/archives/40585",
-      "notes": "2026-12-08 新建（補建漏報）。ACGEvent 11/16（更新 11/27）：香港 MCL 公布 Project SEKAI COLORFUL LIVE 6th – Crossing 神戶公演（12/27）及橫濱公演（2027…",
+      "ticketNote": "店內活動，無需門票",
+      "source": "https://x.com/animatecafe_HK/status/2135631502096708034",
+      "notes": "2026-12-28 補建。animate cafe 香港 2026-12-23 15:00 HKT 公布，ACGEvent Threads 亦有報道。",
       "featured": false,
-      "verifiedAt": "2026-12-27",
-      "sample": false
-    },
-    {
-      "id": "370e518fd8d94fcc",
-      "title": "諏訪ななか Fan Meeting in HongKong 2026",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "見面會",
-      "ips": [
-        "Love Live!"
-      ],
-      "date": "2026-12-27",
-      "endDate": "2026-12-27",
-      "timeNote": "午場 12:00入場／12:30開演；晚場 17:30入場／18:00開演",
-      "place": "香港逸東酒店 2樓 Maggie［玉］",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%E9%80%B8%E6%9D%B1%E9%85%92%E5%BA%97%202%E6%A8%93%20Maggie%EF%BC%BB%E7%8E%89%EF%BC%BD",
-      "price": "VIP HK$980（手渡TO簽色紙＋30秒談話會）／普通票 HK$580（見送會）",
-      "ticketUrl": "",
-      "ticketNote": "uutix／bilibili會員購；11/6 午場 12:00、晚場 12:30 起售。VIP 購票須填 TO簽暱稱，付款後不能修改。",
-      "source": "https://acgevent.com/archives/40365",
-      "notes": "2026-11-08 新建。主辦喜樂現場。內容含現場訪談、遊戲互動、Mini Live及TO簽。IP 欄用既有「Love Live!」選項（Aqours 松浦果南）。 2026-12-27 核實：今日舉行（逸東酒店 2樓 Maggie［玉…",
-      "featured": false,
-      "verifiedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -503,13 +434,13 @@
       "timeNote": "日語版：2027-01-01（五）The Sky 奧海城 13:50、MCL K11 ART HOUSE 16:30；2027-01-02（六）百老匯 GALA CINEMA 朗豪坊 12:30、PREMIERE ELEMENTS 圓方 15:20；2027-01-03（日）MCL AIRSIDE 17:20。均 $140。",
       "place": "The Sky 奧海城（2027-01-01 13:50）；MCL K11 ART HOUSE（2027-01-01 16:30）；百老匯 GALA CINEMA 朗豪坊（2027-01-02 12:30）、PREMIERE ELEMENTS 圓方（2027-01-02 15:20）；MCL AIRSIDE 啟德（2027-01-03 17:20）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Sky%20%E5%A5%A7%E6%B5%B7%E5%9F%8E%EF%BC%882027-01-01%2013%3A50%EF%BC%89%EF%BC%9BMCL%20K11%20ART%20HOUSE%EF%BC%882027-01-01%2016%3A30%EF%BC%89%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%EF%BC%882027-01-02%2012%3A30%EF%BC%89%E3%80%81PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%882027-01-02%2015%3A20%EF%BC%89%EF%BC%9BMCL%20AIRSIDE%20%E5%95%9F%E5%BE%B7%EF%BC%882027-01-03%2017%3A20%EF%BC%89",
-      "price": "$140",
+      "price": "$140；入場送宿營必備輕便飛行棋、星空夜光 A3 海報、紙帽（3 款隨機）、應援大聲公各一份",
       "ticketUrl": "https://www.cinema.com.hk/hk/movie/1731",
-      "ticketNote": "百老匯及 MCL 已開售",
+      "ticketNote": "百老匯、MCL、星達已開售。映後 Hi-Bye 見面，每場選出十組觀眾與角色合照。",
       "source": "https://www.cinema.com.hk/hk/movie/1731",
       "notes": "2026-12-22 新建（特典場另開獨立列）。百老匯官頁 movie/1731 片名「【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 (日語版)」，屬性標「特典場」，日語、中英文字幕，I 級，片長 99…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -526,13 +457,13 @@
       "timeNote": "粵語版：2027-01-01（五）17:00 MCL K11 ART HOUSE White Box/4院 $140；2027-01-03（日）The Sky 奧海城 13:45、MCL AIRSIDE 16:50，均 $140。",
       "place": "MCL K11 ART HOUSE（2027-01-01 17:00）；The Sky 奧海城（2027-01-03 13:45）；MCL AIRSIDE 啟德（2027-01-03 16:50）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20K11%20ART%20HOUSE%EF%BC%882027-01-01%2017%3A00%EF%BC%89%EF%BC%9BThe%20Sky%20%E5%A5%A7%E6%B5%B7%E5%9F%8E%EF%BC%882027-01-03%2013%3A45%EF%BC%89%EF%BC%9BMCL%20AIRSIDE%20%E5%95%9F%E5%BE%B7%EF%BC%882027-01-03%2016%3A50%EF%BC%89",
-      "price": "$140",
+      "price": "$140；入場送宿營必備輕便飛行棋、星空夜光 A3 海報、紙帽（3 款隨機）、應援大聲公各一份",
       "ticketUrl": "https://www.mclcinema.com/NowShowing.aspx",
-      "ticketNote": "MCL 現正發售",
+      "ticketNote": "MCL、星達已開售。映後 Hi-Bye 見面，每場選出十組觀眾與角色合照。",
       "source": "https://www.mclcinema.com/NowShowing.aspx",
       "notes": "2026-12-23 新建（特典場另開獨立列）。MCL 現正發售列表獨立片名「【 2027新一年 】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 粵語版」（MovieSet 15142），粵語、中英文字幕，I 級，片長…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -576,7 +507,7 @@
       "source": "https://bang-dream.com/events/mygo_9th_hongkong/",
       "notes": "2026-11-18 補建漏報（官方 10 月下旬宣布、ACGEvent 11/6 報抽選已開；抽選／付款期已過）。主辦 EUPHORIC PRODUCTION HK／Neon Lit Music，特別協力 Bushiroad Music…",
       "featured": false,
-      "verifiedAt": "2026-12-24",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -618,7 +549,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1733",
       "notes": "2026-12-23 新建。百老匯即將上映列出「藍色恐懼（4K數碼修復版） (bcSunday)」，今敏動畫電影 4K 修復，日語、中英文字幕，82 分鐘，openingDate 2027-01-03。頁面建立 2026-12-21 13…",
       "featured": false,
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -660,7 +591,7 @@
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-11-21 新建。wmoov details/74418（資料更新 11/20）標 2027/1/7 公映，片長／級別待定，日語中文字幕；showtimes/74418 仍無場次。2014 年《樂園追放》完全新作續篇，水島精二執…",
       "featured": false,
-      "verifiedAt": "2026-12-26",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -723,7 +654,7 @@
       "source": "https://anihk.com/news/yugioh-dark-side-of-dimensions-hong-kong-ultimate-screenings",
       "notes": "2026-12-25 新建（特典場另開獨立列）。百老匯即將上映列出獨立片名，官頁 movie/1741 建立 2026-12-22 12:58 HKT、更新 2026-12-24 11:44 HKT，shows 仍為空。ANIHK 202…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -744,9 +675,9 @@
       "ticketUrl": "https://www.tickets.neon-lit.com",
       "ticketNote": "09-02 13:00 起公開發售（主辦 NEON LIT）",
       "source": "https://www.anisnap.hk/articles/eir-aoi-live-tour-2026-2027-unbound/",
-      "notes": "海外巡演首站；《Fate/Zero》《刀劍神域》主題曲歌手",
+      "notes": "海外巡演首站；《Fate/Zero》《刀劍神域》主題曲歌手 2026-12-28 核實：主辦 NEON LIT Threads（約 12/26）公布 TIDES HALL VIP $1,080 及 MEZZ/F GA $680 已售罄，只…",
       "featured": false,
-      "verifiedAt": "2026-10-09",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -783,12 +714,12 @@
       "place": "1/9 英皇戲院 iSQUARE IMAX（尖沙咀）；1/10 英皇戲院 銅鑼灣時代廣場",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=1%2F9%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%20iSQUARE%20IMAX%EF%BC%88%E5%B0%96%E6%B2%99%E5%92%80%EF%BC%89%EF%BC%9B1%2F10%20%E8%8B%B1%E7%9A%87%E6%88%B2%E9%99%A2%20%E9%8A%85%E9%91%BC%E7%81%A3%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4",
       "price": "香港每張 HK$300",
-      "ticketUrl": "",
+      "ticketUrl": "https://www.emperorcinemas.com/showtimes?filmUniqueId=0eac63e976b3&wapid=ECML_WEB_PROD_S_MPS",
       "ticketNote": "英皇戲院 12/23 公布港澳獨家戲院直播門票已開售。1/9 入場送限定紀念門票一張，1/10 送限定紀念海報一張。不設優惠，不接受換票證、禮券及贈券。澳門葡京人場不入香港列。",
       "source": "https://anihk.com/news/hololive-records-music-stage-2027-hong-kong-macau-live-viewing",
       "notes": "2026-12-25 補建漏報。英皇戲院 2026-12-23 公布《hololive RECORDS MUSIC STAGE 2027》港澳獨家戲院直播，門票已開售。屬香港可參加的官方 LIVE VIEWING，與已收錄的 Hakui…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -867,16 +798,16 @@
       ],
       "date": "2027-01-10",
       "endDate": "2027-01-10",
-      "timeNote": "第一場 13:00 開演／第二場 18:30 開演",
+      "timeNote": "2027-01-10（日）第一場 12:00 入場／13:00 開演；第二場 17:30 入場／18:30 開演。全場指定席。",
       "place": "PORTAL　新蒲崗",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=PORTAL%E3%80%80%E6%96%B0%E8%92%B2%E5%B4%97",
-      "price": "未公布",
-      "ticketUrl": "",
-      "ticketNote": "門票及特典詳情將於日後公布",
+      "price": "SVIP HK$1,280（現場 To 簽明信片＋親簽專輯）／VIP HK$980（親簽明信片）／A 席 HK$480（印簽明信片）；各票種均有見送會及入場特典",
+      "ticketUrl": "https://www.art-mate.net/doc/102343",
+      "ticketNote": "2026-11-27 12:00 起 art-mate 及嗶哩嗶哩會員購開售。嗶哩嗶哩：https://show.bilibili.com/platform/detail.html?id=1008097 。親簽特典由工作人員遞交。",
       "source": "https://acgevent.com/archives/40421",
-      "notes": "2026-11-08 新建。原定 2026-11-21「Spileben LIVE in Hong Kong」因不可抗力延期並更名、改在 PORTAL。同日另有礒部花凜見面會。",
+      "notes": "2026-11-08 新建。原定 2026-11-21「Spileben LIVE in Hong Kong」因不可抗力延期並更名、改在 PORTAL。同日另有礒部花凜見面會。 2026-12-28 核實：補入票務及特典（art-mate…",
       "featured": false,
-      "verifiedAt": "2026-11-08",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -911,16 +842,16 @@
       ],
       "date": "2027-01-10",
       "endDate": "2027-01-10",
-      "timeNote": "時間未公布",
-      "place": "未公布",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AA%E5%85%AC%E5%B8%83",
-      "price": "未公布",
-      "ticketUrl": "",
-      "ticketNote": "活動詳情及票務將於日後公布",
+      "timeNote": "2027-01-10（日）日場 12:30 入場／13:00 開演；夜場 16:30 入場／17:00 開演。周邊：日場 11:30、夜場 16:30 開賣。",
+      "place": "香港逸東酒店 2/F Maggie玉宴會廳（九龍彌敦道 380 號）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%E9%80%B8%E6%9D%B1%E9%85%92%E5%BA%97%202%2FF%20Maggie%E7%8E%89%E5%AE%B4%E6%9C%83%E5%BB%B3%EF%BC%88%E4%B9%9D%E9%BE%8D%E5%BD%8C%E6%95%A6%E9%81%93%20380%20%E8%99%9F%EF%BC%89",
+      "price": "S 席 HK$980（日場 TO 簽生寫簽名會／夜場雙人即影即有合影會）／普通票 HK$480（見送會）。入場特典：即影即有風格小卡；晝夜兩場全通特典：亞加力會員證",
+      "ticketUrl": "https://www.art-mate.net/doc/102074",
+      "ticketNote": "art-mate 2026-11-22 12:00 起開售，系統分派座位。",
       "source": "https://acgevent.com/archives/40396",
-      "notes": "2026-11-08 新建。主辦閃景燈火；首次香港個人粉絲見面會。同日為 Spileben Special Event in Hong Kong。場地／票務未公布。",
+      "notes": "2026-11-08 新建。主辦閃景燈火；首次香港個人粉絲見面會。同日為 Spileben Special Event in Hong Kong。場地／票務未公布。 2026-12-28 核實：補入場地、時間及票務（art-mate 10…",
       "featured": false,
-      "verifiedAt": "2026-11-08",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -959,12 +890,12 @@
       "place": "PORTAL（新蒲崗彩虹道212號 THE BURROW 1樓）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=PORTAL%EF%BC%88%E6%96%B0%E8%92%B2%E5%B4%97%E5%BD%A9%E8%99%B9%E9%81%93212%E8%99%9F%20THE%20BURROW%201%E6%A8%93%EF%BC%89",
       "price": "VIP HK$980／HK$680",
-      "ticketUrl": "",
+      "ticketUrl": "https://edproduction.kktix.cc/events/myth-roid-2027-hk",
       "ticketNote": "KKTIX 10-30 12:00 公開發售",
       "source": "https://www.ed-production.com.hk/myth-and-roid-tour-in-hk",
-      "notes": "MYTH & ROID（Re:ゼロ／OVERLORD／幼女戰記 主題曲）。2026-10-26 新建。",
+      "notes": "MYTH & ROID（Re:ゼロ／OVERLORD／幼女戰記 主題曲）。2026-10-26 新建。 2026-12-28 核實：ED Production X（2026-12-26）表示門票於 KKTIX 熱賣中，補入購票連結 htt…",
       "featured": false,
-      "verifiedAt": "2026-10-26",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -1028,6 +959,29 @@
       "notes": "2026-12-26 補建。ANIHK 2026-12-24 報道：Ani-Mi × MCL 於 2027-01-16 在啟德 MCL AIRSIDE 舉行放映會。12/24 已公布，12/25 日更未入表，今日補建獨立列。中國動畫作品，…",
       "featured": false,
       "verifiedAt": "2026-12-26",
+      "sample": false
+    },
+    {
+      "id": "51b3ff90926b9ab7",
+      "title": "高橋洋子 EVANGELION Live Tour -Nocturne- 香港站",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "演唱會",
+      "ips": [
+        "EVANGELION"
+      ],
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "timeNote": "2027-01-16（六）；開演時間待主辦公布。全企位。",
+      "place": "TIDES（黃埔）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=TIDES%EF%BC%88%E9%BB%83%E5%9F%94%EF%BC%89",
+      "price": "SSVIP $1,399（親簽明信片、紀念 T-shirt、巡演海報、1 對 10 合照）／VIP $999（印刷簽名明信片、歡送會、巡演海報）／MEZZF $899／1F $699；全企位，每張另加 $12 手續費",
+      "ticketUrl": "https://www.uutix.com/detail?pId=4009",
+      "ticketNote": "主辦海日。uutix 2026-10-28 12:00 開售；嗶哩嗶哩會員購 2026-10-30 12:00 開售 https://show.bilibili.com/platform/detail.html?id=1007264 。",
+      "source": "https://x.com/KainichiE/status/2136401586905633094",
+      "notes": "2026-12-28 補建漏報。主辦海日 X 2026-12-25 表示 uutix 及嗶哩嗶哩熱賣中。場地、票價及福利依 OHMYHK（2026-11-18，更新 11-21）https://www.ohmyhk.com/takahas…",
+      "featured": false,
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -1192,16 +1146,16 @@
       ],
       "date": "2027-01-24",
       "endDate": "2027-01-24",
-      "timeNote": "2027-01-24（時間未公布）",
+      "timeNote": "2027-01-24（日）20:00",
       "place": "亞洲國際博覽館 AsiaWorld-Arena　赤鱲角",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%9E%E6%B4%B2%E5%9C%8B%E9%9A%9B%E5%8D%9A%E8%A6%BD%E9%A4%A8%20AsiaWorld-Arena%E3%80%80%E8%B5%A4%E9%B1%B2%E8%A7%92",
-      "price": "未公布",
-      "ticketUrl": "https://www.art-mate.net/doc/100105",
-      "ticketNote": "票務及開售待 Clockenflap 公布",
+      "price": "HK$1,280／980／780／680（全場劃位座席）",
+      "ticketUrl": "https://www.ticketflap.com/milet2027",
+      "ticketNote": "主辦 Clockenflap、NEON LIT、Sony Music Hong Kong。2026-10-23 15:00 起 Ticketflap 公開發售。2026-12-28：主辦稱只餘少量門票。",
       "source": "https://acgevent.com/archives/40052",
-      "notes": "主辦 Clockenflap；留意 IG @clockenflap",
+      "notes": "主辦 Clockenflap；留意 IG @clockenflap 2026-12-28 核實：補入場次時間、票價及售票資料（art-mate https://www.art-mate.net/doc/100105 ；ACGEvent 2…",
       "featured": false,
-      "verifiedAt": "2026-09-30",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -1308,12 +1262,12 @@
       "place": "PORTAL（九龍新蒲崗彩虹道 212 號 THE BURROW 1 樓）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=PORTAL%EF%BC%88%E4%B9%9D%E9%BE%8D%E6%96%B0%E8%92%B2%E5%B4%97%E5%BD%A9%E8%99%B9%E9%81%93%20212%20%E8%99%9F%20THE%20BURROW%201%20%E6%A8%93%EF%BC%89",
       "price": "VIP HK$980／普通票 HK$680（全企位，不設劃位）；VIP 優先訂購連手續費 HK$1,020",
-      "ticketUrl": "",
-      "ticketNote": "VIP 優先訂購抽選 2026-12-17 至 12-19 23:59；公開發售 2026-12-28（一）12:00 於 KKTIX，首日每帳號限購 3 張。",
+      "ticketUrl": "https://edproduction.kktix.cc/events/hiroshi-kitadani-2027-hk",
+      "ticketNote": "VIP 優先訂購抽選已完結。公開發售 2026-12-28（一）12:00 於 KKTIX，VIP 及 GA 均有發售，首日每帳號限購 3 張。KKTIX 每張另加 HK$32 平台服務費；觀眾須 12 歲或以上。",
       "source": "https://acgevent.com/archives/41928",
       "notes": "2026-12-19 新建（昨日 ACGEvent 已報道，補建）。《ONE PIECE》初代片頭曲〈ウィーアー！〉等主題曲歌手、JAM Project 成員北谷洋（きただにひろし）首次個人亞洲巡演香港站。VIP 可優先入場、VIP 區觀…",
       "featured": false,
-      "verifiedAt": "2026-12-19",
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -1338,6 +1292,27 @@
       "sample": false
     },
     {
+      "id": "9e98864db51b3ce5",
+      "title": "反田葉月 birthday Live - Selene's whim - 香港",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "演唱會",
+      "ips": [],
+      "date": "2027-02-27",
+      "endDate": "2027-02-27",
+      "timeNote": "2027-02-27（六）；時間未公布",
+      "place": "未公布",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AA%E5%85%AC%E5%B8%83",
+      "price": "未公布",
+      "ticketUrl": "",
+      "ticketNote": "活動詳情及票務將於日後公布",
+      "source": "https://x.com/tandahazuki_mg/status/2137171783895937392",
+      "notes": "2026-12-28 新建。反田葉月官方 X 2026-12-27 21:00 HKT 公布生日巡演：2/21 台北、2/27 香港、2/28 東京，詳情待公布。ACGEvent Threads 標題稱台北、香港各有兩部公演，官方文字未列…",
+      "featured": false,
+      "verifiedAt": "2026-12-28",
+      "sample": false
+    },
+    {
       "id": "be8200a27e6552b0",
       "title": "富田麻帆 TOMITA MAHO 2027 MINI LIVE & FAN MEETING IN HONG KONG",
       "status": "即將開始",
@@ -1358,6 +1333,29 @@
       "notes": "2026-12-11 新建。本人 X（2026-12-10 12:00 HKT）公布 2027-02-27 香港 P'Artiste 舉行 MINI LIVE & FAN MEETING。主辦海日娛樂傳媒（Kainichi）同日公布香港開…",
       "featured": false,
       "verifiedAt": "2026-12-17",
+      "sample": false
+    },
+    {
+      "id": "10b27ac40f610094",
+      "title": "Project SEKAI COLORFUL LIVE 6th - Crossing - 現場直播＜橫濱公演＞（香港 MCL）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "LIVE VIEWING",
+      "ips": [
+        "Project Sekai"
+      ],
+      "date": "2027-02-28",
+      "endDate": "2027-02-28",
+      "timeNote": "2027-02-28（日）橫濱公演日間及夜間場次現場直播；時間待公布",
+      "place": "MCL 戲院（戲院待公布）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E6%88%B2%E9%99%A2%EF%BC%88%E6%88%B2%E9%99%A2%E5%BE%85%E5%85%AC%E5%B8%83%EF%BC%89",
+      "price": "未公布",
+      "ticketUrl": "",
+      "ticketNote": "開售日期待 MCL 公布",
+      "source": "https://acgevent.com/archives/40585",
+      "notes": "2026-12-28 新建。ACGEvent 2026-11-16（更新 11-27）報道 MCL 將直播 2027-02-28 橫濱公演日間及夜間場次。原只記在神戶公演列，神戶列今日封存，故另開獨立列。",
+      "featured": false,
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
@@ -1461,12 +1459,33 @@
       "place": "P'Artiste@麥花臣場館（九龍旺角奶路臣街38號地庫）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=P'Artiste%40%E9%BA%A5%E8%8A%B1%E8%87%A3%E5%A0%B4%E9%A4%A8%EF%BC%88%E4%B9%9D%E9%BE%8D%E6%97%BA%E8%A7%92%E5%A5%B6%E8%B7%AF%E8%87%A3%E8%A1%9738%E8%99%9F%E5%9C%B0%E5%BA%AB%EF%BC%89",
       "price": "VIP HK$880（To簽色紙親手遞交＋紀念票根）；GA HK$580（紀念票根）",
-      "ticketUrl": "",
-      "ticketNote": "原定 2026-12-24（四）18:00 開售，主辦 12/24 公布改為 2026-12-28（一）18:00 於 art-mate、嗶哩嗶哩會員購開售；購票連結近日公開。",
+      "ticketUrl": "https://art-mate.net/tc/doc/103408",
+      "ticketNote": "原定 2026-12-24（四）18:00 開售，主辦 12/24 公布改為 2026-12-28（一）18:00 開售。art-mate：https://art-mate.net/tc/doc/103408 ；嗶哩嗶哩會員購：https://show.bilibili.com/platform/detail.html?id=1009155 。art-mate 每次交易最多 4 張，系統分派座位，票價不含稅項及手續費。",
       "source": "https://x.com/EUPD_official/status/2133411875530416385",
       "notes": "2026-12-18 新建。聯合主辦 Euphoric Production X（2026-12-17 12:00 HKT）公布紫月杏朱彩首次香港粉絲見面會，本人 X 同日亦有公佈。聯合主辦：Takumi、森羅萬象、EUPHORIC PR…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-28",
+      "sample": false
+    },
+    {
+      "id": "823e441793044699",
+      "title": "《蔚藍檔案》Blue Archive POP UP SHOP @ animate 香港",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "店內活動",
+      "ips": [],
+      "date": "2027-03-27",
+      "endDate": "2027-04-11",
+      "timeNote": "2027-03-27（六）～2027-04-11（日）。香港店只設商品販售及特典派發。",
+      "place": "animate 香港（旺角彌敦道 700 號 T.O.P 4 樓）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20%E9%A6%99%E6%B8%AF%EF%BC%88%E6%97%BA%E8%A7%92%E5%BD%8C%E6%95%A6%E9%81%93%20700%20%E8%99%9F%20T.O.P%204%20%E6%A8%93%EF%BC%89",
+      "price": "免費入場（店內活動）",
+      "ticketUrl": "",
+      "ticketNote": "店內活動，無需門票。香港詳情待 @animate_HK 公布。",
+      "source": "https://group.kadokawa.co.jp/information/promotional_topics/article-16507.html",
+      "notes": "2026-12-28 新建。KADOKAWA 2026-12-25 公布「ブルーアーカイブ POP UP SHOP」，香港 animate 店 2027-03-27～04-11，只設商品販售及特典派發（無立牌展）。使用千種みのり新繪巫女服…",
+      "featured": false,
+      "verifiedAt": "2026-12-28",
       "sample": false
     },
     {
