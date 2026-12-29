@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -431,16 +431,16 @@
       ],
       "date": "2027-01-01",
       "endDate": "2027-01-03",
-      "timeNote": "日語版：2027-01-01（五）The Sky 奧海城 13:50、MCL K11 ART HOUSE 16:30；2027-01-02（六）百老匯 GALA CINEMA 朗豪坊 12:30、PREMIERE ELEMENTS 圓方 15:20；2027-01-03（日）MCL AIRSIDE 17:20。均 $140。",
-      "place": "The Sky 奧海城（2027-01-01 13:50）；MCL K11 ART HOUSE（2027-01-01 16:30）；百老匯 GALA CINEMA 朗豪坊（2027-01-02 12:30）、PREMIERE ELEMENTS 圓方（2027-01-02 15:20）；MCL AIRSIDE 啟德（2027-01-03 17:20）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Sky%20%E5%A5%A7%E6%B5%B7%E5%9F%8E%EF%BC%882027-01-01%2013%3A50%EF%BC%89%EF%BC%9BMCL%20K11%20ART%20HOUSE%EF%BC%882027-01-01%2016%3A30%EF%BC%89%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%EF%BC%882027-01-02%2012%3A30%EF%BC%89%E3%80%81PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%882027-01-02%2015%3A20%EF%BC%89%EF%BC%9BMCL%20AIRSIDE%20%E5%95%9F%E5%BE%B7%EF%BC%882027-01-03%2017%3A20%EF%BC%89",
+      "timeNote": "日語版：2027-01-01（五）The Sky 奧海城 13:50、MCL K11 ART HOUSE 16:30；2027-01-02（六）百老匯 GALA CINEMA 朗豪坊 12:30、PREMIERE ELEMENTS 圓方 15:20 及 15:50；2027-01-03（日）MCL AIRSIDE 17:20。均 $140。",
+      "place": "The Sky 奧海城（2027-01-01 13:50）；MCL K11 ART HOUSE（2027-01-01 16:30）；百老匯 GALA CINEMA 朗豪坊（2027-01-02 12:30）、PREMIERE ELEMENTS 圓方（2027-01-02 15:20）；MCL AIRSIDE 啟德（2027-01-03 17:20）、PREMIERE ELEMENTS 圓方（2027-01-02 15:50）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Sky%20%E5%A5%A7%E6%B5%B7%E5%9F%8E%EF%BC%882027-01-01%2013%3A50%EF%BC%89%EF%BC%9BMCL%20K11%20ART%20HOUSE%EF%BC%882027-01-01%2016%3A30%EF%BC%89%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%EF%BC%882027-01-02%2012%3A30%EF%BC%89%E3%80%81PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%882027-01-02%2015%3A20%EF%BC%89%EF%BC%9BMCL%20AIRSIDE%20%E5%95%9F%E5%BE%B7%EF%BC%882027-01-03%2017%3A20%EF%BC%89%E3%80%81PREMIERE%20ELEMENTS%20%E5%9C%93%E6%96%B9%EF%BC%882027-01-02%2015%3A50%EF%BC%89",
       "price": "$140；入場送宿營必備輕便飛行棋、星空夜光 A3 海報、紙帽（3 款隨機）、應援大聲公各一份",
       "ticketUrl": "https://www.cinema.com.hk/hk/movie/1731",
       "ticketNote": "百老匯、MCL、星達已開售。映後 Hi-Bye 見面，每場選出十組觀眾與角色合照。",
       "source": "https://www.cinema.com.hk/hk/movie/1731",
       "notes": "2026-12-22 新建（特典場另開獨立列）。百老匯官頁 movie/1731 片名「【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 (日語版)」，屬性標「特典場」，日語、中英文字幕，I 級，片長 99…",
       "featured": false,
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2026-12-29",
       "sample": false
     },
     {
@@ -488,6 +488,27 @@
       "sample": false
     },
     {
+      "id": "31e237221b4e4ee7",
+      "title": "特典場｜《少女與戰車 最終章～第5話～》特典場",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-01-02",
+      "endDate": "2027-01-10",
+      "timeNote": "香港 8 場：MCL MX4D 1/2 14:15 德福、1/3 10:00 MOVIE TOWN；MCL 2D 1/10 16:20 德福。百老匯 4DX 1/2 10:30 GALA 朗豪坊；B+ apm 1/9 11:50、13:00、1/10 20:25。百老匯 2D 1/9 朗豪坊，帖文寫 12:30、附圖及新映寫 16:20，待售票頁核對。2026-12-29 12:00 起各院線預售。澳門場不入表。",
+      "place": "MCL 德福／MOVIE TOWN；百老匯 GALA CINEMA 朗豪坊、B+ cinema apm",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E5%BE%B7%E7%A6%8F%EF%BC%8FMOVIE%20TOWN%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81B%2B%20cinema%20apm",
+      "price": "2D HK$110；MX4D／4DX HK$180。2D 送杉本功新繪明信片及隨機劇照菲林；MX4D 送色紙及聖葛羅莉安娜複製原畫；4DX 送色紙及大洗複製原畫。須出示實體戲票。",
+      "ticketUrl": "https://www.cinema.com.hk/hk/movie/1762",
+      "ticketNote": "2026-12-29（二）12:00 起預售。不設折扣，不可用換票證或贈券。",
+      "source": "https://anihk.com/news/girls-und-panzer-finale-five-hong-kong-macau-bonus-screenings",
+      "notes": "2026-12-29 新建（特典場另開獨立列）。新映影片公布《少女與戰車 最終章～第5話～》2027 年 1 月首兩個週末港澳 13 場特典場，ANIHK 2026-12-28 報道，12/29 12:00 起預售。香港 8 場。百老匯官…",
+      "featured": false,
+      "verifiedAt": "2026-12-29",
+      "sample": false
+    },
+    {
       "id": "bbed07e57da030bd",
       "title": "MyGO!!!!! 9th LIVE「つなぎ目の向こうに」- 香港還想編 -",
       "status": "即將開始",
@@ -519,7 +540,7 @@
       "ips": [],
       "date": "2027-01-03",
       "endDate": "2027-01-03",
-      "timeNote": "2027-01-03（日）12:00 百老匯 GALA CINEMA 朗豪坊，HK$140。預售：2026-12-28（一）11:00 百老匯開售。官頁 movie/1729 今日 shows 仍為空，場次據 ANIHK 2026-12-23 報道。",
+      "timeNote": "2027-01-03（日）12:10 百老匯 GALA CINEMA 朗豪坊，HK$140。2026-12-28 11:00 百老匯開售。12/29 官頁已售 197、餘 5。",
       "place": "百老匯 GALA CINEMA（朗豪坊）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%EF%BC%88%E6%9C%97%E8%B1%AA%E5%9D%8A%EF%BC%89",
       "price": "HK$140",
@@ -528,7 +549,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1729",
       "notes": "2026-12-23 新建（特典場另開獨立列）。百老匯官頁 movie/1729 片名「劇場版 百變小櫻之再見MAGIC咭 小櫻海報特典場」，屬性標「特典場」，粵語、中英文字幕，I 級，片長 93 分鐘，上映日 2027-01-03。頁面…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-29",
       "sample": false
     },
     {
@@ -1509,6 +1530,27 @@
       "notes": "2026-11-08 新建。聲優於 YouTube 直播公布海外粉絲見面會：2027-03-13 台北、2027-04-10 香港。場地／票務未公布。另有 2027-06-05 亞巡『evila』香港站分列。 2026-12-24 核實（…",
       "featured": false,
       "verifiedAt": "2026-12-24",
+      "sample": false
+    },
+    {
+      "id": "0f380ded2441e1f8",
+      "title": "《第五人格》Sweet Collection Ver. ONLY SHOP @ animate 香港",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "店內活動",
+      "ips": [],
+      "date": "2027-04-24",
+      "endDate": "2027-05-09",
+      "timeNote": "2027-04-24（六）～05-09（日）。animate 香港 2026-12-28 公布。",
+      "place": "animate 香港（旺角 T.O.P 四樓）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20%E9%A6%99%E6%B8%AF%EF%BC%88%E6%97%BA%E8%A7%92%20T.O.P%20%E5%9B%9B%E6%A8%93%EF%BC%89",
+      "price": "購買《第五人格》相關商品每滿 HK$50 隨機送留言小卡 1 張（共 10 款）。",
+      "ticketUrl": "",
+      "ticketNote": "戒指＋燙金亞加力立牌套裝只限 animate 香港網店預訂，2026-12-28 至 2027-02-28，每套 HK$459，預計 2027 年 7 月門市自取。",
+      "source": "https://anihk.com/news/identity-v-sweet-collection-animate-hong-kong",
+      "notes": "2026-12-29 新建。animate 香港 2026-12-28 宣布《第五人格》Sweet Collection Ver. ONLY SHOP 於 2027-04-24～05-09 在旺角門市舉行，屬期間限定店內活動，不是常態門市…",
+      "featured": false,
+      "verifiedAt": "2026-12-29",
       "sample": false
     },
     {
