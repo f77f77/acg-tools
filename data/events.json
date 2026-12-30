@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -45,27 +45,6 @@
       "notes": "POKÉMON's 30 YEARS OF JOY AT FESTIVAL WALK；香港首個官方 Pokémon Center Pop-Up。2026-11-01 核：konggokhk／ma.to 確認 11/11–1/3；11/11…",
       "featured": false,
       "verifiedAt": "2026-11-25",
-      "sample": false
-    },
-    {
-      "id": "8ccdd061ced1784b",
-      "title": "WINDSOR × BUCKET MAN【A BUCKETFUL OF XMAS】＋《櫻桃小丸子》聯乘選物所 @ 皇室堡",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "快閃店",
-      "ips": [],
-      "date": "2026-11-22",
-      "endDate": "2026-12-29",
-      "timeNote": "2026-11-22～12-29；聖誕裝置 10:00–22:00，BUCKET LAB選物所 11:00–20:00",
-      "place": "銅鑼灣皇室堡地下中庭",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%8A%85%E9%91%BC%E7%81%A3%E7%9A%87%E5%AE%A4%E5%A0%A1%E5%9C%B0%E4%B8%8B%E4%B8%AD%E5%BA%AD",
-      "price": "免費入場；聯乘模型公仔全球限量 100 隻 HK$1,480；吊飾約 HK$98／$128 起",
-      "ticketUrl": "https://konggokhk.com/windsor_bucket_man_maruko_christmas_2026/",
-      "ticketNote": "免費入場（商場裝置／選物所）",
-      "source": "https://hk.ulifestyle.com.hk/activity/detail/20118385/%E7%9A%87%E5%AE%A4%E5%A0%A1%E8%81%96%E8%AA%95%E5%91%88%E7%8D%BB-bucket-man-%E7%99%BB%E9%99%B8%E9%8A%85%E9%91%BC%E7%81%A3-%E8%81%AF%E4%B9%98%E6%AB%BB%E6%A1%83%E5%B0%8F%E4%B8%B8%E5%AD%90%E9%99%90%E5%AE%9A%E5%BA%97%E7%99%BB%E5%A0%B4",
-      "notes": "2026-11-22 新建。皇室堡聯乘馮德倫原創動漫《BUCKET MAN》聖誕主題裝置（7 大打卡位、1:1 傑仔），並設【BUCKET LAB選物所】首度推出《櫻桃小丸子》聯乘周邊。文章引述皇室堡公布，檔期 11/22–12/29。I…",
-      "featured": false,
-      "verifiedAt": "2026-11-22",
       "sample": false
     },
     {
@@ -287,29 +266,6 @@
       "sample": false
     },
     {
-      "id": "f20c92adfabb0d40",
-      "title": "ULTRAMAN「人間體」展覽（超人 60 周年藝術展）@ BELOWGROUND 置地廣場",
-      "status": "進行中",
-      "notionStatus": "進行中",
-      "category": "展覽",
-      "ips": [
-        "超人"
-      ],
-      "date": "2026-12-15",
-      "endDate": "2026-12-29",
-      "timeNote": "2026-12-15～2026-12-29　11:00–20:00",
-      "place": "BELOWGROUND（中環置地廣場地庫，皇后大道中 15 號）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=BELOWGROUND%EF%BC%88%E4%B8%AD%E7%92%B0%E7%BD%AE%E5%9C%B0%E5%BB%A3%E5%A0%B4%E5%9C%B0%E5%BA%AB%EF%BC%8C%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD%2015%20%E8%99%9F%EF%BC%89",
-      "price": "免費入場；展覽限定商品經 Klook 預購",
-      "ticketUrl": "",
-      "ticketNote": "免費入場",
-      "source": "https://asiapopups.com/hongkong/events/ultraman-ningentai-hk-2026/",
-      "notes": "2026-12-17 補建（昨日待判斷項目）。NINGENTAI Ultraman 60th Anniversary Hong Kong Artist Show：超人 60 周年藝術展，主辦 Count To Ten，四位香港當代藝術家以…",
-      "featured": false,
-      "verifiedAt": "2026-12-17",
-      "sample": false
-    },
-    {
       "id": "4f789615094f79f4",
       "title": "SUNRISEPOP ×《世界計畫 繽紛舞台！ feat. 初音未來》期間限定店 @ C.T.A by GOK SIK",
       "status": "進行中",
@@ -440,7 +396,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1731",
       "notes": "2026-12-22 新建（特典場另開獨立列）。百老匯官頁 movie/1731 片名「【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 (日語版)」，屬性標「特典場」，日語、中英文字幕，I 級，片長 99…",
       "featured": false,
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
@@ -463,7 +419,7 @@
       "source": "https://www.mclcinema.com/NowShowing.aspx",
       "notes": "2026-12-23 新建（特典場另開獨立列）。MCL 現正發售列表獨立片名「【 2027新一年 】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 粵語版」（MovieSet 15142），粵語、中英文字幕，I 級，片長…",
       "featured": false,
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
@@ -475,16 +431,16 @@
       "ips": [],
       "date": "2027-01-02",
       "endDate": "2027-01-10",
-      "timeNote": "1/2（六）17:45 K11 Art House；1/3（日）15:45 MCL 德福；1/9（六）15:45 MCL 德福；1/10（日）17:30 MOVIE TOWN。粵語版。",
+      "timeNote": "1/2（六）17:45 K11 Art House 滿座；1/3（日）15:45 MCL 德福 滿座；1/9（六）15:45 MCL 德福 滿座；1/10（日）17:30 MOVIE TOWN 滿座。粵語版。2026-12-30 MCL 四場均已售 100%。",
       "place": "MCL K11 Art House、MCL 德福、MOVIE TOWN",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20K11%20Art%20House%E3%80%81MCL%20%E5%BE%B7%E7%A6%8F%E3%80%81MOVIE%20TOWN",
       "price": "HK$165；每票送電影角色紀念 A3 海報一套兩張（小櫻、月）及 A6 明信片一套六張",
       "ticketUrl": "",
       "ticketNote": "2026-12-28（一）12:00 MCL 預售",
       "source": "https://anihk.com/news/cardcaptor-sakura-hong-kong-january-2027-poster-screenings",
-      "notes": "2026-12-25 新建（特典場另開獨立列）。ANIHK 2026-12-23：MCL「熱映感謝場」四場，與百老匯「小櫻海報特典場」分開命名及特典。百老匯列已另記 1/3 12:00 朗豪坊。",
+      "notes": "2026-12-25 新建（特典場另開獨立列）。ANIHK 2026-12-23：MCL「熱映感謝場」四場，與百老匯「小櫻海報特典場」分開命名及特典。百老匯列已另記 1/3 12:00 朗豪坊。 2026-12-30 核實：MCL Mov…",
       "featured": false,
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
@@ -496,7 +452,7 @@
       "ips": [],
       "date": "2027-01-02",
       "endDate": "2027-01-10",
-      "timeNote": "香港 8 場：MCL MX4D 1/2 14:15 德福、1/3 10:00 MOVIE TOWN；MCL 2D 1/10 16:20 德福。百老匯 4DX 1/2 10:30 GALA 朗豪坊；B+ apm 1/9 11:50、13:00、1/10 20:25。百老匯 2D 1/9 朗豪坊，帖文寫 12:30、附圖及新映寫 16:20，待售票頁核對。2026-12-29 12:00 起各院線預售。澳門場不入表。",
+      "timeNote": "香港 8 場：MCL MX4D 1/2 14:15 德福（已售約 62%）、1/3 10:00 MOVIE TOWN（已售約 27%）；MCL 2D 1/10 16:20 德福（已售約 28%）。百老匯 4DX 1/2 10:30 GALA 朗豪坊（已售 43、餘 78）；B+ apm 1/9 11:50（已售 14、餘 38）、13:00（已售 28、餘 24）、1/10 20:25（已售 13、餘 39）。百老匯 2D 1/9 12:30 GALA 朗豪坊（已售 7、餘 195），售票頁確認 12:30。2026-12-29 12:00 起各院線預售。澳門場不入表。",
       "place": "MCL 德福／MOVIE TOWN；百老匯 GALA CINEMA 朗豪坊、B+ cinema apm",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E5%BE%B7%E7%A6%8F%EF%BC%8FMOVIE%20TOWN%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81B%2B%20cinema%20apm",
       "price": "2D HK$110；MX4D／4DX HK$180。2D 送杉本功新繪明信片及隨機劇照菲林；MX4D 送色紙及聖葛羅莉安娜複製原畫；4DX 送色紙及大洗複製原畫。須出示實體戲票。",
@@ -505,7 +461,7 @@
       "source": "https://anihk.com/news/girls-und-panzer-finale-five-hong-kong-macau-bonus-screenings",
       "notes": "2026-12-29 新建（特典場另開獨立列）。新映影片公布《少女與戰車 最終章～第5話～》2027 年 1 月首兩個週末港澳 13 場特典場，ANIHK 2026-12-28 報道，12/29 12:00 起預售。香港 8 場。百老匯官…",
       "featured": false,
-      "verifiedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
@@ -612,7 +568,7 @@
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-11-21 新建。wmoov details/74418（資料更新 11/20）標 2027/1/7 公映，片長／級別待定，日語中文字幕；showtimes/74418 仍無場次。2014 年《樂園追放》完全新作續篇，水島精二執…",
       "featured": false,
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
@@ -633,7 +589,7 @@
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-12-02 新建。新映 11/19 左右宣布前作《樂園追放》4K 修復版與續篇《心之共鳴》同於 2027-01-07 香港上映。此列只記 2014 年原作 4K。MCL 列優先場片長 104 分鐘。IP 欄無對應選項，未加新選項…",
       "featured": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
@@ -949,7 +905,7 @@
       "ips": [],
       "date": "2027-01-16",
       "endDate": "2027-01-16",
-      "timeNote": "2027-01-16（六）晚場；MCL 公告內文 19:40、海報 19:20，時間待確認。國語配音、繁體中文字幕。特典套票 2026-12-29（二）12:00 開售。",
+      "timeNote": "2027-01-16（六）19:40 MCL AIRSIDE。MCL 售票頁及 KinoHK 均列 19:40，已售約 17%。國語配音、繁體中文字幕。特典套票 2026-12-29（二）12:00 開售。",
       "place": "啟德 MCL AIRSIDE 戲院 5 樓",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%95%9F%E5%BE%B7%20MCL%20AIRSIDE%20%E6%88%B2%E9%99%A2%205%20%E6%A8%93",
       "price": "特典套票 HK$150（網上／App 另收 HK$10 手續費）。每張送韓立亞克力工牌一張，兩款隨機。",
@@ -958,7 +914,7 @@
       "source": "https://anihk.com/news/ani-mi-hong-kong-link-click-mortal-journey-screenings",
       "notes": "2026-12-26 補建。ANIHK 2026-12-24 報道：Ani-Mi × MCL 於 2027-01-16 晚上在啟德 MCL AIRSIDE 放映。12/24 已公布，12/25 日更未入表，今日補建獨立列。中國動畫作品，屬…",
       "featured": false,
-      "verifiedAt": "2026-12-26",
+      "verifiedAt": "2026-12-30",
       "sample": false
     },
     {
