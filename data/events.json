@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -24,6 +24,27 @@
       "notes": "2026-10-28 新建。M+ 特別展覽，第三章「從《哥斯拉》到《攻殼機動隊》」聚焦戰後日本漫畫／動畫（小飛俠阿童木、哥斯拉、百變小櫻、攻殼機動隊背景畫等）；第四章講動漫美學對藝術／遊戲／數碼文化影響。M+ 戲院另有《攻殼機動隊》《攻殼…",
       "featured": false,
       "verifiedAt": "2026-11-09",
+      "sample": false
+    },
+    {
+      "id": "6cdf985e74a4bc5e",
+      "title": "名偵探柯南 第30號殺人事件",
+      "status": "進行中",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2026-11-06",
+      "endDate": "2027-01-06",
+      "timeNote": "加映：2027-01-04 13:25 $40；01-05 13:25 $50、21:45 $50；01-06 13:25 $50。均為影藝戲院 MegaBox，日語。",
+      "place": "加映：影藝戲院 MegaBox。發行：曼迪傳播",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8A%A0%E6%98%A0%EF%BC%9A%E5%BD%B1%E8%97%9D%E6%88%B2%E9%99%A2%20MegaBox%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9B%BC%E8%BF%AA%E5%82%B3%E6%92%AD",
+      "price": "2027-01-04 $40；01-05、01-06 $50（影藝 MegaBox）",
+      "ticketUrl": "https://m.wmoov.com/movie/showtimes/73659",
+      "ticketNote": "",
+      "source": "https://wmoov.com/movie/details/73659",
+      "notes": "2026-11-08 核實：wmoov showtimes/73659 今日仍多院有場。維持進行中。柯南動畫30週年特別篇戲院聯映；曼迪傳播。IP 欄無「名偵探柯南」選項，未加新選項。2026-11-11 核實：wmoov showtim…",
+      "featured": false,
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -379,8 +400,8 @@
     {
       "id": "bbeb98a161f3213c",
       "title": "特典場｜【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場（日語版）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [
         "CHIIKAWA"
@@ -396,14 +417,14 @@
       "source": "https://www.cinema.com.hk/hk/movie/1731",
       "notes": "2026-12-22 新建（特典場另開獨立列）。百老匯官頁 movie/1731 片名「【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 (日語版)」，屬性標「特典場」，日語、中英文字幕，I 級，片長 99…",
       "featured": false,
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
       "id": "dde5b89f80c54b63",
       "title": "特典場｜【2027新一年】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場（粵語版）",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [
         "CHIIKAWA"
@@ -419,35 +440,14 @@
       "source": "https://www.mclcinema.com/NowShowing.aspx",
       "notes": "2026-12-23 新建（特典場另開獨立列）。MCL 現正發售列表獨立片名「【 2027新一年 】《劇場版 CHIIKAWA 人魚島的秘密》Hi-Bye 見面場 粵語版」（MovieSet 15142），粵語、中英文字幕，I 級，片長…",
       "featured": false,
-      "verifiedAt": "2026-12-30",
-      "sample": false
-    },
-    {
-      "id": "b514426235143b98",
-      "title": "《春夏秋冬代行者 春之舞》茶會 Ver. FAIR @ animate香港",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
-      "category": "店內活動",
-      "ips": [],
-      "date": "2027-01-01",
-      "endDate": "2027-01-17",
-      "timeNote": "2027-01-01 至 2027-01-17",
-      "place": "animate香港（旺角彌敦道700號 T.O.P This is Our Place）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%E9%A6%99%E6%B8%AF%EF%BC%88%E6%97%BA%E8%A7%92%E5%BD%8C%E6%95%A6%E9%81%93700%E8%99%9F%20T.O.P%20This%20is%20Our%20Place%EF%BC%89",
-      "price": "免費入場；購買相關商品每滿HK$100隨機送透明書籤1張（共6款）",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://www.instagram.com/p/Dhh0ACZlvY3/",
-      "notes": "2026-12-31 新建。2026-12-31 補建。ANIHK 2026-12-29 轉載 animate香港公布；特典送完即止。 https://anihk.com/news/agents-four-seasons-spring-a…",
-      "featured": false,
-      "verifiedAt": "2026-12-31",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
       "id": "ce05886883196d2b",
       "title": "《第五人格》× Gratte（animate香港開業1周年）@ animate cafe 香港",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "店內活動",
       "ips": [],
       "date": "2027-01-01",
@@ -461,30 +461,7 @@
       "source": "https://x.com/animatecafe_HK/status/2138168518457671759",
       "notes": "2026-12-31 新建。animate cafe 香港 X 2026-12-30 15:01 HKT 公布1周年Gratte企劃。特典紙杯墊數量前後兩帖不同：15:00帖寫5款，15:01帖寫10款，以店方現場為準。購物袋及限定ani…",
       "featured": false,
-      "verifiedAt": "2026-12-31",
-      "sample": false
-    },
-    {
-      "id": "f513872fcec0374c",
-      "title": "BanG Dream! STORE Morfonica × Flower Garden @ animate香港",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
-      "category": "店內活動",
-      "ips": [
-        "BanG Dream!"
-      ],
-      "date": "2027-01-01",
-      "endDate": "2027-02-11",
-      "timeNote": "2027-01-01（五）至 2027-02-11（四）",
-      "place": "animate香港（旺角彌敦道700號 T.O.P This is Our Place） 4樓",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%E9%A6%99%E6%B8%AF%EF%BC%88%E6%97%BA%E8%A7%92%E5%BD%8C%E6%95%A6%E9%81%93700%E8%99%9F%20T.O.P%20This%20is%20Our%20Place%EF%BC%89%204%E6%A8%93",
-      "price": "免費入場；購買BanG Dream! STORE指定商品滿額送特典",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://x.com/animate_HK/status/2136371388223279491",
-      "notes": "2026-12-31 新建。ACGEvent 2026-12-30 轉載 animate香港公告。每筆須含至少1件Morfonica商品；滿HK$100送隨機透明書籤1張，滿HK$300送2張，滿HK$500送2張及燙金收藏卡1張；送完即…",
-      "featured": false,
-      "verifiedAt": "2026-12-31",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -517,7 +494,7 @@
       "ips": [],
       "date": "2027-01-02",
       "endDate": "2027-01-10",
-      "timeNote": "香港 8 場：MCL MX4D 1/2 14:15 德福（已售約 68%）、1/3 10:00 MOVIE TOWN（已售約 34%）；MCL 2D 1/10 16:20 德福（已售約 29%）。百老匯 4DX 1/2 10:30 GALA 朗豪坊（已售 43、餘 78）；B+ apm 1/9 11:50（已售 14、餘 38）、13:00（已售 28、餘 24）、1/10 20:25（已售 13、餘 39）。百老匯 2D 1/9 12:30 GALA 朗豪坊（已售 7、餘 195），售票頁確認 12:30。2026-12-29 12:00 起各院線預售。澳門場不入表。",
+      "timeNote": "香港 8 場：MCL MX4D 1/2 14:15 德福（已售約 71%）、1/3 10:00 MOVIE TOWN（已售約 38%）；MCL 2D 1/10 16:20 德福（已售約 30%）。百老匯 4DX 1/2 10:30 GALA 朗豪坊（已售 46、餘 75）；B+ apm 1/9 11:50（已售 16、餘 36）、13:00（已售 28、餘 24）、1/10 20:25（已售 15、餘 37）。百老匯 2D 1/9 12:30 GALA 朗豪坊（已售 8、餘 194），售票頁確認 12:30。2026-12-29 12:00 起各院線預售。澳門場不入表。",
       "place": "MCL 德福／MOVIE TOWN；百老匯 GALA CINEMA 朗豪坊、B+ cinema apm",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=MCL%20%E5%BE%B7%E7%A6%8F%EF%BC%8FMOVIE%20TOWN%EF%BC%9B%E7%99%BE%E8%80%81%E5%8C%AF%20GALA%20CINEMA%20%E6%9C%97%E8%B1%AA%E5%9D%8A%E3%80%81B%2B%20cinema%20apm",
       "price": "2D HK$110；MX4D／4DX HK$180。2D 送杉本功新繪明信片及隨機劇照菲林；MX4D 送色紙及聖葛羅莉安娜複製原畫；4DX 送色紙及大洗複製原畫。須出示實體戲票。",
@@ -526,28 +503,7 @@
       "source": "https://anihk.com/news/girls-und-panzer-finale-five-hong-kong-macau-bonus-screenings",
       "notes": "2026-12-29 新建（特典場另開獨立列）。新映影片公布《少女與戰車 最終章～第5話～》2027 年 1 月首兩個週末港澳 13 場特典場，ANIHK 2026-12-28 報道，12/29 12:00 起預售。香港 8 場。百老匯官…",
       "featured": false,
-      "verifiedAt": "2026-12-31",
-      "sample": false
-    },
-    {
-      "id": "6a331553892fc4e1",
-      "title": "《我的英雄學院》FAIR @ animate香港",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
-      "category": "店內活動",
-      "ips": [],
-      "date": "2027-01-02",
-      "endDate": "2027-01-24",
-      "timeNote": "2027-01-02（六）至 2027-01-24（日）",
-      "place": "animate香港（旺角彌敦道700號 T.O.P This is Our Place）",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%E9%A6%99%E6%B8%AF%EF%BC%88%E6%97%BA%E8%A7%92%E5%BD%8C%E6%95%A6%E9%81%93700%E8%99%9F%20T.O.P%20This%20is%20Our%20Place%EF%BC%89",
-      "price": "免費入場；購買相關商品每滿HK$100隨機送特典明信片1張",
-      "ticketUrl": "",
-      "ticketNote": "",
-      "source": "https://x.com/animate_HK/status/2138122908392391017",
-      "notes": "2026-12-31 新建。animate香港 X 2026-12-30 12:00 HKT 公布。可自選特典組合，再從所選組合隨機獲贈。",
-      "featured": false,
-      "verifiedAt": "2026-12-31",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -612,7 +568,7 @@
       "source": "https://www.cinema.com.hk/hk/movie/1733",
       "notes": "2026-12-23 新建。百老匯即將上映列出「藍色恐懼（4K數碼修復版） (bcSunday)」，今敏動畫電影 4K 修復，日語、中英文字幕，82 分鐘，openingDate 2027-01-03。頁面建立 2026-12-21 13…",
       "featured": false,
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -666,7 +622,7 @@
       "ips": [],
       "date": "2027-01-07",
       "endDate": "2027-01-07",
-      "timeNote": "2027-01-07（四）香港公映。百老匯 2D：1/7 YOHO MALL 21:25、Cityplaza 21:50；1/8 YOHO MALL 21:25，均 $100。百老匯 4DX：1/7 GALA 朗豪坊 13:45、B+ apm 19:00、GALA 朗豪坊 21:50，均 $170。前作 4K 及 12/12 德福優先特典場另列。",
+      "timeNote": "2027-01-07（四）香港公映。百老匯 2D：1/7 YOHO MALL 21:25、Cityplaza 21:50；1/8 YOHO MALL 21:25，均 $100；另 1/7 葵芳 19:15 $85。百老匯 4DX：1/7 GALA 朗豪坊 13:45、B+ apm 19:00、GALA 朗豪坊 21:50，均 $170。前作 4K 及 12/12 德福優先特典場另列。",
       "place": "全港院線（場次未公布）　發行：新映影片",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%A8%E6%B8%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E5%A0%B4%E6%AC%A1%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89%E3%80%80%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%96%B0%E6%98%A0%E5%BD%B1%E7%89%87",
       "price": "百老匯 2D $100／4DX $170。首週（2027-01-07 至 01-13）正場入場特典：院線別 A3 主視覺海報（英皇 A 款、MCL B 款、百老匯 C 款、其他院線 D 款）；4DX 正場另有 4DX 版主視覺 A3 海報",
@@ -675,7 +631,7 @@
       "source": "https://acgevent.com/archives/40553",
       "notes": "2026-11-21 新建。wmoov details/74418（資料更新 11/20）標 2027/1/7 公映，片長／級別待定，日語中文字幕；showtimes/74418 仍無場次。2014 年《樂園追放》完全新作續篇，水島精二執…",
       "featured": false,
-      "verifiedAt": "2026-12-31",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -738,7 +694,7 @@
       "source": "https://anihk.com/news/yugioh-dark-side-of-dimensions-hong-kong-ultimate-screenings",
       "notes": "2026-12-25 新建（特典場另開獨立列）。百老匯即將上映列出獨立片名，官頁 movie/1741 建立 2026-12-22 12:58 HKT、更新 2026-12-24 11:44 HKT，shows 仍為空。ANIHK 202…",
       "featured": false,
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -859,16 +815,16 @@
       ],
       "date": "2027-01-09",
       "endDate": "2027-01-31",
-      "timeNote": "2027-01-09～2027-01-31。香港會場入場方式、商品供應及購買限制未公布，以當地官方公告為準。",
-      "place": "旺角 MOKO 新世紀廣場 1 樓",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20MOKO%20%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4%201%20%E6%A8%93",
-      "price": "入場方式未公布",
+      "timeNote": "2027-01-09～2027-01-31，每日 11:30–21:30。1/9–1/18 只限 Klook 預約；1/5 11:00 起開放預約，連結稍後公布。1/19–1/31 入場辦法待公布。",
+      "place": "CHIIKAWA SHOP in HONG KONG 地下店（旺角 MOKO 新世紀廣場 M10 舖；商場標示 MTR/F）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=CHIIKAWA%20SHOP%20in%20HONG%20KONG%20%E5%9C%B0%E4%B8%8B%E5%BA%97%EF%BC%88%E6%97%BA%E8%A7%92%20MOKO%20%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4%20M10%20%E8%88%96%EF%BC%9B%E5%95%86%E5%A0%B4%E6%A8%99%E7%A4%BA%20MTR%2FF%EF%BC%89",
+      "price": "1/9–1/18 須經 Klook 預約入場；商品售價及購買限制未公布",
       "ticketUrl": "",
-      "ticketNote": "",
+      "ticketNote": "2027-01-05（二）11:00 起開放 Klook 首輪預約（1/9–1/18）；預約連結稍後公布。",
       "source": "https://collabo-cafe.com/zh-hant/events/collabo/chiikawa-9090-gal-2nd-popup-tour-2027/",
       "notes": "2026-12-10 新建。日本街頭服飾品牌 9090 × Chiikawa 吉伊卡哇第二彈聯乘，POP UP TOUR 海外站包括香港。collabo-cafe 列香港會場 MOKO 新世紀廣場 1F，期間 2027-01-09～01-…",
       "featured": false,
-      "verifiedAt": "2026-12-10",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -939,6 +895,27 @@
       "sample": false
     },
     {
+      "id": "e5eabd0e66515e70",
+      "title": "《家庭教師 HITMAN REBORN!》× PLAZA in INCUBASE Arena（旺角）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "快閃店",
+      "ips": [],
+      "date": "2027-01-11",
+      "endDate": "2027-01-31",
+      "timeNote": "2027-01-11～2027-01-31。事前預購：2026-12-11 12:00 至 2027-01-10 23:59。",
+      "place": "旺角 INCUBASE Arena B1",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%BA%E8%A7%92%20INCUBASE%20Arena%20B1",
+      "price": "",
+      "ticketUrl": "",
+      "ticketNote": "事前預購網站見 INCUBASE Arena 官方 IG 個人檔案連結。單次消費滿 $150 送滿額禮。",
+      "source": "https://www.instagram.com/incubase.arena/p/DguNQr8IxRZ/",
+      "notes": "2027-01-01 補建。INCUBASE Arena 官方 IG 2026-12-09 公布官方期間限定店；今日由 AsiaPopups 發現。與 2027-02-13 起 animate 香港的同作品 POP UP SHOP 不同。",
+      "featured": false,
+      "verifiedAt": "2027-01-01",
+      "sample": false
+    },
+    {
       "id": "f12f851c192bb116",
       "title": "《超時空輝耀姬！》1st Anniversary Pop-Up Event Hong Kong @ 朗豪坊",
       "status": "即將開始",
@@ -956,7 +933,7 @@
       "source": "https://x.com/neofilmshk/status/2134952018892427320",
       "notes": "2026-12-22 新建。新映影片主辦《超時空輝耀姬！》首個官方一週年期間限定店，香港首度。新映 X 2026-12-21 18:00 HKT 公布：2027-01-12～02-01 分兩階段登陸旺角朗豪坊 12 樓，每日 11:30–…",
       "featured": false,
-      "verifiedAt": "2026-12-22",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -1056,7 +1033,7 @@
       "ips": [],
       "date": "2027-01-16",
       "endDate": "2027-01-16",
-      "timeNote": "2027-01-16（六）19:40 MCL AIRSIDE。MCL 售票頁及 KinoHK 均列 19:40，已售約 17%。國語配音、繁體中文字幕。特典套票 2026-12-29（二）12:00 開售。",
+      "timeNote": "2027-01-16（六）19:40 MCL AIRSIDE。MCL 售票頁及 KinoHK 均列 19:40，已售約 20%（2027-01-01）。國語配音、繁體中文字幕。特典套票 2026-12-29（二）12:00 開售。",
       "place": "啟德 MCL AIRSIDE 戲院 5 樓",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%95%9F%E5%BE%B7%20MCL%20AIRSIDE%20%E6%88%B2%E9%99%A2%205%20%E6%A8%93",
       "price": "特典套票 HK$150（網上／App 另收 HK$10 手續費）。每張送韓立亞克力工牌一張，兩款隨機。",
@@ -1065,7 +1042,7 @@
       "source": "https://anihk.com/news/ani-mi-hong-kong-link-click-mortal-journey-screenings",
       "notes": "2026-12-26 補建。ANIHK 2026-12-24 報道：Ani-Mi × MCL 於 2027-01-16 晚上在啟德 MCL AIRSIDE 放映。12/24 已公布，12/25 日更未入表，今日補建獨立列。中國動畫作品，屬…",
       "featured": false,
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
@@ -1487,6 +1464,27 @@
       "sample": false
     },
     {
+      "id": "64e6d58eed53b4ef",
+      "title": "《家庭教師 HITMAN REBORN!》POP UP SHOP in animate 香港",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "快閃店",
+      "ips": [],
+      "date": "2027-02-13",
+      "endDate": "2027-02-28",
+      "timeNote": "2027-02-13（六）～2027-02-28（日）。",
+      "place": "animate 香港店（旺角 T.O.P 4樓）",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=animate%20%E9%A6%99%E6%B8%AF%E5%BA%97%EF%BC%88%E6%97%BA%E8%A7%92%20T.O.P%204%E6%A8%93%EF%BC%89",
+      "price": "",
+      "ticketUrl": "",
+      "ticketNote": "期間於 animate 香港購買相關商品，每滿 HKD50 隨機獲贈特典明信片 1 張（共 11 款）。",
+      "source": "https://prtimes.jp/main/html/rd/p/000009775.000016064.html",
+      "notes": "2027-01-01 補建。arma bianca 2026-11-09 PR TIMES 公布 animate 海外店官方 POP UP SHOP，包括香港店；滿額特典見 animate 香港 X：https://x.com/anima…",
+      "featured": false,
+      "verifiedAt": "2027-01-01",
+      "sample": false
+    },
+    {
       "id": "256fe7be9f74ba6c",
       "title": "北谷洋 HIROSHI KITADANI ASIA TOUR 2027 “NAKAMA NO SHIRUSHI” IN HONG KONG",
       "status": "即將開始",
@@ -1744,6 +1742,27 @@
       "notes": "2026-12-28 新建。KADOKAWA 2026-12-25 公布「ブルーアーカイブ POP UP SHOP」，香港 animate 店 2027-03-27～04-11，只設商品販售及特典派發（無立牌展）。使用千種みのり新繪巫女服…",
       "featured": false,
       "verifiedAt": "2026-12-28",
+      "sample": false
+    },
+    {
+      "id": "56a8404dc3bb77c1",
+      "title": "進擊的巨人劇場版［前編］紅蓮的弓矢（香港重映）",
+      "status": "即將開始",
+      "notionStatus": "即將開始",
+      "category": "電影",
+      "ips": [],
+      "date": "2027-04-08",
+      "endDate": "2027-04-08",
+      "timeNote": "2027-04-08（四）香港及澳門上映，公布包括 4DX。",
+      "place": "香港院線（戲院名單未公布）。發行：木棉花香港",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%E9%99%A2%E7%B7%9A%EF%BC%88%E6%88%B2%E9%99%A2%E5%90%8D%E5%96%AE%E6%9C%AA%E5%85%AC%E5%B8%83%EF%BC%89%E3%80%82%E7%99%BC%E8%A1%8C%EF%BC%9A%E6%9C%A8%E6%A3%89%E8%8A%B1%E9%A6%99%E6%B8%AF",
+      "price": "票價未公布",
+      "ticketUrl": "",
+      "ticketNote": "場次、票價及開售時間未公布。",
+      "source": "https://anihk.com/news/attack-on-titan-crimson-bow-taiwan-hong-kong-macau-4dx",
+      "notes": "2027-01-01 新建。ANIHK 2027-01-01 報道：木棉花香港在跨年直播影片說明欄公布港澳院期為 2027-04-08，特殊版本列 4DX。前編涵蓋第 1 至 13 話。",
+      "featured": false,
+      "verifiedAt": "2027-01-01",
       "sample": false
     },
     {
