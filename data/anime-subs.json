@@ -1,13 +1,31 @@
 {
   "schema": "anime-subs.v1",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2027-01-01",
   "note": "由 Notion「中文字幕動畫播放表」同步。bgmId 以 Notion 欄位優先，其次來源網址、本季 season.json 標題、Bangumi 搜尋。未能對上嘅作品列喺 unresolved，請喺 Notion 填 bgmId。",
   "unresolved": [
+    {
+      "title": "てつりょー！meet with 鉄道むすめ",
+      "titleJa": "鐵旅！meet with 鐵道少女",
+      "notionId": "3fa5631c-93db-8128-8a48-e5840436eab7",
+      "status": "播放中"
+    },
+    {
+      "title": "ダイヤのA actII -Second Season- 第2クール",
+      "titleJa": "鑽石王牌 act II 第二季 下半",
+      "notionId": "3f15631c-93db-81be-b724-e197673dba77",
+      "status": "播放中"
+    },
     {
       "title": "學園偶像大師",
       "titleJa": "学園アイドルマスター",
       "notionId": "3ef5631c-93db-81e9-a315-f27fc010af26",
       "status": "追蹤中"
+    },
+    {
+      "title": "彼方から",
+      "titleJa": "來自遠方",
+      "notionId": "3fa5631c-93db-8168-8dea-e2a608138f20",
+      "status": "播放中"
     },
     {
       "title": "魔法騎士雷阿斯（2026）",
@@ -25,7 +43,7 @@
         "DARK MACHINE THE ANIMATION"
       ],
       "bgmId": 505550,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋",
         "Ani-One Asia"
@@ -47,7 +65,7 @@
         "FX戰士久留美"
       ],
       "bgmId": 622288,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -69,7 +87,7 @@
         "KERORO軍曹☆"
       ],
       "bgmId": 617273,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -89,8 +107,7 @@
         "鐵旅！meet with 鐵道少女",
         "てつりょー！meet with 鉄道むすめ"
       ],
-      "bgmId": 590553,
-      "bgmIdSource": "season",
+      "bgmIdSource": "none",
       "platforms": [
         "巴哈姆特動畫瘋",
         "Ani-One Asia"
@@ -112,7 +129,7 @@
         "どうも、好きな人に惚れ薬を依頼された魔女です。"
       ],
       "bgmId": 624923,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -133,7 +150,7 @@
         "アオアシ Season2"
       ],
       "bgmId": 555605,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "Ani-One 中文",
@@ -155,8 +172,7 @@
         "鑽石王牌 act II 第二季 下半",
         "ダイヤのA actII -Second Season- 第2クール"
       ],
-      "bgmId": 664395,
-      "bgmIdSource": "season",
+      "bgmIdSource": "none",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -198,7 +214,7 @@
         "ホタルの嫁入り"
       ],
       "bgmId": 621108,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋",
         "木棉花 YouTube",
@@ -244,7 +260,7 @@
         "世界最強的魔女，就此開始"
       ],
       "bgmId": 646154,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋",
@@ -311,7 +327,7 @@
         "借出的魔力將以【固定限額還款】強制徵收"
       ],
       "bgmId": 606716,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -333,7 +349,7 @@
         "偵探已經，死了。第二季"
       ],
       "bgmId": 393010,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -377,7 +393,7 @@
         "冰之城牆 第二季"
       ],
       "bgmId": 665390,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Netflix"
       ],
@@ -398,7 +414,7 @@
         "冰劍的魔術師將要統一世界 第二季"
       ],
       "bgmId": 654294,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -420,7 +436,7 @@
         "和沒有信徒的女神大人一起攻略異世界"
       ],
       "bgmId": 621073,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -441,7 +457,7 @@
         "塩対応の佐藤さんが俺にだけ甘い"
       ],
       "bgmId": 634708,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -462,7 +478,7 @@
         "夜櫻家的大作戰 第二季 第二部分"
       ],
       "bgmId": 664389,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋",
@@ -485,7 +501,7 @@
         "大叔喜歡可愛小玩意"
       ],
       "bgmId": 605533,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -526,7 +542,7 @@
         "學生會也有洞！"
       ],
       "bgmId": 554779,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -547,7 +563,7 @@
         "幻想水滸伝"
       ],
       "bgmId": 541538,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "Ani-One 中文",
@@ -570,7 +586,7 @@
         "彈珠汽水瓶裡的千歲同學 第二季度"
       ],
       "bgmId": 584847,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -591,8 +607,7 @@
         "來自遠方",
         "彼方から"
       ],
-      "bgmId": 636058,
-      "bgmIdSource": "season",
+      "bgmIdSource": "none",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -653,27 +668,6 @@
       "sample": false
     },
     {
-      "title": "我的幸福婚約 特別篇",
-      "titleJa": "わたしの幸せな結婚 特別篇",
-      "aliases": [
-        "わたしの幸せな結婚 特別篇",
-        "我的幸福婚約 特別篇"
-      ],
-      "bgmId": 551304,
-      "bgmIdSource": "notion",
-      "platforms": [
-        "Netflix"
-      ],
-      "subtitle": "繁中（Netflix）",
-      "regionNote": "港台（Netflix 全球配信）",
-      "scheduleHkt": "一次全上已完結（2026-10-25 Netflix 全3話）",
-      "premiere": "2026-10-25",
-      "status": "已完結",
-      "source": "https://watakon-anime.com/",
-      "notionId": "4065631c-93db-8178-807b-e8514e98a165",
-      "sample": false
-    },
-    {
       "title": "暗部共生少女",
       "titleJa": "とある暗部の少女共棲",
       "aliases": [
@@ -681,7 +675,7 @@
         "暗部共生少女"
       ],
       "bgmId": 537738,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -703,7 +697,7 @@
         "朱色の仮面"
       ],
       "bgmId": 568525,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋",
         "Ani-One Asia"
@@ -746,7 +740,7 @@
         "殺手旅店 第二季"
       ],
       "bgmId": 589775,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -788,7 +782,7 @@
         "獸王武神丹帝拜恩"
       ],
       "bgmId": 657778,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -831,7 +825,7 @@
         "至高之力 Vertex Force"
       ],
       "bgmId": 636512,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -853,7 +847,7 @@
         "藥師少女的獨語 第三季"
       ],
       "bgmId": 568244,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Netflix"
       ],
@@ -897,7 +891,7 @@
         "裝備仔（Overgeared）"
       ],
       "bgmId": 657656,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Crunchyroll"
       ],
@@ -918,7 +912,7 @@
         "超巡！超条先輩"
       ],
       "bgmId": 593565,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋",
         "Ani-One Asia"
@@ -940,7 +934,7 @@
         "轉生哥布林有什麼問題嗎？"
       ],
       "bgmId": 634587,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
@@ -984,7 +978,7 @@
         "轉生後的大聖女，極力隱瞞聖女的身份"
       ],
       "bgmId": 542007,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -1054,7 +1048,7 @@
         "重生者的魔法一定要特別 第二季"
       ],
       "bgmId": 471844,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "木棉花 YouTube",
         "巴哈姆特動畫瘋"
@@ -1076,7 +1070,7 @@
         "野生的大魔王出現了！第二季"
       ],
       "bgmId": 616808,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -1090,27 +1084,6 @@
       "sample": false
     },
     {
-      "title": "電馭叛客：邊緣行者 2",
-      "titleJa": "サイバーパンク: エッジランナーズ2",
-      "aliases": [
-        "サイバーパンク: エッジランナーズ2",
-        "電馭叛客：邊緣行者 2"
-      ],
-      "bgmId": 513878,
-      "bgmIdSource": "notion",
-      "platforms": [
-        "Netflix"
-      ],
-      "subtitle": "繁中／多語（Netflix）",
-      "regionNote": "港台（Netflix 全球獨家）",
-      "scheduleHkt": "一次全上已完結（2026-10-20 16:00 HKT Netflix 全季 10 集）",
-      "premiere": "2026-10-20",
-      "status": "已完結",
-      "source": "https://www.cyberpunk.net/zh-tw/edgerunners2",
-      "notionId": "3ef5631c-93db-8138-8514-d51bc067051f",
-      "sample": false
-    },
-    {
       "title": "青春之箱 第二季",
       "titleJa": "アオのハコ Season2",
       "aliases": [
@@ -1118,7 +1091,7 @@
         "青春之箱 第二季"
       ],
       "bgmId": 548156,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Netflix"
       ],
@@ -1139,7 +1112,7 @@
         "魔法★探險家"
       ],
       "bgmId": 456078,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "巴哈姆特動畫瘋"
       ],
@@ -1160,7 +1133,7 @@
         "魔法の姉妹ルルットリリィ 第2クール"
       ],
       "bgmId": 634210,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One 中文",
         "巴哈姆特動畫瘋"
@@ -1182,7 +1155,7 @@
         "魔法少女育成計畫 restart"
       ],
       "bgmId": 418229,
-      "bgmIdSource": "season",
+      "bgmIdSource": "search",
       "platforms": [
         "Ani-One Asia",
         "巴哈姆特動畫瘋"
