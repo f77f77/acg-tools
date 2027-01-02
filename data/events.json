@@ -1,6 +1,6 @@
 {
   "schema": "events.v2",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "note": "活動由 Notion「香港ACG情報看板」每日同步（香港時間）。狀態會按日期重算：開始至結束當日係進行中，未開始係即將開始，完結七日內先保留。周邊截止仍然手改 deadlines[]；標成示例嘅截止唔會保留。",
   "events": [
     {
@@ -467,8 +467,8 @@
     {
       "id": "bca844d4db0bdc27",
       "title": "特典場｜《劇場版 百變小櫻之再見MAGIC咭》MCL 熱映感謝場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
       "date": "2027-01-02",
@@ -482,14 +482,14 @@
       "source": "https://anihk.com/news/cardcaptor-sakura-hong-kong-january-2027-poster-screenings",
       "notes": "2026-12-25 新建（特典場另開獨立列）。ANIHK 2026-12-23：MCL「熱映感謝場」四場，與百老匯「小櫻海報特典場」分開命名及特典。百老匯列已另記 1/3 12:00 朗豪坊。 2026-12-30 核實：MCL Mov…",
       "featured": false,
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2027-01-02",
       "sample": false
     },
     {
       "id": "31e237221b4e4ee7",
       "title": "特典場｜《少女與戰車 最終章～第5話～》特典場",
-      "status": "即將開始",
-      "notionStatus": "即將開始",
+      "status": "進行中",
+      "notionStatus": "進行中",
       "category": "電影",
       "ips": [],
       "date": "2027-01-02",
@@ -503,7 +503,7 @@
       "source": "https://anihk.com/news/girls-und-panzer-finale-five-hong-kong-macau-bonus-screenings",
       "notes": "2026-12-29 新建（特典場另開獨立列）。新映影片公布《少女與戰車 最終章～第5話～》2027 年 1 月首兩個週末港澳 13 場特典場，ANIHK 2026-12-28 報道，12/29 12:00 起預售。香港 8 場。百老匯官…",
       "featured": false,
-      "verifiedAt": "2027-01-01",
+      "verifiedAt": "2027-01-02",
       "sample": false
     },
     {
@@ -1407,16 +1407,16 @@
       ],
       "date": "2027-01-30",
       "endDate": "2027-01-30",
-      "timeNote": "2027-01-30（六）；場次時間未公布",
+      "timeNote": "2027-01-30（六）午場 11:00 入場、11:30 開演；晚場 16:30 入場、17:00 開演。兩場均設 MINI LIVE。",
       "place": "牛頭角 Chamame Livehouse（茶豆）（觀塘道 368 號波頓科創中心 1 樓 A 室）",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E9%A0%AD%E8%A7%92%20Chamame%20Livehouse%EF%BC%88%E8%8C%B6%E8%B1%86%EF%BC%89%EF%BC%88%E8%A7%80%E5%A1%98%E9%81%93%20368%20%E8%99%9F%E6%B3%A2%E9%A0%93%E7%A7%91%E5%89%B5%E4%B8%AD%E5%BF%83%201%20%E6%A8%93%20A%20%E5%AE%A4%EF%BC%89",
-      "price": "未公布",
+      "price": "VIP HK$980；普通 HK$580。合影券可另加 HK$300。",
       "ticketUrl": "",
-      "ticketNote": "活動及票務詳情待公布",
-      "source": "https://acgevent.com/archives/41981",
-      "notes": "2026-12-21 新建。《偶像大師 閃耀色彩》三峰結華聲優希水しお香港粉絲見面會，主辦黑眼圈文化。ACGEvent 2026-12-20 報道，希水しお本人亦於 X 確認。昨日列為新見未入表，今日補建。",
+      "ticketNote": "2027-01-06 uutix 開售：午場 12:00、晚場 12:10。每帳號每場最多 2 張。",
+      "source": "https://acgevent.com/archives/42618",
+      "notes": "2026-12-21 新建。《偶像大師 閃耀色彩》三峰結華聲優希水しお香港粉絲見面會，主辦黑眼圈文化。ACGEvent 2026-12-20 報道，希水しお本人亦於 X 確認。昨日列為新見未入表，今日補建。 2027-01-02 核實：A…",
       "featured": false,
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2027-01-02",
       "sample": false
     },
     {
